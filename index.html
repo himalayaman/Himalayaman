@@ -63,12 +63,13 @@
             border: none;
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
-            font-weight: 500;
-            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            padding: 0.45rem 1.5rem;
             border-radius: 60px;
             cursor: pointer;
             transition: all 0.2s;
             color: #545454;
+            min-width: 60px;
         }
         .lang-btn:hover { background: #d6a12f; color: #ffffff; }
 
@@ -89,15 +90,17 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            flex-wrap: nowrap;
         }
         .logo-area {
             display: flex;
             align-items: center;
             gap: 0.7rem;
             cursor: pointer;
-            flex-shrink: 0;
+            flex: 0 1 auto;
+            min-width: 0;
         }
-        .logo-small { height: 46px; width: auto; }
+        .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
             font-family: 'Merriweather', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
@@ -105,6 +108,9 @@
             color: #545454;
             text-decoration: none;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .nav-links {
             display: flex;
@@ -125,7 +131,12 @@
         .nav-links a:hover,
         .nav-links a.active { color: #d6a12f; border-bottom-color: #d6a12f; }
 
-        .header-tools { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
         .lang-switch {
             display: flex;
             gap: 0.15rem;
@@ -139,14 +150,15 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 0.25rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
             transition: all 0.2s;
         }
-        .lang-switch button.active,
         .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+        /* Hide the current language's button; show only the target language */
+        #langSwitch button.active { display: none; }
 
         .hamburger {
             display: none;
@@ -192,6 +204,7 @@
             border-radius: 24px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             border: 1px solid #e9ecef;
+            max-width: calc(100vw - 3rem);
         }
         .mobile-nav a {
             color: #545454;
@@ -215,13 +228,16 @@
             background: #e9ecef;
             border: none;
             font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.2rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
+            min-width: 56px;
+            transition: all 0.2s;
         }
+        .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
         /* ---------- Layout / hero ---------- */
@@ -307,15 +323,27 @@
         }
         @media (max-width: 700px) {
             .footer-policy a { font-size: 0.85rem; }
-            .header-tools .lang-switch { display: none; }
+            .hero { padding: 3rem 0 1.5rem; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
-            .logo-small { height: 38px; }
-            .initial-brand-np { font-size: 2.2rem; }
-            .initial-brand-en { font-size: 1.6rem; }
-            .initial-logo img { height: 160px; }
-            .hero { padding: 3rem 0 1.5rem; }
+            .header-inner { padding: 0 16px; gap: 0.6rem; }
+            .header-tools { gap: 0.5rem; }
+            .logo-small { height: 36px; }
+            .brand-name { font-size: 0.78rem; }
+            .lang-switch { padding: 0.15rem; }
+            .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+            .hamburger span { width: 22px; }
+            .initial-hero { padding: 1.5rem; }
+            .initial-logo img { height: 150px; }
+            .initial-brand-np { font-size: 2.1rem; }
+            .initial-brand-en { font-size: 1.4rem; }
+            .lang-btn { font-size: 0.95rem; padding: 0.4rem 1.1rem; min-width: 52px; }
+            .hero h1 { font-size: 1.55rem; }
+            .hero .lead { font-size: 0.96rem; }
+        }
+        @media (max-width: 360px) {
+            /* Hide brand text on very narrow screens; logo alone identifies the site */
+            .brand-name { display: none; }
         }
     </style>
 </head>
@@ -329,8 +357,8 @@
     <div class="initial-brand-np">नेपाल ल ग्रुप</div>
     <div class="initial-brand-en">Nepal Law Group</div>
     <div class="initial-lang">
-        <button class="lang-btn" id="initialLangEn">English</button>
-        <button class="lang-btn" id="initialLangNp">नेपाली</button>
+        <button class="lang-btn" id="initialLangEn">E</button>
+        <button class="lang-btn" id="initialLangNp">ने</button>
     </div>
 </div>
 
@@ -347,8 +375,8 @@
 
             <div class="header-tools">
                 <div class="lang-switch" id="langSwitch">
-                    <button type="button" data-lang="en">E</button>
-                    <button type="button" data-lang="np">ने</button>
+                    <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                    <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
                 </div>
                 <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -362,8 +390,8 @@
         <div class="mobile-nav">
             <div id="mobileNav"></div>
             <div class="mobile-lang" id="mobileLang">
-                <button type="button" data-lang="en">E</button>
-                <button type="button" data-lang="np">ने</button>
+                <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
             </div>
         </div>
     </div>
@@ -408,9 +436,8 @@
             hero: {
                 title: "Publishing legal knowledge. Supporting legal research. Strengthening professional law practice.",
                 lead: [
-                    "Nepal Law Group is a private limited company registered under the Company Act, 2063. We work across three connected areas — publishing legal and scholarly material, supporting legal research and documentation, and carrying out research in the social sciences and humanities.",
-                    "Our publishing work covers books, journals, and other materials for practitioners, researchers, and institutions. Our research and documentation work provides structured support for legal study, statutory and case-law analysis, and the preparation and organisation of legal materials. Our social-science research contributes to a wider understanding of law, institutions, and professional practice.",
-                    "All of our activities are carried out within the objectives recorded in our Memorandum and Articles of Association and in compliance with applicable Nepali law."
+                    "We work across three connected areas — publishing legal and scholarly material, supporting legal research, and strengthening professional law practice in Nepal.",
+                    "Our publications cover law books, journals, and other materials for practitioners, researchers, and institutions. Our research provides structured support for legal study, statutory and case-law analysis, and the preparation and organisation of legal materials. Our professional support contributes to wider collaboration on professional law practice across the Nepalese legal fraternity."
                 ],
                 btn1: "Explore Our Services",
                 btn2: "Contact Us"
@@ -438,9 +465,8 @@
             hero: {
                 title: "कानूनी ज्ञान प्रकाशन, कानूनी अनुसन्धान र व्यावसायिक कानून अभ्यास सुदृढीकरण।",
                 lead: [
-                    "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। हामी तीन परस्पर सम्बन्धित क्षेत्रमा काम गर्दछौं — कानूनी तथा शैक्षिक सामग्रीको प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझमा सहयोग, र सामाजिक विज्ञान तथा मानविकीमा अनुसन्धान।",
-                    "हाम्रो प्रकाशन कार्यले पेशाविद्, अनुसन्धानकर्ता तथा संस्थाका लागि पुस्तक, जर्नल तथा अन्य सामग्री समेट्दछ। हाम्रो अनुसन्धान तथा लेखाबुझ कार्यले कानूनी अध्ययन, कानून तथा नजिरको विश्लेषण, र कानूनी सामग्री तयार तथा व्यवस्थित गर्न व्यवस्थित सहयोग प्रदान गर्दछ। हाम्रो सामाजिक विज्ञान अनुसन्धानले कानून, संस्था तथा पेशागत अभ्यासबारे व्यापक बुझाइमा योगदान पुर्‍याउँछ।",
-                    "हाम्रा सम्पूर्ण क्रियाकलाप प्रबन्धपत्र तथा नियमावलीमा उल्लेखित उद्देश्यभित्र रही प्रचलित नेपाली कानूनको अधीनमा सञ्चालन गरिन्छ।"
+                    "हामी तीन परस्पर सम्बन्धित क्षेत्रमा काम गर्दछौं — कानूनी तथा शैक्षिक सामग्रीको प्रकाशन, कानूनी अनुसन्धानमा सहयोग, र नेपालमा व्यावसायिक कानून अभ्यासको सुदृढीकरण।",
+                    "हाम्रा प्रकाशनहरूले पेशाविद्, अनुसन्धानकर्ता तथा संस्थाका लागि कानूनी पुस्तक, जर्नल तथा अन्य सामग्री समेट्दछन्। हाम्रो अनुसन्धानले कानूनी अध्ययन, कानून तथा नजिरको विश्लेषण, र कानूनी सामग्री तयार तथा व्यवस्थित गर्न व्यवस्थित सहयोग प्रदान गर्दछ। हाम्रो व्यावसायिक सहयोगले नेपाली कानूनी समुदायभर व्यावसायिक कानून अभ्यासमा व्यापक सहकार्यमा योगदान पुर्‍याउँछ।"
                 ],
                 btn1: "हाम्रा सेवाहरू",
                 btn2: "सम्पर्क गर्नुहोस्"
@@ -494,14 +520,18 @@
             `<a href="${item.href}"${item.href === "index.html" ? ' class="active"' : ''}>${item.label}</a>`
         ).join("");
 
-        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        /* Header toggle: show only the target language.
+           Mobile menu: show both buttons with the current one highlighted. */
+        document.querySelectorAll("#langSwitch button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("#mobileLang button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === lang);
         });
     }
 
     function buildMain(lang) {
         const d = content[lang];
-
         const leadHtml = d.hero.lead.map(p => `<p class="lead">${p}</p>`).join("");
 
         document.getElementById("mainContent").innerHTML = `
