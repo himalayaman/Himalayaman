@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Contact | Nepal Law Group Private Limited</title>
-    <meta name="description" content="Contact Nepal Law Group Private Limited — registered office in Pokhara Metropolitan City-2, Kaski, Gandaki Province. Enquiries about publishing, legal research and documentation, research collaboration, and office support.">
+    <title>Contact | Nepal Law Group</title>
+    <meta name="description" content="Contact Nepal Law Group — registered office in Pokhara Metropolitan City-2, Kaski, Gandaki Province. Enquiries about publishing, legal research and documentation, and research collaboration.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <!--
         BEFORE PUBLISHING:
-        1. Create the business email addresses used below (info@, publications@, research@)
-           or point them all at one mailbox. Remove any that will not exist.
-        2. Verify the phone number against the company's records and confirm consent
-           to publish it. The number appears in the registration documents.
-        3. Confirm the registration number (17366) against the certificate of incorporation.
-        4. If you later add a server endpoint, replace the mailto handler in attachFormHandler().
+        1. Create the contact@nepallawgroup.com mailbox. The form, the office card,
+           the form note, and the success message all point to it.
+        2. The form has no server backend — it opens the visitor's email application.
+           See attachFormHandler() if you later add an endpoint.
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -184,28 +182,17 @@
             margin: 0 auto;
             padding: 2.5rem 24px 3rem;
         }
-        .page-head { margin-bottom: 2.5rem; }
+        .page-head { margin-bottom: 1.5rem; }
         .page-head h1 {
             font-family: 'Merriweather', serif;
             font-size: clamp(1.7rem, 3.2vw, 2.3rem);
             font-weight: 800;
             color: #3f3f3f;
             line-height: 1.25;
-            margin-bottom: 0.9rem;
+            margin-bottom: 0;
         }
-        .page-head p { font-size: 1.05rem; color: #5c5c5c; max-width: 820px; }
 
-        .section { margin: 3rem 0; }
-        .section h2 {
-            font-family: 'Merriweather', serif;
-            font-size: clamp(1.3rem, 2.3vw, 1.65rem);
-            font-weight: 700;
-            color: #3f3f3f;
-            border-left: 4px solid #d6a12f;
-            padding-left: 1rem;
-            margin-bottom: 1.1rem;
-        }
-        .section > p { color: #3c3c3c; margin-bottom: 1.4rem; }
+        .section { margin: 2rem 0 3rem; }
 
         /* ---------- Contact layout ---------- */
         .contact-grid {
@@ -330,12 +317,21 @@
             cursor: pointer;
         }
 
-        button.btn {
+        .btn {
+            display: inline-block;
+            background: #d6a12f;
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.2s;
             border: none;
             cursor: pointer;
             font-family: 'Inter', sans-serif;
             font-size: 0.95rem;
         }
+        .btn:hover { background: #b8891a; }
 
         .form-status {
             font-size: 0.88rem;
@@ -364,77 +360,6 @@
             line-height: 1.65;
         }
 
-        /* ---------- Next steps ---------- */
-        .next-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-        }
-        .next-step {
-            background: #f8f6f0;
-            border: 1px solid #efeade;
-            border-radius: 10px;
-            padding: 1.2rem 1.1rem;
-        }
-        .next-step .num {
-            display: block;
-            font-family: 'Merriweather', serif;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #b8891a;
-            margin-bottom: 0.4rem;
-        }
-        .next-step h3 {
-            font-family: 'Merriweather', serif;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.35rem;
-        }
-        .next-step p { font-size: 0.88rem; color: #5c5c5c; margin: 0; }
-
-        /* ---------- Direct contacts ---------- */
-        .dept-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1rem;
-        }
-        .dept {
-            background: #ffffff;
-            border: 1px solid #e9ecef;
-            border-left: 4px solid #d6a12f;
-            border-radius: 0 8px 8px 0;
-            padding: 1.1rem 1.2rem;
-        }
-        .dept h3 {
-            font-family: 'Merriweather', serif;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.35rem;
-        }
-        .dept p { font-size: 0.88rem; color: #5c5c5c; margin: 0 0 0.4rem; }
-        .dept a {
-            font-size: 0.88rem;
-            color: #b8891a;
-            text-decoration: none;
-            word-break: break-word;
-        }
-        .dept a:hover { text-decoration: underline; }
-
-        /* ---------- Note ---------- */
-        .note {
-            background: #f8f6f0;
-            border-left: 5px solid #d6a12f;
-            padding: 1.2rem 1.4rem;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.92rem;
-            color: #5c5c5c;
-            margin-top: 1.4rem;
-        }
-        .note p { margin-bottom: 0.7rem; }
-        .note p:last-child { margin-bottom: 0; }
-
         /* ---------- Footer ---------- */
         .footer {
             background: #f8f6f0;
@@ -457,13 +382,6 @@
             transition: color 0.2s;
         }
         .footer-policy a:hover { color: #d6a12f; }
-        .footer-info {
-            font-size: 0.82rem;
-            color: #6b7b8c;
-            max-width: 820px;
-            margin: 0 auto 0.6rem;
-            line-height: 1.7;
-        }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
         /* ---------- Responsive ---------- */
@@ -492,17 +410,17 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
-            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
-            <span class="brand-name" id="headerBrand">Nepal Law Group Private Limited</span>
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group — home">
+            <img src="/images/logo.png" alt="Nepal Law Group logo" class="logo-small">
+            <span class="brand-name" id="headerBrand">Nepal Law Group</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">EN</button>
-                <button type="button" data-lang="np">नेपाली</button>
+                <button type="button" data-lang="en">E</button>
+                <button type="button" data-lang="np">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -516,8 +434,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">English</button>
-            <button type="button" data-lang="np">नेपाली</button>
+            <button type="button" data-lang="en">E</button>
+            <button type="button" data-lang="np">ने</button>
         </div>
     </div>
 </div>
@@ -530,7 +448,6 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-info" id="footerInfo"></div>
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
@@ -550,49 +467,31 @@
     /* ---------------- Bilingual content ---------------- */
     const content = {
         en: {
-            brand: "Nepal Law Group Private Limited",
-            pageTitle: "Contact | Nepal Law Group Private Limited",
+            brand: "Nepal Law Group",
+            pageTitle: "Contact | Nepal Law Group",
             nav: [
                 { label: "Home", href: "index.html" },
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
                 { label: "Publications", href: "publications.html" },
-                { label: "Research & Training", href: "research.html" },
+                { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html", active: true }
             ],
             head: {
-                title: "Contact Us",
-                lead: "Our registered office is in Pokhara, Kaski. You can reach us by email, by phone, or through the form on this page. We aim to respond to enquiries within three working days."
+                title: "Contact Us"
             },
             office: {
                 title: "Registered Office",
                 items: [
                     {
                         label: "Address",
-                        html: "Nepal Law Group Private Limited<br>Gandaki Province, Kaski District<br>Pokhara Metropolitan City, Ward No. 2<br>Nepal"
-                    },
-                    {
-                        label: "Phone",
-                        html: '<a href="tel:+9778809081175">+977-8809081175</a>'
+                        html: "Nepal Law Group<br>Gandaki Province, Kaski District<br>Pokhara Metropolitan City, Ward No. 2<br>Nepal"
                     },
                     {
                         label: "Email",
-                        html: '<a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>'
-                    },
-                    {
-                        label: "Office hours",
-                        html: "Sunday to Friday, 10:00 AM – 5:00 PM<br>Closed on Saturday and public holidays"
-                    },
-                    {
-                        label: "Founder",
-                        html: "Anil Karki"
-                    },
-                    {
-                        label: "Registration No.",
-                        html: "17366"
+                        html: '<a href="mailto:contact@nepallawgroup.com">contact@nepallawgroup.com</a>'
                     }
-                ],
-                visiting: "Visits are by appointment. Please write or call before visiting the office so that we can confirm a suitable time."
+                ]
             },
             form: {
                 title: "Send Us a Message",
@@ -602,12 +501,12 @@
                 subject: "Subject",
                 message: "Your message",
                 messagePlaceholder: "Please describe your enquiry briefly.",
-                consent: "I agree that Nepal Law Group Private Limited may use the details I have provided to respond to this enquiry.",
+                consent: "I agree that Nepal Law Group may use the details I have provided to respond to this enquiry.",
                 submit: "Send Message",
-                note: "This form opens your email application with the details already filled in. If it does not open, please write to us directly at info@nepallawgroup.com. Please do not send confidential, privileged, or sensitive personal information through this form.",
+                note: "This form opens your email application with the details already filled in. If it does not open, please write to us directly at contact@nepallawgroup.com. Please do not send confidential, privileged, or sensitive personal information through this form.",
                 errorRequired: "Please complete all fields marked with an asterisk (*) and confirm your consent.",
                 errorEmail: "Please enter a valid email address.",
-                success: "Thank you. Your email application should now be open with your message — please press send there. If it did not open, please write to info@nepallawgroup.com.",
+                success: "Thank you. Your email application should now be open with your message — please press send there. If it did not open, please write to contact@nepallawgroup.com.",
                 subjects: [
                     { value: "general", label: "General enquiry" },
                     { value: "publications", label: "Publications and submissions" },
@@ -616,35 +515,10 @@
                     { value: "other", label: "Other" }
                 ]
             },
-            next: {
-                title: "What Happens Next",
-                steps: [
-                    { title: "We receive your message", text: "Your message reaches our registered office email address." },
-                    { title: "We review it", text: "We check whether your enquiry falls within our registered objectives and identify who should respond." },
-                    { title: "We reply", text: "We aim to respond within three working days. If your matter is urgent, please call the office instead." }
-                ]
-            },
-            depts: {
-                title: "Direct Contacts",
-                intro: "For faster handling, you may write directly to the relevant address.",
-                items: [
-                    { title: "General enquiries", desc: "Registration, office matters, and general questions.", email: "info@nepallawgroup.com" },
-                    { title: "Publications and submissions", desc: "Manuscript proposals, permissions, review copies, and rights enquiries.", email: "publications@nepallawgroup.com" },
-                    { title: "Research and collaboration", desc: "Research proposals, commissioned work, and collaboration.", email: "research@nepallawgroup.com" }
-                ]
-            },
-            disclaimer: {
-                title: "Important Note",
-                paras: [
-                    "Contacting Nepal Law Group Private Limited through this page, by email, or by phone does not create a client, advocate, or professional relationship. Any professional engagement is subject to a separate written agreement and applicable law.",
-                    "We do not provide legal representation or legal advice through this website or through general enquiries."
-                ]
-            },
             footer: {
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
                 cookie: "Cookie Policy",
-                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
             cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
@@ -652,49 +526,31 @@
             cookieReject: "Reject"
         },
         np: {
-            brand: "नेपाल ल ग्रुप प्राइभेट लिमिटेड",
-            pageTitle: "सम्पर्क | नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            brand: "नेपाल ल ग्रुप",
+            pageTitle: "सम्पर्क | नेपाल ल ग्रुप",
             nav: [
                 { label: "गृह पृष्ठ", href: "index.html" },
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
                 { label: "प्रकाशनहरू", href: "publications.html" },
-                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html", active: true }
             ],
             head: {
-                title: "सम्पर्क",
-                lead: "हाम्रो रजिस्टर्ड कार्यालय कास्कीको पोखरामा रहेको छ। तपाईं इमेल, फोन वा यस पृष्ठको फारममार्फत हामीसँग सम्पर्क गर्न सक्नुहुन्छ। हामी तीन कार्यदिनभित्र जिज्ञासाको जवाफ दिने लक्ष्य राख्छौं।"
+                title: "सम्पर्क"
             },
             office: {
                 title: "रजिस्टर्ड कार्यालय",
                 items: [
                     {
                         label: "ठेगाना",
-                        html: "नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>गण्डकी प्रदेश, कास्की जिल्ला<br>पोखरा महानगरपालिका वडा नं. २<br>नेपाल"
-                    },
-                    {
-                        label: "फोन",
-                        html: '<a href="tel:+9778809081175">+९७७-८८०९०८११७५</a>'
+                        html: "नेपाल ल ग्रुप<br>गण्डकी प्रदेश, कास्की जिल्ला<br>पोखरा महानगरपालिका वडा नं. २<br>नेपाल"
                     },
                     {
                         label: "इमेल",
-                        html: '<a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>'
-                    },
-                    {
-                        label: "कार्यालय समय",
-                        html: "आइतबारदेखि शुक्रबारसम्म, बिहान १०:०० – बेलुका ५:००<br>शनिबार तथा सार्वजनिक बिदामा बन्द"
-                    },
-                    {
-                        label: "संस्थापक",
-                        html: "अनिल कार्की"
-                    },
-                    {
-                        label: "दर्ता नं.",
-                        html: "१७३६६"
+                        html: '<a href="mailto:contact@nepallawgroup.com">contact@nepallawgroup.com</a>'
                     }
-                ],
-                visiting: "भेटघाट पूर्वसूचना दिएर मात्र। उपयुक्त समय पुष्टि गर्नका लागि कृपया कार्यालय आउनुअघि लेख्नुहोस् वा फोन गर्नुहोस्।"
+                ]
             },
             form: {
                 title: "हामीलाई सन्देश पठाउनुहोस्",
@@ -704,12 +560,12 @@
                 subject: "विषय",
                 message: "तपाईंको सन्देश",
                 messagePlaceholder: "कृपया आफ्नो जिज्ञासा संक्षेपमा खुलाउनुहोस्।",
-                consent: "यस जिज्ञासाको जवाफ दिन नेपाल ल ग्रुप प्राइभेट लिमिटेडले मैले उपलब्ध गराएको विवरण प्रयोग गर्न सक्नेछ भनी म सहमत छु।",
+                consent: "यस जिज्ञासाको जवाफ दिन नेपाल ल ग्रुपले मैले उपलब्ध गराएको विवरण प्रयोग गर्न सक्नेछ भनी म सहमत छु।",
                 submit: "सन्देश पठाउनुहोस्",
-                note: "यो फारमले तपाईंको इमेल एप्लिकेसनमा विवरण भरिएर खोल्छ। नखुलेमा कृपया सिधै info@nepallawgroup.com मा इमेल गर्नुहोस्। यो फारममार्फत गोप्य, विशेषाधिकारप्राप्त वा संवेदनशील व्यक्तिगत जानकारी नपठाउनुहोस्।",
+                note: "यो फारमले तपाईंको इमेल एप्लिकेसनमा विवरण भरिएर खोल्छ। नखुलेमा कृपया सिधै contact@nepallawgroup.com मा इमेल गर्नुहोस्। यो फारममार्फत गोप्य, विशेषाधिकारप्राप्त वा संवेदनशील व्यक्तिगत जानकारी नपठाउनुहोस्।",
                 errorRequired: "कृपया तारा (*) चिह्न लागेका सबै फाँट भर्नुहोस् र सहमति जनाउनुहोस्।",
                 errorEmail: "कृपया मान्य इमेल ठेगाना प्रविष्ट गर्नुहोस्।",
-                success: "धन्यवाद। तपाईंको इमेल एप्लिकेसनमा सन्देश भरिएर खुल्नुपर्नेछ — कृपया त्यहाँबाट पठाउनुहोस्। नखुलेमा कृपया सिधै info@nepallawgroup.com मा इमेल गर्नुहोस्।",
+                success: "धन्यवाद। तपाईंको इमेल एप्लिकेसनमा सन्देश भरिएर खुल्नुपर्नेछ — कृपया त्यहाँबाट पठाउनुहोस्। नखुलेमा कृपया सिधै contact@nepallawgroup.com मा इमेल गर्नुहोस्।",
                 subjects: [
                     { value: "general", label: "सामान्य जिज्ञासा" },
                     { value: "publications", label: "प्रकाशन तथा पेश्की" },
@@ -718,38 +574,13 @@
                     { value: "other", label: "अन्य" }
                 ]
             },
-            next: {
-                title: "अब के हुन्छ",
-                steps: [
-                    { title: "सन्देश प्राप्ति", text: "तपाईंको सन्देश हाम्रो रजिस्टर्ड कार्यालयको इमेल ठेगानामा पुग्छ।" },
-                    { title: "समीक्षा", text: "तपाईंको जिज्ञासा हाम्रा दर्ता भएका उद्देश्यभित्र पर्छ कि पर्दैन जाँची कसले जवाफ दिने निर्धारण गर्छौं।" },
-                    { title: "जवाफ", text: "हामी तीन कार्यदिनभित्र जवाफ दिने लक्ष्य राख्छौं। अत्यावश्यक भएमा कृपया फोन गर्नुहोस्।" }
-                ]
-            },
-            depts: {
-                title: "सिधा सम्पर्क",
-                intro: "छिटो जवाफका लागि तपाईं सम्बन्धित ठेगानामा सिधै लेख्न सक्नुहुन्छ।",
-                items: [
-                    { title: "सामान्य जिज्ञासा", desc: "दर्ता, कार्यालय तथा सामान्य प्रश्नहरू।", email: "info@nepallawgroup.com" },
-                    { title: "प्रकाशन तथा पेश्की", desc: "पाण्डुलिपि प्रस्ताव, अनुमति, समीक्षा प्रतिलिपि तथा अधिकारसम्बन्धी जिज्ञासा।", email: "publications@nepallawgroup.com" },
-                    { title: "अनुसन्धान तथा सहकार्य", desc: "अनुसन्धान प्रस्ताव, अभिमुखीकृत काम तथा सहकार्य।", email: "research@nepallawgroup.com" }
-                ]
-            },
-            disclaimer: {
-                title: "महत्त्वपूर्ण सूचना",
-                paras: [
-                    "यस पृष्ठ, इमेल वा फोनमार्फत नेपाल ल ग्रुप प्राइभेट लिमिटेडसँग सम्पर्क गर्नुबाट ग्राहक, अधिवक्ता वा व्यावसायिक सम्बन्ध सिर्जना हुँदैन। कुनै पनि व्यावसायिक सेवा छुट्टै लिखित सम्झौता र प्रचलित कानूनको अधीनमा मात्र प्रदान गरिनेछ।",
-                    "यस वेबसाइट वा सामान्य जिज्ञासामार्फत हामी कानूनी प्रतिनिधित्व वा कानूनी सल्लाह प्रदान गर्दैनौं।"
-                ]
-            },
             footer: {
                 terms: "प्रयोगका सर्तहरू",
                 privacy: "गोपनीयता नीति",
                 cookie: "कुकी नीति",
-                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तापईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
+            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
             cookieAccept: "स्वीकार",
             cookieReject: "अस्वीकार"
         }
@@ -809,44 +640,17 @@
             `<option value="${s.value}">${s.label}</option>`
         ).join("");
 
-        /* ---- Next steps ---- */
-        const nextSteps = d.next.steps.map((s, i) => `
-            <div class="next-step">
-                <span class="num">${String(i + 1).padStart(2, "0")}</span>
-                <h3>${s.title}</h3>
-                <p>${s.text}</p>
-            </div>
-        `).join("");
-
-        /* ---- Direct contacts ---- */
-        const depts = d.depts.items.map(item => `
-            <div class="dept">
-                <h3>${item.title}</h3>
-                <p>${item.desc}</p>
-                <a href="mailto:${item.email}">${item.email}</a>
-            </div>
-        `).join("");
-
-        /* ---- Disclaimer ---- */
-        const disclaimerParas = d.disclaimer.paras.map(p => `<p>${p}</p>`).join("");
-
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
                 <h1>${d.head.title}</h1>
-                <p>${d.head.lead}</p>
             </header>
 
             <section class="section">
                 <div class="contact-grid">
 
-                    <div>
-                        <div class="contact-card">
-                            <h3>${d.office.title}</h3>
-                            <ul class="contact-list">${officeItems}</ul>
-                        </div>
-                        <div class="note">
-                            <p>${d.office.visiting}</p>
-                        </div>
+                    <div class="contact-card">
+                        <h3>${d.office.title}</h3>
+                        <ul class="contact-list">${officeItems}</ul>
                     </div>
 
                     <form class="form-card" id="contactForm" novalidate>
@@ -892,22 +696,6 @@
 
                 </div>
             </section>
-
-            <section class="section">
-                <h2>${d.next.title}</h2>
-                <div class="next-steps">${nextSteps}</div>
-            </section>
-
-            <section class="section">
-                <h2>${d.depts.title}</h2>
-                <p>${d.depts.intro}</p>
-                <div class="dept-grid">${depts}</div>
-            </section>
-
-            <section class="section">
-                <h2>${d.disclaimer.title}</h2>
-                <div class="note">${disclaimerParas}</div>
-            </section>
         `;
 
         attachFormHandler();
@@ -916,8 +704,8 @@
     /* ---------------- Form handling ----------------
        The form has no server backend. On submit it validates the fields,
        then opens the visitor's email application with a pre-filled message
-       addressed to the office. To use a server endpoint instead, replace the
-       window.location.href line with a fetch() POST to your endpoint.
+       addressed to contact@nepallawgroup.com. To use a server endpoint instead,
+       replace the window.location.href line with a fetch() POST.
     ------------------------------------------------- */
     function attachFormHandler() {
         const form = document.getElementById("contactForm");
@@ -955,7 +743,7 @@
                 return;
             }
 
-            /* Internal email labels are kept in English so the office can read
+            /* Internal email labels stay in English so the office receives
                submissions consistently regardless of the visitor's language. */
             const bodyLines = [
                 "Name: " + name,
@@ -967,7 +755,7 @@
                 message
             ].filter(line => line !== "").join("\n");
 
-            const mailto = "mailto:info@nepallawgroup.com"
+            const mailto = "mailto:contact@nepallawgroup.com"
                 + "?subject=" + encodeURIComponent("[Website] " + subjectText)
                 + "&body=" + encodeURIComponent(bodyLines);
 
@@ -983,7 +771,6 @@
         document.getElementById("termsLink").innerText = d.footer.terms;
         document.getElementById("privacyLink").innerText = d.footer.privacy;
         document.getElementById("cookieLink").innerText = d.footer.cookie;
-        document.getElementById("footerInfo").innerText = d.footer.info;
         document.getElementById("footerText").innerText = d.footer.copyright;
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
