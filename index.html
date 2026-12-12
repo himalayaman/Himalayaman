@@ -348,7 +348,8 @@
             .header-tools { gap: 0.5rem; }
             /* Larger logo in mobile view */
             .logo-small { height: 52px; }
-            .brand-name { font-size: 0.78rem; }
+            /* Larger brand name in mobile view */
+            .brand-name { font-size: 1.1rem; }
             .lang-switch { padding: 0.15rem; }
             .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
             .hamburger span { width: 22px; }
@@ -372,8 +373,8 @@
             #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
         }
         @media (max-width: 360px) {
-            /* Hide brand text on very narrow screens; logo alone identifies the site */
-            .brand-name { display: none; }
+            /* Brand text stays visible but compact on very narrow screens */
+            .brand-name { font-size: 0.95rem; }
             .logo-small { height: 50px; }
         }
     </style>
