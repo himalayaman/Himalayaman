@@ -7,6 +7,13 @@
     <meta name="description" content="Terms of Use for the website of Nepal Law Group Private Limited — a private limited company registered under the Company Act, 2063.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <!--
+        NOTE: This page intentionally shows the full legal name in the header,
+        unlike the rest of the site, which uses the short brand "Nepal Law Group".
+        Legal pages commonly carry the full registered name. If you would rather
+        the header be consistent across all pages, change content.*.brand back to
+        "Nepal Law Group" / "नेपाल ल ग्रुप".
+    -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -45,7 +52,7 @@
         .logo-small { height: 46px; width: auto; }
         .brand-name {
             font-family: 'Merriweather', serif;
-            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
+            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
             font-weight: 700;
             color: #545454;
             text-decoration: none;
@@ -182,26 +189,16 @@
             font-weight: 800;
             color: #3f3f3f;
             line-height: 1.25;
-            margin-bottom: 0.7rem;
+            margin-bottom: 0;
         }
-        .page-head .meta {
-            font-size: 0.88rem;
-            color: #8a8478;
-        }
-        .page-head .meta strong { color: #3f3f3f; }
 
-        .policy-content {
-            background: #ffffff;
-            padding: 0.5rem 0 0;
-        }
+        .policy-content { padding: 0.5rem 0 0; }
         .policy-content h2 {
             font-family: 'Merriweather', serif;
             font-size: 1.2rem;
             font-weight: 700;
             color: #3f3f3f;
             margin: 2rem 0 0.7rem;
-            border-left: 4px solid #d6a12f;
-            padding-left: 1rem;
             line-height: 1.35;
         }
         .policy-content h2:first-child { margin-top: 0; }
@@ -262,13 +259,6 @@
             transition: color 0.2s;
         }
         .footer-policy a:hover { color: #d6a12f; }
-        .footer-info {
-            font-size: 0.82rem;
-            color: #6b7b8c;
-            max-width: 820px;
-            margin: 0 auto 0.6rem;
-            line-height: 1.7;
-        }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
         /* ---------- Responsive ---------- */
@@ -282,7 +272,7 @@
             .policy-content h2 { font-size: 1.08rem; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
+            .brand-name { font-size: 0.72rem; }
             .logo-small { height: 38px; }
         }
     </style>
@@ -300,8 +290,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">EN</button>
-                <button type="button" data-lang="np">नेपाली</button>
+                <button type="button" data-lang="en">E</button>
+                <button type="button" data-lang="np">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -315,8 +305,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">English</button>
-            <button type="button" data-lang="np">नेपाली</button>
+            <button type="button" data-lang="en">E</button>
+            <button type="button" data-lang="np">ने</button>
         </div>
     </div>
 </div>
@@ -324,7 +314,6 @@
 <main class="main-content">
     <header class="page-head">
         <h1 id="pageTitle">Terms of Use</h1>
-        <p class="meta" id="pageMeta"></p>
     </header>
     <div class="policy-content" id="policyContent"></div>
 </main>
@@ -335,7 +324,6 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-info" id="footerInfo"></div>
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
@@ -362,12 +350,11 @@
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
                 { label: "Publications", href: "publications.html" },
-                { label: "Research & Training", href: "research.html" },
+                { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
             page: {
-                title: "Terms of Use",
-                meta: "Effective date: 13 December 2026 | Last updated: 13 December 2026"
+                title: "Terms of Use"
             },
             htmlContent: `
                 <div class="callout">
@@ -376,7 +363,7 @@
 
                 <h2>1. Acceptance of These Terms</h2>
                 <p>By accessing or using this website, you confirm that you have read and understood these Terms of Use and that you agree to be bound by them, together with all applicable laws and regulations of Nepal. If you do not agree, please discontinue use of the website.</p>
-                <p>We may update these Terms from time to time. The current version, with its effective date, will always be available on this page. Continued use of the website after an update constitutes acceptance of the updated Terms.</p>
+                <p>We may update these Terms from time to time. The current version will always be available on this page. Continued use of the website after an update constitutes acceptance of the updated Terms.</p>
 
                 <h2>2. About the Website</h2>
                 <p>This website provides general information about Nepal Law Group Private Limited, its registered objectives, activities, publications, and research. It also provides a channel for general enquiries, publication proposals, and research collaboration proposals.</p>
@@ -426,13 +413,7 @@
                 <p>If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect. These Terms, together with our Privacy Policy and Cookie Policy, constitute the entire agreement between you and Nepal Law Group Private Limited regarding your use of this website. Our failure to enforce any right under these Terms is not a waiver of that right.</p>
 
                 <h2>14. Contact</h2>
-                <p>For questions about these Terms of Use, or to give us notice in relation to them, please write to:</p>
-                <p>
-                    Nepal Law Group Private Limited<br>
-                    Gandaki Province, Kaski District<br>
-                    Pokhara Metropolitan City, Ward No. 2, Nepal<br>
-                    Email: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
-                </p>
+                <p>For questions about these Terms of Use, or to give us notice in relation to them, <a href="contact.html">contact us</a>.</p>
 
                 <p class="updated">These Terms of Use were last updated on 13 December 2026.</p>
             `,
@@ -440,7 +421,6 @@
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
                 cookie: "Cookie Policy",
-                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
             cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
@@ -455,12 +435,11 @@
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
                 { label: "प्रकाशनहरू", href: "publications.html" },
-                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             page: {
-                title: "प्रयोगका सर्तहरू",
-                meta: "प्रभावी मिति: २०८३ मंसिर २७ | अन्तिम अद्यावधिक: २०८३ मंसिर २७"
+                title: "प्रयोगका सर्तहरू"
             },
             htmlContent: `
                 <div class="callout">
@@ -469,7 +448,7 @@
 
                 <h2>१. सर्तहरूको स्वीकारोक्ति</h2>
                 <p>यस वेबसाइटमा पहुँच वा प्रयोग गरेर तपाईंले यी प्रयोगका सर्तहरू पढी बुझी स्वीकार गर्नुभएको मानिन्छ र नेपालका प्रचलित कानून तथा नियमहरूको पालना गर्न सहमत हुनुभएको मानिन्छ। यदि तपाईं सहमत हुनुहुन्न भने कृपया वेबसाइटको प्रयोग बन्द गर्नुहोस्।</p>
-                <p>हामी समय–समयमा यी सर्तहरू अद्यावधिक गर्न सक्छौं। प्रभावी मितिसहितको पछिल्लो संस्करण सधैं यही पृष्ठमा उपलब्ध रहनेछ। अद्यावधिकपछि वेबसाइटको निरन्तर प्रयोगले संशोधित सर्तहरूको स्वीकारोक्ति जनाउँछ।</p>
+                <p>हामी समय–समयमा यी सर्तहरू अद्यावधिक गर्न सक्छौं। पछिल्लो संस्करण सधैं यही पृष्ठमा उपलब्ध रहनेछ। अद्यावधिकपछि वेबसाइटको निरन्तर प्रयोगले संशोधित सर्तहरूको स्वीकारोक्ति जनाउँछ।</p>
 
                 <h2>२. वेबसाइटको बारेमा</h2>
                 <p>यो वेबसाइटले नेपाल ल ग्रुप प्राइभेट लिमिटेड, यसका दर्ता भएका उद्देश्यहरू, क्रियाकलापहरू, प्रकाशनहरू र अनुसन्धानका बारेमा सामान्य जानकारी प्रदान गर्दछ। साथै सामान्य जिज्ञासा, प्रकाशन प्रस्ताव तथा अनुसन्धान सहकार्य प्रस्तावका लागि माध्यम पनि प्रदान गर्दछ।</p>
@@ -519,13 +498,7 @@
                 <p>यी सर्तहरूको कुनै प्रावधान अमान्य वा लागू गर्न नसकिने ठहरिएमा बाँकी प्रावधानहरू पूर्ण रूपमा प्रभावकारी रहनेछन्। यी सर्तहरू, हाम्रो गोपनीयता नीति र कुकी नीतिसमेत, यस वेबसाइटको तपाईंको प्रयोगसम्बन्धमा तपाईं र नेपाल ल ग्रुप प्राइभेट लिमिटेडबीचको सम्पूर्ण सम्झौता गठन गर्दछन्। यी सर्तहरूअन्तर्गत कुनै अधिकार प्रयोग नगर्नु त्यस्तो अधिकारको त्याग मानिने छैन।</p>
 
                 <h2>१४. सम्पर्क</h2>
-                <p>यी प्रयोगका सर्तहरूबारे प्रश्न वा सूचनाका लागि कृपया देहायमा लेख्नुहोस्:</p>
-                <p>
-                    नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>
-                    गण्डकी प्रदेश, कास्की जिल्ला<br>
-                    पोखरा महानगरपालिका वडा नं. २, नेपाल<br>
-                    इमेल: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
-                </p>
+                <p>यी प्रयोगका सर्तहरूबारे प्रश्न वा सूचनाका लागि कृपया <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।</p>
 
                 <p class="updated">यी प्रयोगका सर्तहरू अन्तिम पटक २०८३ मंसिर २७ मा अद्यावधिक गरिएका हुन्।</p>
             `,
@@ -533,7 +506,6 @@
                 terms: "प्रयोगका सर्तहरू",
                 privacy: "गोपनीयता नीति",
                 cookie: "कुकी नीति",
-                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
             cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
@@ -583,7 +555,6 @@
     function buildMain(lang) {
         const d = content[lang];
         document.getElementById("pageTitle").innerText = d.page.title;
-        document.getElementById("pageMeta").innerText = d.page.meta;
         document.getElementById("policyContent").innerHTML = d.htmlContent;
     }
 
@@ -592,7 +563,6 @@
         document.getElementById("termsLink").innerText = d.footer.terms;
         document.getElementById("privacyLink").innerText = d.footer.privacy;
         document.getElementById("cookieLink").innerText = d.footer.cookie;
-        document.getElementById("footerInfo").innerText = d.footer.info;
         document.getElementById("footerText").innerText = d.footer.copyright;
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
