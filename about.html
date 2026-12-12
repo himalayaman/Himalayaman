@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>About | Nepal Law Group Private Limited</title>
-    <meta name="description" content="About Nepal Law Group Private Limited — a Pokhara-based private limited company registered under the Company Act, 2063, engaged in publishing, legal research and documentation, social-science research, and professional office support.">
+    <title>About | Nepal Law Group</title>
+    <meta name="description" content="About Nepal Law Group — a Pokhara-based private limited company registered under the Company Act, 2063.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -196,8 +196,6 @@
             padding-left: 1rem;
             margin-bottom: 1.1rem;
         }
-        .section p { color: #3c3c3c; margin-bottom: 1rem; }
-        .section p:last-child { margin-bottom: 0; }
 
         .facts-table {
             width: 100%;
@@ -222,40 +220,6 @@
         }
         .facts-table tr:last-child th,
         .facts-table tr:last-child td { border-bottom: none; }
-
-        .objectives-list {
-            list-style: none;
-            margin: 0.5rem 0 0;
-            padding: 0;
-            display: grid;
-            gap: 0.7rem;
-        }
-        .objectives-list li {
-            background: #ffffff;
-            border: 1px solid #e9ecef;
-            border-left: 4px solid #d6a12f;
-            border-radius: 0 8px 8px 0;
-            padding: 0.85rem 1rem;
-            font-size: 0.95rem;
-            color: #3c3c3c;
-        }
-        .objectives-list .obj-key {
-            font-weight: 700;
-            color: #b8891a;
-            margin-right: 0.4rem;
-        }
-
-        .note {
-            background: #f8f6f0;
-            border-left: 5px solid #d6a12f;
-            padding: 1.2rem 1.4rem;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.92rem;
-            color: #5c5c5c;
-            margin-top: 1.6rem;
-        }
-        .note p { margin-bottom: 0.7rem; }
-        .note p:last-child { margin-bottom: 0; }
 
         .cta-band {
             background: #f8f6f0;
@@ -311,13 +275,6 @@
             transition: color 0.2s;
         }
         .footer-policy a:hover { color: #d6a12f; }
-        .footer-info {
-            font-size: 0.82rem;
-            color: #6b7b8c;
-            max-width: 820px;
-            margin: 0 auto 0.6rem;
-            line-height: 1.7;
-        }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
         /* ---------- Responsive ---------- */
@@ -341,9 +298,9 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
-            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
-            <span class="brand-name" id="headerBrand">Nepal Law Group Private Limited</span>
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group — home">
+            <img src="/images/logo.png" alt="Nepal Law Group logo" class="logo-small">
+            <span class="brand-name" id="headerBrand">Nepal Law Group</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
@@ -379,7 +336,6 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-info" id="footerInfo"></div>
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
@@ -399,7 +355,8 @@
     /* ---------------- Bilingual content ---------------- */
     const content = {
         en: {
-            brand: "Nepal Law Group Private Limited",
+            brand: "Nepal Law Group",
+            pageTitle: "About | Nepal Law Group",
             nav: [
                 { label: "Home", href: "index.html" },
                 { label: "About", href: "about.html", active: true },
@@ -409,61 +366,17 @@
                 { label: "Contact", href: "contact.html" }
             ],
             head: {
-                title: "About Nepal Law Group Private Limited",
-                lead: "Nepal Law Group Private Limited is a private limited company registered under the Company Act, 2063, with its registered office in Pokhara, Kaski. We work across publishing, legal research and documentation, social-science research, and professional office support."
-            },
-            who: {
-                title: "Who We Are",
-                paras: [
-                    "Nepal Law Group Private Limited was incorporated under the Company Act, 2063. Its registered office is located in Gandaki Province, Kaski District, Pokhara Metropolitan City, Ward No. 2, Nepal.",
-                    "The company was founded by Anil Karki. Its authorized capital is NPR 2,500,000, divided into 25,000 ordinary shares of NPR 100 each. The issued and paid-up capital is NPR 1,500,000.",
-                    "The company’s registered objectives cover publishing, legal research and documentation, social-science and humanities research, office administrative and support activities, and other professional, scientific and technical activities. Every activity is carried out within these registered objectives and in accordance with applicable Nepali law."
-                ]
+                title: "About Nepal Law Group",
+                lead: "Nepal Law Group is a private limited company registered under the Company Act, 2063, with its registered office in Pokhara, Kaski."
             },
             facts: {
                 title: "Corporate Information",
                 rows: [
-                    ["Legal name", "Nepal Law Group Private Limited"],
-                    ["Nepali name", "नेपाल ल ग्रुप प्राइभेट लिमिटेड"],
+                    ["Name", "Nepal Law Group"],
+                    ["Nepali name", "नेपाल ल ग्रुप"],
                     ["Registration law", "Company Act, 2063"],
                     ["Registration No.", "17366"],
-                    ["Registered office", "Gandaki Province, Kaski District, Pokhara Metropolitan City, Ward No. 2"],
-                    ["Founder", "Anil Karki"],
-                    ["Authorized capital", "NPR 2,500,000"],
-                    ["Issued capital", "NPR 1,500,000"],
-                    ["Paid-up capital", "NPR 1,500,000"],
-                    ["Share structure", "25,000 ordinary shares of NPR 100 each"],
-                    ["Founder’s subscribed shares", "15,000 shares"]
-                ]
-            },
-            objectives: {
-                title: "Our Registered Objectives",
-                intro: "The following objectives are recorded in the Memorandum of Association of the company:",
-                items: [
-                    ["(a)", "Publication of books"],
-                    ["(b)", "Publication of newspapers, magazines, and journals"],
-                    ["(c)", "Other publishing-related activities"],
-                    ["(d)", "Legal activities"],
-                    ["(e)", "Research and experimental development in social sciences and humanities"],
-                    ["(f)", "Office administrative and allied support activities"],
-                    ["(g)", "Photocopying, preparation of necessary documents, and other specialised office support activities"],
-                    ["(h)", "Other professional, scientific, and technical activities not classified elsewhere"]
-                ]
-            },
-            approach: {
-                title: "How We Work",
-                paras: [
-                    "Compliance first. Where an activity requires a licence, permission, or approval under prevailing law, we undertake it only after obtaining the required approval. As provided in our Memorandum of Association, a copy of any such approval is submitted to the Office of the Company Registrar within fifteen days of receipt.",
-                    "Within registered objectives. We do not undertake activities outside the objects recorded in our Memorandum of Association.",
-                    "Clear roles. Nepal Law Group Private Limited is a company, not a law firm. Legal research, documentation, and publication support are provided within the company’s registered objectives; they do not constitute legal representation or legal advice unless separately agreed in writing and permitted by law.",
-                    "Professional standards. Work is carried out with attention to accuracy, confidentiality, and the standards expected of a professionally managed company."
-                ]
-            },
-            disclaimer: {
-                title: "Important Note",
-                paras: [
-                    "The information on this page is provided for general information about Nepal Law Group Private Limited. It is not legal advice and should not be relied upon as legal advice.",
-                    "Viewing this page or contacting the company does not create a client, advocate, or professional relationship. Any professional engagement is subject to a separate written agreement and applicable law."
+                    ["Registered office", "Gandaki Province, Kaski District, Pokhara Metropolitan City, Ward No. 2"]
                 ]
             },
             cta: {
@@ -475,7 +388,6 @@
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
                 cookie: "Cookie Policy",
-                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
             cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
@@ -483,7 +395,8 @@
             cookieReject: "Reject"
         },
         np: {
-            brand: "नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            brand: "नेपाल ल ग्रुप",
+            pageTitle: "हाम्रो बारेमा | नेपाल ल ग्रुप",
             nav: [
                 { label: "गृह पृष्ठ", href: "index.html" },
                 { label: "हाम्रो बारेमा", href: "about.html", active: true },
@@ -493,61 +406,17 @@
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             head: {
-                title: "नेपाल ल ग्रुप प्राइभेट लिमिटेडको बारेमा",
-                lead: "नेपाल ल ग्रुप प्राइभेट लिमिटेड कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। यसको रजिस्टर्ड कार्यालय कास्की जिल्लाको पोखरामा रहेको छ। हामी प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ, सामाजिक विज्ञान अनुसन्धान र व्यावसायिक कार्यालय सहयोगमा क्रियाशील छौं।"
-            },
-            who: {
-                title: "हामी को हौं",
-                paras: [
-                    "नेपाल ल ग्रुप प्राइभेट लिमिटेड कम्पनी ऐन, २०६३ अन्तर्गत स्थापित भएको हो। यसको रजिस्टर्ड कार्यालय गण्डकी प्रदेश, कास्की जिल्ला, पोखरा महानगरपालिका वडा नं. २ मा रहेको छ।",
-                    "कम्पनीका संस्थापक अनिल कार्की हुनुहुन्छ। कम्पनीको अधिकृत पूँजी रु. २५,००,००० (प्रतिशेयर रु. १०० दरका २५,००० कित्ता साधारण शेयर) र चुक्ता पूँजी रु. १५,००,००० रहेको छ।",
-                    "कम्पनीका दर्ता भएका उद्देश्यहरूमा प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ, सामाजिक विज्ञान तथा मानविकी अनुसन्धान, कार्यालय प्रशासनिक तथा सहयोगी क्रियाकलाप, र अन्य पेशागत, वैज्ञानिक तथा प्राविधिक क्रियाकलापहरू समावेश छन्। सम्पूर्ण क्रियाकलाप यी दर्ता भएका उद्देश्यभित्र रही प्रचलित नेपाली कानूनको अधीनमा सञ्चालन गरिन्छ।"
-                ]
+                title: "नेपाल ल ग्रुपको बारेमा",
+                lead: "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। यसको रजिस्टर्ड कार्यालय कास्की जिल्लाको पोखरामा रहेको छ।"
             },
             facts: {
                 title: "कम्पनीसम्बन्धी जानकारी",
                 rows: [
-                    ["कानूनी नाम", "Nepal Law Group Private Limited"],
-                    ["नेपाली नाम", "नेपाल ल ग्रुप प्राइभेट लिमिटेड"],
+                    ["नाम", "नेपाल ल ग्रुप"],
+                    ["अंग्रेजी नाम", "Nepal Law Group"],
                     ["दर्ता आधार", "कम्पनी ऐन, २०६३"],
                     ["दर्ता नं.", "१७३६६"],
-                    ["रजिस्टर्ड कार्यालय", "गण्डकी प्रदेश, कास्की जिल्ला, पोखरा महानगरपालिका वडा नं. २"],
-                    ["संस्थापक", "अनिल कार्की"],
-                    ["अधिकृत पूँजी", "रु. २५,००,०००"],
-                    ["जारी पूँजी", "रु. १५,००,०००"],
-                    ["चुक्ता पूँजी", "रु. १५,००,०००"],
-                    ["शेयर संरचना", "प्रतिशेयर रु. १०० दरका २५,००० कित्ता साधारण शेयर"],
-                    ["संस्थापकले लिन कबुल गरेको शेयर", "१५,००० कित्ता"]
-                ]
-            },
-            objectives: {
-                title: "हाम्रा दर्ता भएका उद्देश्यहरू",
-                intro: "कम्पनीको प्रबन्धपत्रमा देहायका उद्देश्यहरू उल्लेख गरिएका छन्:",
-                items: [
-                    ["(क)", "पुस्तकको प्रकाशन"],
-                    ["(ख)", "अखबार, पत्रिका र जर्नलहरूको प्रकाशन"],
-                    ["(ग)", "अन्य प्रकाशनसम्बन्धी क्रियाकलापहरू"],
-                    ["(घ)", "कानूनी क्रियाकलापहरू"],
-                    ["(ङ)", "सामाजिक विज्ञान एवं मानविकीसम्बन्धी अनुसन्धान एवं प्रयोगात्मक विकास"],
-                    ["(च)", "कार्यालयको प्रशासनिक तथा सहयोगी संयुक्त क्रियाकलापहरू"],
-                    ["(छ)", "फोटोकपी गर्ने, आवश्यक कागजपत्रहरू तयार गर्ने र अन्य विशेष कार्यालयसम्बन्धी सहयोगी क्रियाकलापहरू"],
-                    ["(ज)", "अन्यत्र कतै वर्गीकरण नगरिएका अन्य पेशागत तथा वैज्ञानिक र प्राविधिक क्रियाकलापहरू"]
-                ]
-            },
-            approach: {
-                title: "हामी कसरी काम गर्छौं",
-                paras: [
-                    "कानूनको पालना पहिले। प्रचलित कानून बमोजिम इजाजत, अनुमति वा स्वीकृति आवश्यक पर्ने क्रियाकलाप सम्बन्धित निकायबाट आवश्यक अनुमति प्राप्त भएपछि मात्र सञ्चालन गरिन्छ। प्रबन्धपत्रको व्यवस्था बमोजिम त्यस्तो अनुमतिको प्रतिलिपि प्राप्त भएको पन्ध्र दिनभित्र कम्पनी रजिष्ट्रारको कार्यालयमा पेश गरिन्छ।",
-                    "दर्ता भएका उद्देश्यभित्र। प्रबन्धपत्रमा उल्लेख भएका उद्देश्य बाहिरका क्रियाकलापहरू हामी सञ्चालन गर्दैनौं।",
-                    "स्पष्ट भूमिका। नेपाल ल ग्रुप प्राइभेट लिमिटेड एक कम्पनी हो, कानून व्यवसायीको फर्म होइन। कानूनी अनुसन्धान, लेखाबुझ तथा प्रकाशन सहयोग कम्पनीका दर्ता भएका उद्देश्यभित्र रही प्रदान गरिन्छ; यो कानूनी प्रतिनिधित्व वा कानूनी सल्लाह होइन, सिवाय छुट्टै लिखित सम्झौता भएको र कानूनले अनुमति दिएको अवस्थामा।",
-                    "व्यावसायिक मापदण्ड। काम सटीकता, गोपनीयता र व्यावसायिक रूपमा सञ्चालित कम्पनीबाट अपेक्षित मापदण्डको पालना गर्दै सम्पन्न गरिन्छ।"
-                ]
-            },
-            disclaimer: {
-                title: "महत्त्वपूर्ण सूचना",
-                paras: [
-                    "यस पृष्ठमा रहेको जानकारी नेपाल ल ग्रुप प्राइभेट लिमिटेडको बारेमा सामान्य जानकारीका लागि मात्र हो। यो कानूनी सल्लाह होइन र कानूनी सल्लाहका रूपमा भर पर्नु हुँदैन।",
-                    "यस पृष्ठ हेर्नु वा कम्पनीसँग सम्पर्क गर्नुबाट ग्राहक, अधिवक्ता वा व्यावसायिक सम्बन्ध सिर्जना हुँदैन। कुनै पनि व्यावसायिक सेवा छुट्टै लिखित सम्झौता र प्रचलित कानूनको अधीनमा मात्र प्रदान गरिनेछ।"
+                    ["रजिस्टर्ड कार्यालय", "गण्डकी प्रदेश, कास्की जिल्ला, पोखरा महानगरपालिका वडा नं. २"]
                 ]
             },
             cta: {
@@ -559,7 +428,6 @@
                 terms: "प्रयोगका सर्तहरू",
                 privacy: "गोपनीयता नीति",
                 cookie: "कुकी नीति",
-                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
             cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
@@ -609,18 +477,9 @@
     function buildMain(lang) {
         const d = content[lang];
 
-        const whoParas = d.who.paras.map(p => `<p>${p}</p>`).join("");
-
         const factRows = d.facts.rows.map(([k, v]) =>
             `<tr><th scope="row">${k}</th><td>${v}</td></tr>`
         ).join("");
-
-        const objectiveItems = d.objectives.items.map(([key, text]) =>
-            `<li><span class="obj-key">${key}</span>${text}</li>`
-        ).join("");
-
-        const approachParas = d.approach.paras.map(p => `<p>${p}</p>`).join("");
-        const disclaimerParas = d.disclaimer.paras.map(p => `<p>${p}</p>`).join("");
 
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
@@ -629,31 +488,10 @@
             </header>
 
             <section class="section">
-                <h2>${d.who.title}</h2>
-                ${whoParas}
-            </section>
-
-            <section class="section">
                 <h2>${d.facts.title}</h2>
                 <table class="facts-table">
                     <tbody>${factRows}</tbody>
                 </table>
-            </section>
-
-            <section class="section">
-                <h2>${d.objectives.title}</h2>
-                <p>${d.objectives.intro}</p>
-                <ul class="objectives-list">${objectiveItems}</ul>
-            </section>
-
-            <section class="section">
-                <h2>${d.approach.title}</h2>
-                ${approachParas}
-            </section>
-
-            <section class="section">
-                <h2>${d.disclaimer.title}</h2>
-                <div class="note">${disclaimerParas}</div>
             </section>
 
             <section class="cta-band">
@@ -671,7 +509,6 @@
         document.getElementById("termsLink").innerText = d.footer.terms;
         document.getElementById("privacyLink").innerText = d.footer.privacy;
         document.getElementById("cookieLink").innerText = d.footer.cookie;
-        document.getElementById("footerInfo").innerText = d.footer.info;
         document.getElementById("footerText").innerText = d.footer.copyright;
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
@@ -684,9 +521,7 @@
         currentLang = lang;
 
         document.getElementById("headerBrand").innerText = content[lang].brand;
-        document.title = (lang === "np")
-            ? "हाम्रो बारेमा | नेपाल ल ग्रुप प्राइभेट लिमिटेड"
-            : "About | Nepal Law Group Private Limited";
+        document.title = content[lang].pageTitle;
         document.documentElement.lang = (lang === "np") ? "ne" : "en";
 
         buildNav(lang);
