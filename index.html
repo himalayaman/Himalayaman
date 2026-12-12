@@ -224,13 +224,16 @@
         }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Layout / sections ---------- */
+        /* ---------- Layout / hero ---------- */
         .main-content {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 0 24px 3rem;
+            padding: 0 24px 4rem;
         }
-        .hero { padding: 3.5rem 0 1rem; text-align: center; }
+        .hero {
+            padding: 4.5rem 0 2rem;
+            text-align: center;
+        }
         .hero h1 {
             font-family: 'Merriweather', serif;
             font-size: clamp(1.7rem, 3.4vw, 2.5rem);
@@ -238,7 +241,7 @@
             line-height: 1.25;
             color: #3f3f3f;
             max-width: 860px;
-            margin: 0 auto 1.2rem;
+            margin: 0 auto 1.5rem;
         }
         .hero .lead {
             font-size: 1.05rem;
@@ -246,12 +249,14 @@
             margin: 0 auto;
             color: #5c5c5c;
         }
+        .hero .lead + .lead { margin-top: 1.1rem; }
+
         .hero-actions {
             display: flex;
             justify-content: center;
             gap: 1rem;
             flex-wrap: wrap;
-            margin-top: 2rem;
+            margin-top: 2.2rem;
         }
         .btn {
             display: inline-block;
@@ -270,63 +275,6 @@
             color: #b8891a;
         }
         .btn-outline:hover { background: #f8f6f0; color: #b8891a; }
-
-        .section { margin: 3.5rem 0; }
-        .section h2 {
-            font-family: 'Merriweather', serif;
-            font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 1rem;
-        }
-        .section p { margin-bottom: 1rem; }
-        .section .intro { color: #5c5c5c; margin-bottom: 1.6rem; }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.2rem;
-        }
-        .service-card {
-            background: #ffffff;
-            border: 1px solid #e9ecef;
-            border-top: 4px solid #d6a12f;
-            border-radius: 10px;
-            padding: 1.4rem;
-            transition: box-shadow 0.2s, transform 0.2s;
-        }
-        .service-card:hover {
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-            transform: translateY(-2px);
-        }
-        .service-card h3 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.55rem;
-        }
-        .service-card p { font-size: 0.94rem; color: #5c5c5c; margin: 0; }
-
-        .cta-band {
-            background: #f8f6f0;
-            border-left: 6px solid #d6a12f;
-            padding: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin: 3.5rem 0 1rem;
-        }
-        .cta-band h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.4rem;
-        }
-        .cta-band p { margin: 0; color: #5c5c5c; font-size: 0.95rem; }
 
         /* ---------- Footer ---------- */
         .footer {
@@ -367,6 +315,7 @@
             .initial-brand-np { font-size: 2.2rem; }
             .initial-brand-en { font-size: 1.6rem; }
             .initial-logo img { height: 160px; }
+            .hero { padding: 3rem 0 1.5rem; }
         }
     </style>
 </head>
@@ -458,39 +407,13 @@
             ],
             hero: {
                 title: "Publishing legal knowledge. Supporting legal research. Strengthening professional law practice.",
-                lead: "Nepal Law Group is a Pokhara-based private limited company registered under the Company Act, 2063. We work across publishing, legal research and documentation, and social-science research.",
+                lead: [
+                    "Nepal Law Group is a private limited company registered under the Company Act, 2063. We work across three connected areas — publishing legal and scholarly material, supporting legal research and documentation, and carrying out research in the social sciences and humanities.",
+                    "Our publishing work covers books, journals, and other materials for practitioners, researchers, and institutions. Our research and documentation work provides structured support for legal study, statutory and case-law analysis, and the preparation and organisation of legal materials. Our social-science research contributes to a wider understanding of law, institutions, and professional practice.",
+                    "All of our activities are carried out within the objectives recorded in our Memorandum and Articles of Association and in compliance with applicable Nepali law."
+                ],
                 btn1: "Explore Our Services",
                 btn2: "Contact Us"
-            },
-            about: {
-                title: "About Us",
-                paras: [
-                    "Nepal Law Group is a private limited company incorporated under the Company Act, 2063."
-                ],
-                btn: "Read more about us"
-            },
-            services: {
-                title: "What We Do",
-                intro: "Our activities are carried out within the objectives registered in our Memorandum and Articles of Association and in compliance with applicable Nepali law.",
-                items: [
-                    {
-                        title: "Book and Periodical Publishing",
-                        desc: "Publication of books, newspapers, magazines, journals, and other published materials, including editorial and documentation support."
-                    },
-                    {
-                        title: "Legal Research and Documentation",
-                        desc: "Legal research, legal documentation support, and publication of legal materials. This does not constitute legal representation or legal advice."
-                    },
-                    {
-                        title: "Social Science and Humanities Research",
-                        desc: "Research and experimental development in social sciences and humanities, including research documentation and knowledge dissemination."
-                    }
-                ]
-            },
-            cta: {
-                title: "Have a publishing, research, or documentation requirement?",
-                text: "Contact our office to discuss how Nepal Law Group can support your work.",
-                btn: "Contact Us"
             },
             footer: {
                 terms: "Terms of Use",
@@ -514,39 +437,13 @@
             ],
             hero: {
                 title: "कानूनी ज्ञान प्रकाशन, कानूनी अनुसन्धान र व्यावसायिक कानून अभ्यास सुदृढीकरण।",
-                lead: "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको, पोखरामा रजिस्टर्ड कार्यालय रहेको प्राइभेट लिमिटेड कम्पनी हो। हामी प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ र सामाजिक विज्ञान अनुसन्धानमा क्रियाशील छौं।",
+                lead: [
+                    "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। हामी तीन परस्पर सम्बन्धित क्षेत्रमा काम गर्दछौं — कानूनी तथा शैक्षिक सामग्रीको प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझमा सहयोग, र सामाजिक विज्ञान तथा मानविकीमा अनुसन्धान।",
+                    "हाम्रो प्रकाशन कार्यले पेशाविद्, अनुसन्धानकर्ता तथा संस्थाका लागि पुस्तक, जर्नल तथा अन्य सामग्री समेट्दछ। हाम्रो अनुसन्धान तथा लेखाबुझ कार्यले कानूनी अध्ययन, कानून तथा नजिरको विश्लेषण, र कानूनी सामग्री तयार तथा व्यवस्थित गर्न व्यवस्थित सहयोग प्रदान गर्दछ। हाम्रो सामाजिक विज्ञान अनुसन्धानले कानून, संस्था तथा पेशागत अभ्यासबारे व्यापक बुझाइमा योगदान पुर्‍याउँछ।",
+                    "हाम्रा सम्पूर्ण क्रियाकलाप प्रबन्धपत्र तथा नियमावलीमा उल्लेखित उद्देश्यभित्र रही प्रचलित नेपाली कानूनको अधीनमा सञ्चालन गरिन्छ।"
+                ],
                 btn1: "हाम्रा सेवाहरू",
                 btn2: "सम्पर्क गर्नुहोस्"
-            },
-            about: {
-                title: "हाम्रो बारेमा",
-                paras: [
-                    "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो।"
-                ],
-                btn: "थप जान्नुहोस्"
-            },
-            services: {
-                title: "हामी के गर्छौं",
-                intro: "हाम्रा सम्पूर्ण क्रियाकलाप प्रबन्धपत्र तथा नियमावलीमा उल्लेखित उद्देश्यभित्र रही प्रचलित नेपाली कानूनको अधीनमा सञ्चालन गरिन्छ।",
-                items: [
-                    {
-                        title: "पुस्तक तथा पत्रपत्रिका प्रकाशन",
-                        desc: "पुस्तक, अखबार, पत्रिका, जर्नल तथा अन्य प्रकाशन सामग्रीको प्रकाशन, सम्पादन तथा लेखाबुझ सहयोग।"
-                    },
-                    {
-                        title: "कानूनी अनुसन्धान तथा लेखाबुझ",
-                        desc: "कानूनी अनुसन्धान, कानूनी कागजात तयारी तथा कानूनी सामग्रीको प्रकाशन सहयोग। यो कानूनी प्रतिनिधित्व वा कानूनी सल्लाह होइन।"
-                    },
-                    {
-                        title: "सामाजिक विज्ञान तथा मानविकी अनुसन्धान",
-                        desc: "सामाजिक विज्ञान र मानविकी क्षेत्रमा अनुसन्धान तथा प्रयोगात्मक विकास, अनुसन्धान लेखाबुझ र ज्ञान प्रसार।"
-                    }
-                ]
-            },
-            cta: {
-                title: "प्रकाशन, अनुसन्धान वा लेखाबुझसम्बन्धी आवश्यकता छ?",
-                text: "नेपाल ल ग्रुपले तपाईंको काममा कसरी सहयोग गर्न सक्छ भन्नेबारे छलफल गर्न हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।",
-                btn: "सम्पर्क गर्नुहोस्"
             },
             footer: {
                 terms: "प्रयोगका सर्तहरू",
@@ -604,45 +501,17 @@
 
     function buildMain(lang) {
         const d = content[lang];
-        const main = document.getElementById("mainContent");
 
-        const aboutHtml = d.about.paras.map(p => `<p>${p}</p>`).join("");
+        const leadHtml = d.hero.lead.map(p => `<p class="lead">${p}</p>`).join("");
 
-        const servicesHtml = d.services.items.map(s => `
-            <article class="service-card">
-                <h3>${s.title}</h3>
-                <p>${s.desc}</p>
-            </article>
-        `).join("");
-
-        main.innerHTML = `
+        document.getElementById("mainContent").innerHTML = `
             <section class="hero">
                 <h1>${d.hero.title}</h1>
-                <p class="lead">${d.hero.lead}</p>
+                ${leadHtml}
                 <div class="hero-actions">
                     <a href="services.html" class="btn">${d.hero.btn1}</a>
                     <a href="contact.html" class="btn btn-outline">${d.hero.btn2}</a>
                 </div>
-            </section>
-
-            <section class="section" id="about">
-                <h2>${d.about.title}</h2>
-                ${aboutHtml}
-                <a href="about.html" class="btn btn-outline">${d.about.btn}</a>
-            </section>
-
-            <section class="section" id="services">
-                <h2>${d.services.title}</h2>
-                <p class="intro">${d.services.intro}</p>
-                <div class="services-grid">${servicesHtml}</div>
-            </section>
-
-            <section class="cta-band">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
-                <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
     }
