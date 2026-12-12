@@ -32,21 +32,20 @@
             height: 220px;
             width: auto;
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
-        .initial-brand-np {
+        .initial-brand {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.2rem 1rem;
             font-family: 'Merriweather', serif;
-            font-size: 3rem;
-            font-weight: 800;
-            color: #545454;
-            margin-bottom: 0.25rem;
-        }
-        .initial-brand-en {
-            font-family: 'Merriweather', serif;
-            font-size: 2.2rem;
+            font-size: clamp(1.4rem, 3.5vw, 2.4rem);
             font-weight: 800;
             color: #545454;
             margin-bottom: 2rem;
+            line-height: 1.3;
         }
         .initial-lang {
             display: flex;
@@ -63,13 +62,13 @@
             border: none;
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
-            font-weight: 600;
-            padding: 0.45rem 1.5rem;
+            font-weight: 500;
+            padding: 0.45rem 1.3rem;
             border-radius: 60px;
             cursor: pointer;
             transition: all 0.2s;
             color: #545454;
-            min-width: 60px;
+            min-width: 80px;
         }
         .lang-btn:hover { background: #d6a12f; color: #ffffff; }
 
@@ -178,7 +177,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu ---------- */
+        /* ---------- Mobile menu (boxed tabs) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -189,6 +188,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
             visibility: hidden;
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
@@ -197,40 +197,53 @@
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            text-align: center;
-            background: white;
-            padding: 2rem 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 340px;
+            background: #ffffff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.10);
             border: 1px solid #e9ecef;
-            max-width: calc(100vw - 3rem);
         }
-        .mobile-nav a {
+        #mobileNav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        #mobileNav a {
+            display: block;
             color: #545454;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 500;
-            padding: 0.35rem 1rem;
-            transition: color 0.2s;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.2s;
         }
-        .mobile-nav a:hover,
-        .mobile-nav a.active { color: #d6a12f; }
+        #mobileNav a:hover,
+        #mobileNav a.active {
+            color: #b8891a;
+            border-color: #d6a12f;
+            background: #f8f6f0;
+        }
         .mobile-lang {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 0.8rem;
-            padding-top: 1rem;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
             border-top: 1px solid #e9ecef;
         }
         .mobile-lang button {
             background: #e9ecef;
             border: none;
             font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.45rem 1.2rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
@@ -328,22 +341,25 @@
         @media (max-width: 480px) {
             .header-inner { padding: 0 16px; gap: 0.6rem; }
             .header-tools { gap: 0.5rem; }
-            .logo-small { height: 36px; }
+            /* Larger logo in mobile view */
+            .logo-small { height: 52px; }
             .brand-name { font-size: 0.78rem; }
             .lang-switch { padding: 0.15rem; }
             .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
             .hamburger span { width: 22px; }
             .initial-hero { padding: 1.5rem; }
-            .initial-logo img { height: 150px; }
-            .initial-brand-np { font-size: 2.1rem; }
-            .initial-brand-en { font-size: 1.4rem; }
-            .lang-btn { font-size: 0.95rem; padding: 0.4rem 1.1rem; min-width: 52px; }
+            .initial-logo img { height: 160px; }
+            .initial-brand { font-size: 1.35rem; gap: 0.1rem 0.7rem; margin-bottom: 1.6rem; }
+            .lang-btn { font-size: 0.95rem; padding: 0.4rem 1rem; min-width: 76px; }
             .hero h1 { font-size: 1.55rem; }
             .hero .lead { font-size: 0.96rem; }
+            .mobile-nav { padding: 1.2rem; }
+            #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
         }
         @media (max-width: 360px) {
             /* Hide brand text on very narrow screens; logo alone identifies the site */
             .brand-name { display: none; }
+            .logo-small { height: 50px; }
         }
     </style>
 </head>
@@ -354,11 +370,13 @@
     <div class="initial-logo">
         <img src="/images/logo.png" alt="Nepal Law Group logo">
     </div>
-    <div class="initial-brand-np">नेपाल ल ग्रुप</div>
-    <div class="initial-brand-en">Nepal Law Group</div>
+    <div class="initial-brand">
+        <span>Nepal Law Group</span>
+        <span>नेपाल ल ग्रुप</span>
+    </div>
     <div class="initial-lang">
-        <button class="lang-btn" id="initialLangEn">E</button>
-        <button class="lang-btn" id="initialLangNp">ने</button>
+        <button class="lang-btn" id="initialLangEn">English</button>
+        <button class="lang-btn" id="initialLangNp">नेपाली</button>
     </div>
 </div>
 
