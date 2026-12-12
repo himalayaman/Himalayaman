@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <!--
         BEFORE PUBLISHING:
-        1. Confirm the domain. This page refers to nepallawgroup.org; the contact
-           page uses nepallawgroup.com. Pick one and use it everywhere.
+        1. The site's canonical domain is now treated as nepallawgroup.com,
+           consistent with the Privacy Policy and Terms of Use.
         2. If you add analytics, embedded video, social plugins, or a server-side
            form, this policy MUST be updated to describe them.
         3. The cookie banner's Accept/Reject buttons currently record a choice but
@@ -54,7 +54,7 @@
         .logo-small { height: 46px; width: auto; }
         .brand-name {
             font-family: 'Merriweather', serif;
-            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
+            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
             font-weight: 700;
             color: #545454;
             text-decoration: none;
@@ -191,11 +191,7 @@
             font-weight: 800;
             color: #3f3f3f;
             line-height: 1.25;
-            margin-bottom: 0.7rem;
-        }
-        .page-head .meta {
-            font-size: 0.88rem;
-            color: #8a8478;
+            margin-bottom: 0;
         }
 
         .policy-content { padding: 0.5rem 0 0; }
@@ -205,8 +201,6 @@
             font-weight: 700;
             color: #3f3f3f;
             margin: 2rem 0 0.7rem;
-            border-left: 4px solid #d6a12f;
-            padding-left: 1rem;
             line-height: 1.35;
         }
         .policy-content h2:first-child { margin-top: 0; }
@@ -306,13 +300,6 @@
             transition: color 0.2s;
         }
         .footer-policy a:hover { color: #d6a12f; }
-        .footer-info {
-            font-size: 0.82rem;
-            color: #6b7b8c;
-            max-width: 820px;
-            margin: 0 auto 0.6rem;
-            line-height: 1.7;
-        }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
         /* ---------- Responsive ---------- */
@@ -328,7 +315,7 @@
             .policy-content th { white-space: normal; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
+            .brand-name { font-size: 0.72rem; }
             .logo-small { height: 38px; }
         }
     </style>
@@ -346,8 +333,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">EN</button>
-                <button type="button" data-lang="np">नेपाली</button>
+                <button type="button" data-lang="en">E</button>
+                <button type="button" data-lang="np">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -361,8 +348,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">English</button>
-            <button type="button" data-lang="np">नेपाली</button>
+            <button type="button" data-lang="en">E</button>
+            <button type="button" data-lang="np">ने</button>
         </div>
     </div>
 </div>
@@ -370,7 +357,6 @@
 <main class="main-content">
     <header class="page-head">
         <h1 id="pageTitle">Cookie Policy</h1>
-        <p class="meta" id="pageMeta"></p>
     </header>
     <div class="policy-content" id="policyContent"></div>
 </main>
@@ -381,7 +367,6 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-info" id="footerInfo"></div>
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
@@ -408,19 +393,18 @@
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
                 { label: "Publications", href: "publications.html" },
-                { label: "Research & Training", href: "research.html" },
+                { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
             page: {
-                title: "Cookie Policy",
-                meta: "Effective date: 13 December 2026 | Last updated: 13 December 2026"
+                title: "Cookie Policy"
             },
             htmlContent: `
                 <div class="callout">
                     <p><strong>In short:</strong> this website does not set any cookies. It does not use analytics, advertising, or tracking cookies. It uses two items of browser storage — one to remember your language choice and one to remember whether you closed the cookie banner. Font files are loaded from Google's servers, which involves a request to Google.</p>
                 </div>
 
-                <p>This Cookie Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), uses cookies and similar browser technologies on <strong>nepallawgroup.org</strong> (referred to as “the Website”).</p>
+                <p>This Cookie Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), uses cookies and similar browser technologies on <strong>nepallawgroup.com</strong> (referred to as “the Website”).</p>
 
                 <h2>1. What Cookies and Browser Storage Are</h2>
 
@@ -504,25 +488,19 @@
                 <h2>6. How to Clear or Block Browser Storage</h2>
                 <p>You can clear both items at any time, and the Website will continue to work. The exact steps depend on your browser:</p>
                 <ul>
-                    <li><strong>Chrome:</strong> Settings → Privacy and security → Third-party cookies → See all site data and permissions → find <code>nepallawgroup.org</code> → Delete.</li>
-                    <li><strong>Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data → Manage Data → select <code>nepallawgroup.org</code> → Remove.</li>
-                    <li><strong>Safari:</strong> Settings → Privacy → Manage Website Data → select <code>nepallawgroup.org</code> → Remove.</li>
-                    <li><strong>Edge:</strong> Settings → Cookies and site permissions → Manage and delete cookies and site data → See all cookies and site data → find <code>nepallawgroup.org</code> → Delete.</li>
+                    <li><strong>Chrome:</strong> Settings → Privacy and security → Third-party cookies → See all site data and permissions → find <code>nepallawgroup.com</code> → Delete.</li>
+                    <li><strong>Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data → Manage Data → select <code>nepallawgroup.com</code> → Remove.</li>
+                    <li><strong>Safari:</strong> Settings → Privacy → Manage Website Data → select <code>nepallawgroup.com</code> → Remove.</li>
+                    <li><strong>Edge:</strong> Settings → Cookies and site permissions → Manage and delete cookies and site data → See all cookies and site data → find <code>nepallawgroup.com</code> → Delete.</li>
                 </ul>
                 <p>You can also browse in a private or incognito window, which discards local storage when you close the window. If you block all site storage, the Website will still load, but it will not be able to remember your language choice, and the cookie banner will appear on each visit.</p>
 
                 <h2>7. Changes to This Policy</h2>
-                <p>We may update this Policy if the Website changes — for example, if we add analytics, embed a video, or introduce a server-side contact form. The current version, with its effective date, will always be on this page. Where a change is material, we will highlight it.</p>
+                <p>We may update this Policy if the Website changes — for example, if we add analytics, embed a video, or introduce a server-side contact form. The current version will always be on this page. Where a change is material, we will highlight it.</p>
                 <p>If we ever introduce cookies that require consent, we will not set them until you have given that consent, and this Policy will describe them before they are deployed.</p>
 
                 <h2>8. Contact</h2>
-                <p>For questions about this Cookie Policy or about browser storage on the Website, please write to:</p>
-                <p>
-                    Nepal Law Group Private Limited<br>
-                    Gandaki Province, Kaski District<br>
-                    Pokhara Metropolitan City, Ward No. 2, Nepal<br>
-                    Email: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
-                </p>
+                <p>For questions about this Cookie Policy or about browser storage on the Website, please <a href="contact.html">contact us</a>.</p>
 
                 <h2>9. Governing Law</h2>
                 <p>This Cookie Policy is governed by the laws of Nepal. Any dispute arising out of or in connection with it is subject to the jurisdiction of the courts of Kaski District, Nepal, being the district in which the Company's registered office is located, subject to any mandatory provision of Nepali law. This Policy should be read together with our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
@@ -533,7 +511,6 @@
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
                 cookie: "Cookie Policy",
-                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
             cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
@@ -548,19 +525,18 @@
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
                 { label: "प्रकाशनहरू", href: "publications.html" },
-                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             page: {
-                title: "कुकी नीति",
-                meta: "प्रभावी मिति: २०८३ मंसिर २७ | अन्तिम अद्यावधिक: २०८३ मंसिर २७"
+                title: "कुकी नीति"
             },
             htmlContent: `
                 <div class="callout">
                     <p><strong>संक्षेपमा:</strong> यस वेबसाइटले कुनै पनि कुकी सेट गर्दैन। यसले विश्लेषण, विज्ञापन वा ट्र्याकिङ कुकीहरू प्रयोग गर्दैन। यसले दुई ब्राउजर भण्डारण वस्तु प्रयोग गर्दछ — एउटा तपाईंको भाषा छनोट सम्झन र अर्को कुकी ब्यानर बन्द गर्नुभयो कि भनी अभिलेख राख्न। फन्ट फाइलहरू गुगलका सर्भरबाट लोड हुन्छन्, जसका लागि गुगलमा अनुरोध जान्छ।</p>
                 </div>
 
-                <p>यो कुकी नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.org</strong> वेबसाइटमा कुकी तथा समान ब्राउजर प्रविधिहरू कसरी प्रयोग गर्दछ भनी व्याख्या गर्दछ।</p>
+                <p>यो कुकी नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.com</strong> वेबसाइटमा कुकी तथा समान ब्राउजर प्रविधिहरू कसरी प्रयोग गर्दछ भनी व्याख्या गर्दछ।</p>
 
                 <h2>१. कुकी तथा ब्राउजर भण्डारण के हुन्</h2>
 
@@ -644,25 +620,19 @@
                 <h2>६. ब्राउजर भण्डारण कसरी खाली वा ब्लक गर्ने</h2>
                 <p>तपाईं कुनै पनि बेला दुवै वस्तु खाली गर्न सक्नुहुन्छ, र वेबसाइट कार्यरत रहनेछ। ठ्याक्कै प्रक्रिया तपाईंको ब्राउजरमा निर्भर हुन्छ:</p>
                 <ul>
-                    <li><strong>क्रोम:</strong> सेटिङ → गोपनीयता र सुरक्षा → तेस्रो पक्ष कुकी → सबै साइट डेटा र अनुमति हेर्नुहोस् → <code>nepallawgroup.org</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
-                    <li><strong>फायरफक्स:</strong> सेटिङ → गोपनीयता र सुरक्षा → कुकी र साइट डेटा → डेटा व्यवस्थापन → <code>nepallawgroup.org</code> छान्नुहोस् → हटाउनुहोस्।</li>
-                    <li><strong>सफारी:</strong> सेटिङ → गोपनीयता → वेबसाइट डेटा व्यवस्थापन → <code>nepallawgroup.org</code> छान्नुहोस् → हटाउनुहोस्।</li>
-                    <li><strong>एज:</strong> सेटिङ → कुकी र साइट अनुमति → कुकी र साइट डेटा व्यवस्थापन र मेटाउने → सबै कुकी र साइट डेटा हेर्नुहोस् → <code>nepallawgroup.org</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
+                    <li><strong>क्रोम:</strong> सेटिङ → गोपनीयता र सुरक्षा → तेस्रो पक्ष कुकी → सबै साइट डेटा र अनुमति हेर्नुहोस् → <code>nepallawgroup.com</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
+                    <li><strong>फायरफक्स:</strong> सेटिङ → गोपनीयता र सुरक्षा → कुकी र साइट डेटा → डेटा व्यवस्थापन → <code>nepallawgroup.com</code> छान्नुहोस् → हटाउनुहोस्।</li>
+                    <li><strong>सफारी:</strong> सेटिङ → गोपनीयता → वेबसाइट डेटा व्यवस्थापन → <code>nepallawgroup.com</code> छान्नुहोस् → हटाउनुहोस्।</li>
+                    <li><strong>एज:</strong> सेटिङ → कुकी र साइट अनुमति → कुकी र साइट डेटा व्यवस्थापन र मेटाउने → सबै कुकी र साइट डेटा हेर्नुहोस् → <code>nepallawgroup.com</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
                 </ul>
                 <p>तपाईं निजी वा इन्कग्निटो विन्डोमा ब्राउज गर्न पनि सक्नुहुन्छ, जसले विन्डो बन्द गर्दा स्थानीय भण्डारण खारेज गर्दछ। यदि तपाईंले सबै साइट भण्डारण ब्लक गर्नुभयो भने वेबसाइट लोड हुनेछ, तर तपाईंको भाषा छनोट सम्झन सक्दैन र कुकी ब्यानर प्रत्येक भ्रमणमा देखिनेछ।</p>
 
                 <h2>७. यस नीतिमा परिवर्तन</h2>
-                <p>वेबसाइट परिवर्तन भएमा — उदाहरणका लागि विश्लेषण थपिएमा, भिडियो इम्बेड गरिएमा वा सर्भर-साइड सम्पर्क फारम सुरु गरिएमा — हामी यो नीति अद्यावधिक गर्न सक्छौं। प्रभावी मितिसहितको पछिल्लो संस्करण सधैं यही पृष्ठमा रहनेछ। परिवर्तन महत्त्वपूर्ण भएमा हामी त्यसलाई स्पष्ट रूपमा देखाउनेछौं।</p>
+                <p>वेबसाइट परिवर्तन भएमा — उदाहरणका लागि विश्लेषण थपिएमा, भिडियो इम्बेड गरिएमा वा सर्भर-साइड सम्पर्क फारम सुरु गरिएमा — हामी यो नीति अद्यावधिक गर्न सक्छौं। पछिल्लो संस्करण सधैं यही पृष्ठमा रहनेछ। परिवर्तन महत्त्वपूर्ण भएमा हामी त्यसलाई स्पष्ट रूपमा देखाउनेछौं।</p>
                 <p>यदि हामीले कहिल्यै सहमति आवश्यक पर्ने कुकीहरू सुरु गर्यौं भने तपाईंले त्यस्तो सहमति नदिएसम्म ती सेट गरिने छैनन्, र ती तैनाथ गर्नुअघि यो नीतिले तिनको वर्णन गर्नेछ।</p>
 
                 <h2>८. सम्पर्क</h2>
-                <p>यस कुकी नीति वा वेबसाइटको ब्राउजर भण्डारणसम्बन्धी प्रश्नका लागि कृपया देहायमा लेख्नुहोस्:</p>
-                <p>
-                    नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>
-                    गण्डकी प्रदेश, कास्की जिल्ला<br>
-                    पोखरा महानगरपालिका वडा नं. २, नेपाल<br>
-                    इमेल: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
-                </p>
+                <p>यस कुकी नीति वा वेबसाइटको ब्राउजर भण्डारणसम्बन्धी प्रश्नका लागि कृपया <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।</p>
 
                 <h2>९. शासक कानून</h2>
                 <p>यो कुकी नीति नेपालको कानूनद्वारा शासित हुन्छ। यसबाट उत्पन्न हुने वा यससँग सम्बन्धित कुनै पनि विवाद कास्की जिल्ला, नेपालका अदालतहरूको अधिकार क्षेत्रमा पर्नेछ, जुन कम्पनीको रजिस्टर्ड कार्यालय रहेको जिल्ला हो, नेपाली कानूनका अनिवार्य प्रावधानहरूको अधीनमा रही। यो नीति हाम्रो <a href="privacy.html">गोपनीयता नीति</a> र <a href="terms.html">प्रयोगका सर्तहरू</a>सँगै पढ्नुपर्नेछ।</p>
@@ -673,7 +643,6 @@
                 terms: "प्रयोगका सर्तहरू",
                 privacy: "गोपनीयता नीति",
                 cookie: "कुकी नीति",
-                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
             cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
@@ -723,7 +692,6 @@
     function buildMain(lang) {
         const d = content[lang];
         document.getElementById("pageTitle").innerText = d.page.title;
-        document.getElementById("pageMeta").innerText = d.page.meta;
         document.getElementById("policyContent").innerHTML = d.htmlContent;
     }
 
@@ -732,7 +700,6 @@
         document.getElementById("termsLink").innerText = d.footer.terms;
         document.getElementById("privacyLink").innerText = d.footer.privacy;
         document.getElementById("cookieLink").innerText = d.footer.cookie;
-        document.getElementById("footerInfo").innerText = d.footer.info;
         document.getElementById("footerText").innerText = d.footer.copyright;
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
