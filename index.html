@@ -350,6 +350,9 @@
             .logo-small { height: 52px; }
             /* Larger brand name in mobile view */
             .brand-name { font-size: 1.1rem; }
+            /* Nepali brand name: Devanagari renders visually smaller,
+               so bump the size to balance the two languages */
+            html[lang="ne"] .brand-name { font-size: 1.35rem; }
             .lang-switch { padding: 0.15rem; }
             .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
             .hamburger span { width: 22px; }
@@ -375,6 +378,7 @@
         @media (max-width: 360px) {
             /* Brand text stays visible but compact on very narrow screens */
             .brand-name { font-size: 0.95rem; }
+            html[lang="ne"] .brand-name { font-size: 1.15rem; }
             .logo-small { height: 50px; }
         }
     </style>
