@@ -182,9 +182,8 @@
             font-weight: 800;
             color: #3f3f3f;
             line-height: 1.25;
-            margin-bottom: 0.9rem;
+            margin-bottom: 0;
         }
-        .page-head p { font-size: 1.05rem; color: #5c5c5c; max-width: 800px; }
 
         .section { margin: 3rem 0; }
         .section h2 {
@@ -366,8 +365,7 @@
                 { label: "Contact", href: "contact.html" }
             ],
             head: {
-                title: "About Nepal Law Group",
-                lead: "Nepal Law Group is a private limited company registered under the Company Act, 2063."
+                title: "About Us"
             },
             facts: {
                 title: "Corporate Information",
@@ -406,8 +404,7 @@
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             head: {
-                title: "नेपाल ल ग्रुपको बारेमा",
-                lead: "नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो।"
+                title: "हाम्रो बारेमा"
             },
             facts: {
                 title: "कम्पनीसम्बन्धी जानकारी",
@@ -484,7 +481,6 @@
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
                 <h1>${d.head.title}</h1>
-                <p>${d.head.lead}</p>
             </header>
 
             <section class="section">
