@@ -3,80 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nepal Law Group – Privacy Policy</title>
+    <title>Privacy Policy | Nepal Law Group Private Limited</title>
+    <meta name="description" content="Privacy Policy for the website of Nepal Law Group Private Limited — how we handle personal information, cookies, and enquiries.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <!--
+        BEFORE PUBLISHING:
+        1. Confirm the domain. The policy refers to nepallawgroup.org; the contact
+           page uses nepallawgroup.com. Pick one and use it everywhere.
+        2. If you add analytics (Google Analytics, Plausible, etc.), add a section
+           describing it and update the Cookie Policy to match.
+        3. If you replace the mailto contact form with a server endpoint, change
+           clause 3 to say that the form submits to a server and describe where
+           the data is stored.
+    -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             background: #ffffff;
             color: #545454;
-            line-height: 1.5;
+            line-height: 1.6;
             scroll-behavior: smooth;
         }
+
+        /* ---------- Header ---------- */
         .site-header {
             background: #ffffff;
-            padding: 1rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid #d6a12f;
             position: sticky;
             top: 0;
             z-index: 100;
         }
         .header-inner {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 0 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 1rem;
-            position: relative;
         }
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.7rem;
             text-decoration: none;
+            flex-shrink: 0;
         }
-        .logo-small {
-            height: 50px;
-            width: auto;
-        }
+        .logo-small { height: 46px; width: auto; }
         .brand-name {
             font-family: 'Merriweather', serif;
-            font-size: 1.4rem;
+            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #545454;
             text-decoration: none;
+            white-space: nowrap;
         }
-        /* Desktop navigation */
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             flex-wrap: wrap;
+            align-items: center;
         }
         .nav-links a {
             color: #545454;
             text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: 0.95rem;
             padding-bottom: 4px;
             border-bottom: 2px solid transparent;
             transition: all 0.2s;
+            white-space: nowrap;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #d6a12f;
-            border-bottom-color: #d6a12f;
+        .nav-links a:hover,
+        .nav-links a.active { color: #d6a12f; border-bottom-color: #d6a12f; }
+
+        .header-tools { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+        .lang-switch {
+            display: flex;
+            gap: 0.15rem;
+            background: #e9ecef;
+            padding: 0.2rem;
+            border-radius: 60px;
         }
-        /* Hamburger button (hidden on desktop) */
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
+            transition: all 0.2s;
+        }
+        .lang-switch button.active,
+        .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+
         .hamburger {
             display: none;
             background: none;
             border: none;
             cursor: pointer;
-            padding: 0.5rem;
+            padding: 0.4rem;
             z-index: 101;
         }
         .hamburger span {
@@ -88,13 +120,12 @@
             transition: 0.2s;
             border-radius: 2px;
         }
-        /* Mobile menu overlay */
+
+        /* ---------- Mobile menu ---------- */
         .mobile-menu {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: rgba(255,255,255,0.98);
             backdrop-filter: blur(4px);
             z-index: 200;
@@ -105,75 +136,150 @@
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
         }
-        .mobile-menu.active {
-            visibility: visible;
-            opacity: 1;
-        }
+        .mobile-menu.active { visibility: visible; opacity: 1; }
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.8rem;
+            gap: 1.2rem;
             text-align: center;
             background: white;
-            padding: 2rem;
-            border-radius: 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 2rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             border: 1px solid #e9ecef;
         }
         .mobile-nav a {
             color: #545454;
             text-decoration: none;
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             font-weight: 500;
-            padding: 0.5rem 1rem;
+            padding: 0.35rem 1rem;
             transition: color 0.2s;
         }
-        .mobile-nav a:hover, .mobile-nav a.active {
-            color: #d6a12f;
+        .mobile-nav a:hover,
+        .mobile-nav a.active { color: #d6a12f; }
+        .mobile-lang {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
         }
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hamburger {
-                display: block;
-            }
-            .brand-name {
-                font-size: 1.2rem;
-            }
-            .logo-small {
-                height: 40px;
-            }
+        .mobile-lang button {
+            background: #e9ecef;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
         }
+        .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
+
+        /* ---------- Page content ---------- */
         .main-content {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 24px 3rem;
         }
-        .policy-content {
-            background: #ffffff;
-            padding: 1rem 0;
+        .page-head { margin-bottom: 2rem; }
+        .page-head h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            font-weight: 800;
+            color: #3f3f3f;
+            line-height: 1.25;
+            margin-bottom: 0.7rem;
         }
+        .page-head .meta {
+            font-size: 0.88rem;
+            color: #8a8478;
+        }
+
+        .policy-content { padding: 0.5rem 0 0; }
         .policy-content h2 {
             font-family: 'Merriweather', serif;
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #545454;
-            margin: 1.5rem 0 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3f3f3f;
+            margin: 2rem 0 0.7rem;
             border-left: 4px solid #d6a12f;
             padding-left: 1rem;
+            line-height: 1.35;
+        }
+        .policy-content h2:first-child { margin-top: 0; }
+        .policy-content h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #3f3f3f;
+            margin: 1.2rem 0 0.4rem;
         }
         .policy-content p {
             color: #3c3c3c;
             margin-bottom: 1rem;
+            font-size: 0.96rem;
         }
         .policy-content ul {
-            margin-left: 2rem;
+            margin: 0 0 1rem 1.6rem;
             color: #3c3c3c;
+            font-size: 0.96rem;
         }
+        .policy-content ul li { margin-bottom: 0.4rem; }
+        .policy-content a {
+            color: #b8891a;
+            text-decoration: none;
+            border-bottom: 1px dotted #d6a12f;
+        }
+        .policy-content a:hover { color: #d6a12f; }
+        .policy-content .callout {
+            background: #f8f6f0;
+            border-left: 4px solid #d6a12f;
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: #5c5c5c;
+            margin: 1.2rem 0;
+        }
+        .policy-content .callout p { margin-bottom: 0.6rem; }
+        .policy-content .callout p:last-child { margin-bottom: 0; }
+        .policy-content .updated {
+            font-size: 0.85rem;
+            color: #8a8478;
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e9ecef;
+        }
+        .policy-content table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.91rem;
+            margin: 0.5rem 0 1.2rem;
+            border: 1px solid #e9ecef;
+        }
+        .policy-content th,
+        .policy-content td {
+            padding: 0.7rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        .policy-content th {
+            background: #f8f6f0;
+            font-weight: 600;
+            color: #3f3f3f;
+            white-space: nowrap;
+        }
+        .policy-content tr:last-child th,
+        .policy-content tr:last-child td { border-bottom: none; }
+
+        /* ---------- Footer ---------- */
         .footer {
             background: #f8f6f0;
-            padding: 2rem 0;
+            padding: 2rem 1.5rem 2.4rem;
             border-top: 1px solid #d6a12f;
             text-align: center;
         }
@@ -187,21 +293,35 @@
         .footer-policy a {
             color: #545454;
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
             transition: color 0.2s;
         }
-        .footer-policy a:hover {
-            color: #d6a12f;
-        }
-        .footer-copyright {
-            font-size: 0.8rem;
+        .footer-policy a:hover { color: #d6a12f; }
+        .footer-info {
+            font-size: 0.82rem;
             color: #6b7b8c;
-            margin-top: 0.5rem;
+            max-width: 820px;
+            margin: 0 auto 0.6rem;
+            line-height: 1.7;
+        }
+        .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
         }
         @media (max-width: 700px) {
+            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
-            .policy-content h2 { font-size: 1.3rem; }
+            .policy-content h2 { font-size: 1.08rem; }
+            .policy-content table { font-size: 0.86rem; }
+            .policy-content th { white-space: normal; }
+        }
+        @media (max-width: 480px) {
+            .brand-name { font-size: 0.8rem; }
+            .logo-small { height: 38px; }
         }
     </style>
 </head>
@@ -209,27 +329,43 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="index.html?reset=1" class="logo-area">
-            <img src="/images/logo.png" alt="Logo" class="logo-small">
-            <span class="brand-name" id="headerBrand">Nepal Law Group</span>
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
+            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
+            <span class="brand-name" id="headerBrand">Nepal Law Group Private Limited</span>
         </a>
-        <!-- Desktop navigation -->
-        <div class="nav-links" id="navLinks"></div>
-        <!-- Hamburger button for mobile -->
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
+
+        <div class="header-tools">
+            <div class="lang-switch" id="langSwitch">
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="np">नेपाली</button>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </div>
 </header>
 
-<!-- Mobile dropdown overlay -->
+<!-- Mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-nav" id="mobileNav"></div>
+    <div class="mobile-nav">
+        <div id="mobileNav"></div>
+        <div class="mobile-lang" id="mobileLang">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="np">नेपाली</button>
+        </div>
+    </div>
 </div>
 
-<div class="main-content">
+<main class="main-content">
+    <header class="page-head">
+        <h1 id="pageTitle">Privacy Policy</h1>
+        <p class="meta" id="pageMeta"></p>
+    </header>
     <div class="policy-content" id="policyContent"></div>
-</div>
+</main>
 
 <footer class="footer">
     <div class="footer-policy">
@@ -237,154 +373,476 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-copyright" id="footerText">© 2026 Nepal Law Group – All rights reserved.</div>
+    <div class="footer-info" id="footerInfo"></div>
+    <div class="footer-copyright" id="footerText"></div>
 </footer>
 
+<!-- Cookie consent -->
+<div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
+    <p style="margin: 0;" id="cookieText">
+        We use cookies to improve your experience. By accepting, you agree to our
+        <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
+    </p>
+    <div style="display: inline-flex; gap: 0.8rem;">
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
+        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+    </div>
+</div>
+
 <script>
+    /* ---------------- Bilingual content ---------------- */
     const content = {
         en: {
-            headerBrand: "Nepal Law Group",
-            navHome: "Home", navAbout: "About", navMembership: "Membership", navContact: "Contact",
+            brand: "Nepal Law Group Private Limited",
+            pageTitle: "Privacy Policy | Nepal Law Group Private Limited",
+            nav: [
+                { label: "Home", href: "index.html" },
+                { label: "About", href: "about.html" },
+                { label: "Services", href: "services.html" },
+                { label: "Publications", href: "publications.html" },
+                { label: "Research & Training", href: "research.html" },
+                { label: "Contact", href: "contact.html" }
+            ],
+            page: {
+                title: "Privacy Policy",
+                meta: "Effective date: 13 December 2026 | Last updated: 13 December 2026"
+            },
             htmlContent: `
-                <p><strong>Nepal Law Group (proposed company, not yet incorporated under the Companies Act, 2063 of Nepal) (hereinafter referred to as "the Company", "we", "us", or "our") and the Website: https://nepallawgroup.org (hereinafter referred to as "the Website").</strong></p>
-                <h2>1. Introduction and Scope</h2>
-                <p>(1) The Company respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains: (a) What personal information we may collect through the Website; (b) How we use, store, and protect that information; (c) Your rights regarding your personal information; (d) How we comply with applicable privacy laws.</p>
-                <p>(2) This Policy applies to all visitors, users, and any person who accesses the Website or submits information through it, including those applying for membership, subscribing to updates, or contacting us via email. Because the Company is not yet incorporated, this Privacy Policy is issued by the founding group on behalf of the proposed company. After incorporation, the company shall adopt this Policy as its own.</p>
+                <div class="callout">
+                    <p><strong>In short:</strong> this website does not require you to create an account, does not use analytics or advertising cookies, and does not sell your personal information. The only personal information we receive is what you choose to send us by email or through the contact form. The site stores only your language preference and your cookie-consent choice, in your own browser.</p>
+                </div>
+
+                <p>This Privacy Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), handles personal information collected through <strong>nepallawgroup.org</strong> (referred to as “the Website”).</p>
+
+                <h2>1. Scope</h2>
+                <p>This Policy applies to anyone who visits the Website or contacts us through it. It does not apply to:</p>
+                <ul>
+                    <li>information you may send to us through channels other than the Website (for example, in person, by post, or through a separate written engagement);</li>
+                    <li>any third-party website you reach through a link on our Website; or</li>
+                    <li>information provided under a separate written agreement, which is governed by the terms of that agreement.</li>
+                </ul>
+
                 <h2>2. Information We Collect</h2>
-                <p>(1) We may collect the following categories of personal information: (a) Information You Voluntarily Provide: (i) When you contact us via email, we may collect your name, email address, and any other information you choose to include in your message. (ii) When you apply for membership (Founder, Ordinary, Lifetime, or Honorary), we may collect your full name, address, citizenship details, professional qualifications, contact information, and any other data required to verify eligibility under the Memorandum of Association and Articles of Association. (iii) If you subscribe to any newsletter or update service (if offered), we may collect your email address. (b) Automatically Collected Information: When you visit the Website, certain technical information may be automatically collected, including your IP address, browser type, operating system, device information, pages you view, links you click, and the date and time of your visit. (c) Cookies and Similar Technologies: We may use cookies to enhance your browsing experience, analyse Website traffic, and remember your preferences. You may disable cookies through your browser settings, but some Website features may not function properly as a result.</p>
-                <h2>3. How We Use Your Information</h2>
-                <p>We use the information we collect for the following purposes: (a) To communicate with you: Respond to your inquiries, provide information about the Company, and send administrative messages. (b) To process membership applications: Verify eligibility, maintain membership records, and manage membership communications. (c) To improve the Website: Analyse usage patterns, diagnose technical problems, and enhance user experience. (d) To comply with legal obligations: Respond to lawful requests from government authorities or courts, as required under the laws of Nepal. (e) To protect our rights: Prevent fraud, enforce our Terms of Use, and safeguard the security of the Website and its users.</p>
-                <p>We will not sell, rent, or trade your personal information to any third party for marketing or commercial purposes.</p>
-                <h2>4. Legal Basis for Processing</h2>
-                <p>Although the Company is based in Nepal, we respect international privacy standards. Our legal bases for processing personal information include: (a) when you voluntarily provide information (e.g., membership application); (b) to operate and improve the Website, communicate with you, and prevent misuse; (c) when required by Nepalese law.</p>
-                <h2>5. Data Sharing and Disclosure</h2>
-                <p>We may share your personal information only in the following limited circumstances: (a) Third parties that help us operate the Website or manage membership data (e.g., hosting providers, email services). These providers are contractually bound to protect your data and use it only for specified purposes. (b) If required by a court order, subpoena, or other legal process under Nepalese law. (c) If necessary to prevent physical harm or financial loss, or to report suspected illegal activity. (d) In any other case, we will obtain your prior written consent before sharing your information.</p>
-                <p>Because the Company is not yet incorporated, the founding group members may have access to membership application data solely for the purpose of processing applications and preparing incorporation documents. All such members are bound by confidentiality obligations.</p>
-                <h2>6. Data Retention</h2>
-                <p>We retain your personal information only as long as necessary to fulfil the purposes outlined in this Privacy Policy, unless a longer retention period is required or permitted by law. (a) If your membership application is approved, your information will be kept as long as you remain a member, and for a reasonable period thereafter for archival and legal compliance. (b) Generally retained for two years after the last communication. (c) Retained for up to 12 months for analytics and security purposes. After incorporation, the Company shall adopt a formal data retention schedule.</p>
-                <h2>7. Data Security</h2>
-                <p>We implement reasonable administrative, technical, and physical safeguards to protect your personal information against unauthorised access, disclosure, alteration, or destruction. These include: (a) Secure socket layer (SSL) encryption for data transmitted through the Website; (b) Restricted access to personal information to authorised persons only (founders and designated administrators); (c) Regular reviews of our data collection and storage practices. However, no method of transmission over the Internet or electronic storage is 100% secure. While we strive to protect your information, we cannot guarantee absolute security.</p>
-                <h2>8. Your Rights</h2>
-                <p>Depending on your jurisdiction, you may have certain rights regarding your personal information: (a) Request a copy of the personal information we hold about you. (b) Correct inaccurate or incomplete information. (c) Request deletion of your information, subject to legal retention obligations. (d) Limit how we use your information. (e) Receive your information in a structured, machine‑readable format. (f) Where processing is based on consent, you may withdraw it at any time.</p>
-                <p>To exercise any of these rights, please contact to the Company. We will respond within 30 days. Please note that because the Company is not yet a legal entity, some rights may be limited until incorporation.</p>
-                <h2>9. Third‑Party Links</h2>
-                <p>The Website may contain links to external websites (e.g., bar associations, government portals, legal resources). We are not responsible for the privacy practices or content of such third‑party sites. We encourage you to read their privacy policies before providing any personal information.</p>
-                <h2>10. Children’s Privacy</h2>
-                <p>The Website is not intended for persons under the age of 18. We do not knowingly collect personal information from minors. If we become aware that a person under 18 has provided us with personal information, we will delete it immediately. If you believe a minor has submitted data, please contact us.</p>
-                <h2>11. International Data Transfers</h2>
-                <p>The Website is operated from Nepal. If you access the Website from outside Nepal, please be aware that your information may be transferred to, stored, and processed in Nepal, where data protection laws may differ from those in your jurisdiction. By using the Website, you consent to such transfer.</p>
-                <h2>12. Changes to This Privacy Policy</h2>
-                <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or operational needs. Any material changes will be posted on this page with an updated effective date. We encourage you to review this Policy periodically. Your continued use of the Website after any changes constitutes your acceptance of the revised Policy.</p>
-                <h2>13. Contact Information</h2>
-                <p>For any questions, concerns, or requests regarding this Privacy Policy or your personal information, please contact to the Company. Because the Company is not yet incorporated, inquiries will be handled by the founding group. After incorporation, the company shall appoint a designated privacy officer.</p>
+
+                <h3>2.1 Information you provide to us</h3>
+                <p>We collect personal information only when you choose to give it to us. This is usually:</p>
+                <ul>
+                    <li><strong>Contact form submissions:</strong> your name, email address, telephone number (if you provide it), the subject of your enquiry, and the message itself.</li>
+                    <li><strong>Emails you send us:</strong> your name, email address, and any other information you include in your message.</li>
+                    <li><strong>Publication or research proposals:</strong> your name, contact details, and the proposal materials you send.</li>
+                </ul>
+
+                <h3>2.2 Information collected automatically</h3>
+                <p>The Website itself does not run analytics, advertising trackers, or third-party scripts. However, the servers on which the Website is hosted may generate standard access logs, which typically include your IP address, browser type, the page requested, and the time of the request. These logs are used for security, troubleshooting, and service reliability, and are not used to build a profile of you.</p>
+
+                <h3>2.3 Cookies and browser storage</h3>
+                <p>We use two items of browser storage. Both are set by your own browser and remain on your device:</p>
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>nlgLang</code></td>
+                        <td>localStorage</td>
+                        <td>Remembers whether you chose English or Nepali so the site opens in the same language on your next visit.</td>
+                    </tr>
+                    <tr>
+                        <td><code>cookieConsent</code></td>
+                        <td>localStorage</td>
+                        <td>Records whether you accepted or rejected the cookie banner, so it is not shown again.</td>
+                    </tr>
+                </table>
+                <p>We do not set tracking cookies. You can clear both items at any time through your browser's site-data settings; the site will continue to work. Our <a href="cookie.html">Cookie Policy</a> describes this in more detail.</p>
+
+                <h2>3. How the Contact Form Works</h2>
+                <p>The contact form on our Website does <strong>not</strong> send your message to a server. When you press “Send Message”, the form opens the email application on your own device with your message pre-filled and addressed to our office. Nothing is transmitted to us until you press send in that email application.</p>
+                <p>Once the message reaches our inbox, it is held in our email system and handled in accordance with this Policy. Because the form relies on your email application, we do not control whether your email provider retains a copy. Please do not send confidential, privileged, or sensitive personal information through the contact form.</p>
+
+                <h2>4. How We Use Your Information</h2>
+                <p>We use the personal information you send us only to:</p>
+                <ul>
+                    <li>respond to your enquiry;</li>
+                    <li>assess a publication or research proposal you have submitted;</li>
+                    <li>communicate with you about a project or engagement you have raised with us;</li>
+                    <li>comply with any legal obligation that applies to us; and</li>
+                    <li>establish, exercise, or defend legal claims, where necessary.</li>
+                </ul>
+                <p>We do not use your personal information for marketing, profiling, or automated decision-making, and we do not sell, rent, or trade it.</p>
+
+                <h2>5. Legal Basis for Processing</h2>
+                <p>We process personal information on the following bases:</p>
+                <ul>
+                    <li><strong>Your consent</strong> — when you tick the consent box before sending a message through the contact form.</li>
+                    <li><strong>Legitimate interests</strong> — in responding to enquiries, running the Website securely, and carrying out our registered activities.</li>
+                    <li><strong>Legal obligation</strong> — where Nepali law requires us to retain or disclose information.</li>
+                </ul>
+                <p>Where processing is based on your consent, you may withdraw it at any time by contacting us.</p>
+
+                <h2>6. Sharing and Disclosure</h2>
+                <p>We do not share your personal information except in the following limited circumstances:</p>
+                <ul>
+                    <li><strong>Service providers</strong> who host the Website or operate our email systems, where strictly necessary for those services. They are required to keep your information confidential and use it only for the service they provide.</li>
+                    <li><strong>Legal requirements</strong> — where disclosure is required by a court order, statutory obligation, or a lawful request from a competent authority in Nepal.</li>
+                    <li><strong>Protection of rights</strong> — where disclosure is necessary to investigate suspected fraud, protect the Website, or defend a legal claim.</li>
+                </ul>
+                <p>We do not transfer your personal information outside Nepal for processing, except where a service provider's servers are located abroad. If this occurs, we take reasonable steps to ensure an equivalent standard of protection applies.</p>
+
+                <h2>7. Retention</h2>
+                <p>We retain personal information only as long as needed for the purpose for which it was collected:</p>
+                <table>
+                    <tr>
+                        <th>Type of information</th>
+                        <th>Retention period</th>
+                    </tr>
+                    <tr>
+                        <td>General contact enquiries</td>
+                        <td>Up to 2 years after the last correspondence, then deleted.</td>
+                    </tr>
+                    <tr>
+                        <td>Publication and research proposals that are not taken forward</td>
+                        <td>Up to 2 years from submission, then deleted.</td>
+                    </tr>
+                    <tr>
+                        <td>Proposals or engagements that do proceed</td>
+                        <td>Retained for the duration of the engagement and for the period required by any applicable legal or accounting obligation after it ends.</td>
+                    </tr>
+                    <tr>
+                        <td>Website access logs held by our hosting provider</td>
+                        <td>As determined by the provider's standard retention; typically a matter of weeks.</td>
+                    </tr>
+                </table>
+
+                <h2>8. Security</h2>
+                <p>We take reasonable administrative and technical steps to protect personal information against unauthorised access, loss, or alteration. These include encrypted transmission of Website content (HTTPS), restricted access to our email inboxes, and control over which devices may access them.</p>
+                <p>No method of transmission over the internet, or of electronic storage, is entirely secure. While we take these steps, we cannot guarantee absolute security of information you send us.</p>
+
+                <h2>9. Your Rights</h2>
+                <p>Subject to applicable Nepali law, including the Privacy Act, 2075 (2018) and the Individual Privacy Act, 2075 (2018), you have the right to:</p>
+                <ul>
+                    <li>ask what personal information we hold about you and receive a copy;</li>
+                    <li>ask us to correct information that is inaccurate or incomplete;</li>
+                    <li>ask us to delete personal information, where we are not required by law to retain it;</li>
+                    <li>withdraw any consent you have given;</li>
+                    <li>object to processing based on legitimate interests; and</li>
+                    <li>complain to the relevant authority if you consider that your privacy has been interfered with.</li>
+                </ul>
+                <p>To exercise any of these rights, please write to us using the contact details below. We aim to respond within 30 days. We may ask you to verify your identity before actioning a request.</p>
+
+                <h2>10. Children</h2>
+                <p>The Website is not directed at persons under the age of 18, and we do not knowingly collect personal information from them. If you believe a minor has provided us with personal information, please contact us and we will delete it.</p>
+
+                <h2>11. Third-Party Links</h2>
+                <p>The Website may link to external websites we do not control — for example, government portals or publisher sites. We are not responsible for the content or privacy practices of those sites. Please read their privacy notices before providing personal information.</p>
+
+                <h2>12. Changes to This Policy</h2>
+                <p>We may update this Policy from time to time. The current version, with its effective date, will always be on this page. Where a change is material, we will highlight it. Your continued use of the Website after a change takes effect indicates acceptance of the updated Policy.</p>
+
+                <h2>13. Contact</h2>
+                <p>For any question, concern, or request relating to this Privacy Policy or your personal information, please write to:</p>
+                <p>
+                    Nepal Law Group Private Limited<br>
+                    Gandaki Province, Kaski District<br>
+                    Pokhara Metropolitan City, Ward No. 2, Nepal<br>
+                    Email: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
+                </p>
+
                 <h2>14. Governing Law</h2>
-                <p>(1) This Privacy Policy and any disputes arising under it shall be governed by the laws of Nepal. Any legal action related to this Policy shall be brought before the courts of Kathmandu district, Nepal (or, after incorporation, the district where the registered office of the Company is located), subject to the limitations set forth in our Terms of Use.</p>
-                <p>(2) By using this Website, you acknowledge that you have read, understood, and agree to this Privacy Policy.</p>
-                <p><em>Dated of 17th day of April, 2026.</em></p>
+                <p>This Privacy Policy is governed by the laws of Nepal. Any dispute arising out of or in connection with it is subject to the jurisdiction of the courts of Kaski District, Nepal, being the district in which the Company’s registered office is located, subject to any mandatory provision of Nepali law.</p>
+
+                <p class="updated">This Privacy Policy was last updated on 13 December 2026.</p>
             `,
-            footerText: "© 2026 Nepal Law Group – All rights reserved.",
-            termsText: "Terms of Use", privacyText: "Privacy Policy", cookieText: "Cookie Policy"
+            footer: {
+                terms: "Terms of Use",
+                privacy: "Privacy Policy",
+                cookie: "Cookie Policy",
+                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
+                copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
+            },
+            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Accept",
+            cookieReject: "Reject"
         },
         np: {
-            headerBrand: "नेपाल ल ग्रुप",
-            navHome: "गृह पृष्ठ", navAbout: "बारेमा", navMembership: "सदस्यता", navContact: "सम्पर्क",
+            brand: "नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            pageTitle: "गोपनीयता नीति | नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            nav: [
+                { label: "गृह पृष्ठ", href: "index.html" },
+                { label: "हाम्रो बारेमा", href: "about.html" },
+                { label: "सेवाहरू", href: "services.html" },
+                { label: "प्रकाशनहरू", href: "publications.html" },
+                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "सम्पर्क", href: "contact.html" }
+            ],
+            page: {
+                title: "गोपनीयता नीति",
+                meta: "प्रभावी मिति: २०८३ मंसिर २७ | अन्तिम अद्यावधिक: २०८३ मंसिर २७"
+            },
             htmlContent: `
-                <p><strong>नेपाल ल ग्रुप (प्रस्तावित कम्पनी, कम्पनी ऐन, २०६३ अन्तर्गत अझै सम्मिलित नभएको) (यसपछि "कम्पनी", "हामी", "हामी", वा "हाम्रो" भनेर चिनिन्छ) र वेबसाइट: https://nepallawgroup.org (यसपछि "वेबसाइट" भनेर चिनिन्छ)।</strong></p>
-                <h2>१. परिचय र कार्यक्षेत्र</h2>
-                <p>(१) कम्पनीले तपाईंको गोपनीयताको सम्मान गर्दछ र तपाईंले हामीसँग साझा गर्नुभएको व्यक्तिगत जानकारीको सुरक्षा गर्न प्रतिबद्ध छ। यो गोपनीयता नीतिले (क) वेबसाइट मार्फत हामीले कुन व्यक्तिगत जानकारी सङ्कलन गर्न सक्छौं, (ख) हामी त्यो जानकारी कसरी प्रयोग गर्छौं, भण्डारण गर्छौं र सुरक्षित गर्छौं, (ग) तपाईंको व्यक्तिगत जानकारी सम्बन्धी तपाईंको अधिकार, (घ) हामी लागू हुने गोपनीयता कानूनहरूको कसरी पालना गर्छौं भनी व्याख्या गर्दछ।</p>
-                <p>(२) यो नीति सबै आगन्तुकहरू, प्रयोगकर्ताहरू, र वेबसाइट पहुँच गर्ने वा यस मार्फत जानकारी पेश गर्ने कुनै पनि व्यक्तिमा लागू हुन्छ, सदस्यताको लागि आवेदन दिने, अद्यावधिकहरूको सदस्यता लिने, वा इमेल मार्फत हामीलाई सम्पर्क गर्नेहरू सहित। कम्पनी अझै सम्मिलित नभएको हुनाले, यो गोपनीयता नीति प्रस्तावित कम्पनीको तर्फबाट संस्थापक समूहद्वारा जारी गरिएको हो। स्थापना पछि, कम्पनीले यो नीतिलाई आफ्नै रूपमा अपनाउनेछ।</p>
+                <div class="callout">
+                    <p><strong>संक्षेपमा:</strong> यस वेबसाइटमा खाता खोल्नु आवश्यक छैन, विश्लेषण वा विज्ञापन कुकीहरू प्रयोग गरिँदैन, र तपाईंको व्यक्तिगत जानकारी बिक्री गरिँदैन। हामीले प्राप्त गर्ने एक मात्र व्यक्तिगत जानकारी तपाईंले इमेल वा सम्पर्क फारममार्फत स्वेच्छाले पठाउनुभएको जानकारी हो। साइटले तपाईंको ब्राउजरमा भाषा प्राथमिकता र कुकी सहमतिको छनोट मात्र भण्डारण गर्दछ।</p>
+                </div>
+
+                <p>यो गोपनीयता नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.org</strong> वेबसाइटमार्फत सङ्कलन गरिने व्यक्तिगत जानकारी कसरी व्यवस्थापन गर्दछ भनी व्याख्या गर्दछ।</p>
+
+                <h2>१. कार्यक्षेत्र</h2>
+                <p>यो नीति वेबसाइट भ्रमण गर्ने वा यसैमार्फत सम्पर्क गर्ने सबैमा लागू हुन्छ। तर देहायमा लागू हुँदैन:</p>
+                <ul>
+                    <li>वेबसाइटबाहेक अन्य माध्यम (व्यक्तिगत रूपमा, हुलाकमार्फत वा छुट्टै लिखित सम्झौतामार्फत) पठाइएको जानकारी;</li>
+                    <li>हाम्रो वेबसाइटको लिङ्कबाट पुगिने तेस्रो पक्षका वेबसाइट; वा</li>
+                    <li>छुट्टै लिखित सम्झौताअन्तर्गत प्रदान गरिएको जानकारी, जुन त्यस्तो सम्झौताका सर्तबमोजिम व्यवस्थापन गरिन्छ।</li>
+                </ul>
+
                 <h2>२. हामीले सङ्कलन गर्ने जानकारी</h2>
-                <p>(१) हामी निम्न श्रेणीका व्यक्तिगत जानकारी सङ्कलन गर्न सक्छौं: (क) तपाईंले स्वेच्छाले प्रदान गर्ने जानकारी (नाम, इमेल, सदस्यता आवेदन विवरण), (ख) स्वचालित रूपमा सङ्कलन गरिएको जानकारी (IP ठेगाना, ब्राउजर प्रकार, पृष्ठहरू), (ग) कुकीज र समान प्रविधिहरू।</p>
-                <h2>३. हामी तपाईंको जानकारी कसरी प्रयोग गर्छौं</h2>
-                <p>हामी तपाईंको जानकारी सोधपुछको जवाफ दिन, सदस्यता आवेदन प्रशोधन गर्न, वेबसाइट सुधार गर्न, कानुनी दायित्वहरूको पालना गर्न र हाम्रा अधिकारहरूको रक्षा गर्न प्रयोग गर्छौं। हामी तपाईंको व्यक्तिगत जानकारी तेस्रो पक्षलाई बेच्दैनौं।</p>
-                <h2>४. प्रशोधनको लागि कानुनी आधार</h2>
-                <p>हाम्रो प्रशोधनको कानुनी आधारहरू: (क) तपाईंको स्वेच्छिक सहमति, (ख) हाम्रो वैध व्यावसायिक हित (वेबसाइट सञ्चालन र सुधार), (ग) कानुनी दायित्वहरूको पालना।</p>
-                <h2>५. डेटा साझेदारी र खुलासा</h2>
-                <p>हामी तपाईंको जानकारी केवल आवश्यक तेस्रो पक्ष (जस्तै होस्टिंग प्रदायक) सँग, कानुनी अनिवार्यता वा तपाईंको सहमति बिना साझा गर्छौं। सबै साझेदारहरू गोपनीयता दायित्वद्वारा बाध्य छन्।</p>
-                <h2>६. डेटा अवधारण</h2>
-                <p>हामी तपाईंको जानकारी उद्देश्य पूरा भएसम्म मात्र राख्छौं। साधारणतया अन्तिम सञ्चार पछि २ वर्षसम्म। सदस्यता स्वीकृत भएमा सदस्यता अवधिभर राखिन्छ।</p>
-                <h2>७. डेटा सुरक्षा</h2>
-                <p>हामी SSL इन्क्रिप्सन, प्रतिबन्धित पहुँच, र नियमित समीक्षा सहित उचित सुरक्षा उपायहरू प्रयोग गर्छौं। तथापि, इन्टरनेटमा १००% सुरक्षा सम्भव छैन।</p>
-                <h2>८. तपाईंको अधिकार</h2>
-                <p>तपाईंले आफ्नो व्यक्तिगत जानकारीको प्रतिलिपि, सच्याउन, मेटाउन, वा प्रशोधन सीमित गर्न अनुरोध गर्न सक्नुहुन्छ। कृपया हामीलाई सम्पर्क गर्नुहोस्।</p>
-                <h2>९. तेस्रो-पक्ष लिङ्कहरू</h2>
-                <p>हामी बाह्य वेबसाइटहरूको गोपनीयता अभ्यासहरूको लागि जिम्मेवार छैनौं।</p>
-                <h2>१०. बालबालिकाको गोपनीयता</h2>
-                <p>हामी जानाजानी १८ वर्ष मुनिका व्यक्तिहरूबाट जानकारी सङ्कलन गर्दैनौं।</p>
-                <h2>११. अन्तर्राष्ट्रिय डेटा स्थानान्तरण</h2>
-                <p>तपाईंको जानकारी नेपालमा भण्डारण र प्रशोधन गरिन्छ। वेबसाइट प्रयोग गरेर तपाईं यस्तो स्थानान्तरणमा सहमत हुनुहुन्छ।</p>
-                <h2>१२. यस गोपनीयता नीतिमा परिवर्तनहरू</h2>
-                <p>हामी यो नीति अद्यावधिक गर्न सक्छौं। परिवर्तनहरू यस पृष्ठमा पोस्ट गरिनेछन्।</p>
-                <h2>१३. सम्पर्क जानकारी</h2>
-                <p>प्रश्न वा अनुरोधको लागि कृपया कम्पनीलाई सम्पर्क गर्नुहोस्।</p>
-                <h2>१४. शासित कानून</h2>
-                <p>यो गोपनीयता नीति नेपालको कानूनद्वारा शासित हुनेछ। विवादहरू काठमाडौं जिल्ला अदालतको अधिकार क्षेत्रमा पेश गरिनेछन्।</p>
-                <p><em>इति सम्वत् २०८३ साल वैशाख महिना ४ गते रोज ६ शुभम्</em></p>
+
+                <h3>२.१ तपाईंले प्रदान गर्नुभएको जानकारी</h3>
+                <p>तपाईंले स्वेच्छाले दिनुभएको अवस्थामा मात्र हामी व्यक्तिगत जानकारी सङ्कलन गर्दछौं। सामान्यतया:</p>
+                <ul>
+                    <li><strong>सम्पर्क फारम पेश्की:</strong> तपाईंको नाम, इमेल ठेगाना, टेलिफोन नम्बर (दिनुभएमा), जिज्ञासाको विषय र सन्देश।</li>
+                    <li><strong>तपाईंले पठाउनुभएको इमेल:</strong> तपाईंको नाम, इमेल ठेगाना र सन्देशमा समावेश गर्नुभएको अन्य जानकारी।</li>
+                    <li><strong>प्रकाशन वा अनुसन्धान प्रस्ताव:</strong> तपाईंको नाम, सम्पर्क विवरण र पेश गर्नुभएको प्रस्ताव सामग्री।</li>
+                </ul>
+
+                <h3>२.२ स्वचालित रूपमा सङ्कलन हुने जानकारी</h3>
+                <p>वेबसाइटले विश्लेषण, विज्ञापन ट्र्याकर वा तेस्रो पक्षका स्क्रिप्ट सञ्चालन गर्दैन। तर वेबसाइट होस्ट गरिएका सर्भरहरूले सामान्य पहुँच लग उत्पन्न गर्न सक्छन्, जसमा सामान्यतया तपाईंको IP ठेगाना, ब्राउजर प्रकार, अनुरोध गरिएको पृष्ठ र समय समावेश हुन्छ। यी लग सुरक्षा, समस्या समाधान र सेवा विश्वसनीयताका लागि प्रयोग गरिन्छ र तपाईंको प्रोफाइल निर्माण गर्न प्रयोग गरिँदैन।</p>
+
+                <h3>२.३ कुकी तथा ब्राउजर भण्डारण</h3>
+                <p>हामी दुई ब्राउजर भण्डारण वस्तु प्रयोग गर्दछौं। दुवै तपाईंको ब्राउजरले सेट गर्दछ र तपाईंको यन्त्रमै रहन्छ:</p>
+                <table>
+                    <tr>
+                        <th>नाम</th>
+                        <th>प्रकार</th>
+                        <th>उद्देश्य</th>
+                    </tr>
+                    <tr>
+                        <td><code>nlgLang</code></td>
+                        <td>localStorage</td>
+                        <td>तपाईंले अंग्रेजी वा नेपाली छनोट गर्नुभएको हो भनी सम्झन्छ, जसले अर्को भ्रमणमा साइट उही भाषामा खुल्छ।</td>
+                    </tr>
+                    <tr>
+                        <td><code>cookieConsent</code></td>
+                        <td>localStorage</td>
+                        <td>तपाईंले कुकी ब्यानर स्वीकार वा अस्वीकार गर्नुभएको हो भनी अभिलेख राख्छ, जसले ब्यानर पुनः देखाइँदैन।</td>
+                    </tr>
+                </table>
+                <p>हामी ट्र्याकिङ कुकीहरू सेट गर्दैनौं। तपाईं आफ्नो ब्राउजरको साइट-डेटा सेटिङमार्फत कुनै पनि बेला यी दुवै हटाउन सक्नुहुन्छ; साइट कार्यरत रहनेछ। थप विवरण हाम्रो <a href="cookie.html">कुकी नीति</a>मा छ।</p>
+
+                <h2>३. सम्पर्क फारम कसरी काम गर्दछ</h2>
+                <p>वेबसाइटको सम्पर्क फारमले तपाईंको सन्देश <strong>सर्भरमा पठाउँदैन</strong>। “सन्देश पठाउनुहोस्” थिच्दा फारमले तपाईंको यन्त्रको इमेल एप्लिकेसन खोल्छ, जसमा सन्देश पहिल्यै भरिएको र हाम्रो कार्यालयको ठेगानामा पठाइएको हुन्छ। त्यस इमेल एप्लिकेसनमा पठाउनु नथिचेसम्म हामीकहाँ केही पुग्दैन।</p>
+                <p>सन्देश हाम्रो इनबक्समा पुगेपछि यो नीतिबमोजिम व्यवस्थापन गरिन्छ। फारम तपाईंको इमेल एप्लिकेसनमा निर्भर हुने भएकाले तपाईंको इमेल प्रदायकले प्रतिलिपि राख्छ कि राख्दैन भन्ने हामी नियन्त्रण गर्दैनौं। कृपया सम्पर्क फारममार्फत गोप्य, विशेषाधिकारप्राप्त वा संवेदनशील व्यक्तिगत जानकारी नपठाउनुहोस्।</p>
+
+                <h2>४. हामी तपाईंको जानकारी कसरी प्रयोग गर्छौं</h2>
+                <p>तपाईंले पठाउनुभएको व्यक्तिगत जानकारी हामी केवल देहायका लागि प्रयोग गर्दछौं:</p>
+                <ul>
+                    <li>तपाईंको जिज्ञासाको जवाफ दिन;</li>
+                    <li>तपाईंले पेश गर्नुभएको प्रकाशन वा अनुसन्धान प्रस्तावको मूल्याङ्कन गर्न;</li>
+                    <li>तपाईंले उठाउनुभएको परियोजना वा कार्यसम्बन्धबारे तपाईंसँग सञ्चार गर्न;</li>
+                    <li>हामीमा लागू हुने कानूनी दायित्वको पालना गर्न; र</li>
+                    <li>आवश्यक भएमा कानूनी दाबी स्थापित, प्रयोग वा प्रतिरक्षा गर्न।</li>
+                </ul>
+                <p>हामी तपाईंको व्यक्तिगत जानकारी विपणन, प्रोफाइलिङ वा स्वचालित निर्णयका लागि प्रयोग गर्दैनौं र बिक्री, भाडा वा विनिमय गर्दैनौं।</p>
+
+                <h2>५. प्रशोधनको कानूनी आधार</h2>
+                <p>हामी देहायका आधारमा व्यक्तिगत जानकारी प्रशोधन गर्दछौं:</p>
+                <ul>
+                    <li><strong>तपाईंको सहमति</strong> — सम्पर्क फारममार्फत सन्देश पठाउनुअघि सहमति जनाउने बाकस जाँच गर्दा।</li>
+                    <li><strong>वैध हित</strong> — जिज्ञासाको जवाफ दिन, वेबसाइट सुरक्षित रूपमा सञ्चालन गर्न र हाम्रा दर्ता भएका क्रियाकलाप सञ्चालन गर्न।</li>
+                    <li><strong>कानूनी दायित्व</strong> — नेपाली कानूनले जानकारी राख्न वा खुलाउन आवश्यक ठहराएमा।</li>
+                </ul>
+                <p>सहमतिमा आधारित प्रशोधनको हकमा तपाईं कुनै पनि बेला हामीलाई सम्पर्क गरी सहमति फिर्ता लिन सक्नुहुन्छ।</p>
+
+                <h2>६. साझेदारी तथा खुलासा</h2>
+                <p>देहायका सीमित अवस्थामा मात्र हामी तपाईंको व्यक्तिगत जानकारी साझा गर्दछौं:</p>
+                <ul>
+                    <li><strong>सेवा प्रदायकहरू</strong> जसले वेबसाइट होस्ट गर्छन् वा हाम्रो इमेल प्रणाली सञ्चालन गर्छन्, त्यस्ता सेवाका लागि अनिवार्य भएमा। तिनीहरूले तपाईंको जानकारी गोप्य राख्न र आफ्नो सेवाका लागि मात्र प्रयोग गर्न बाध्य छन्।</li>
+                    <li><strong>कानूनी आवश्यकता</strong> — अदालतको आदेश, कानूनी दायित्व वा नेपालको सक्षम निकायको वैध अनुरोधमा खुलाउनु पर्ने भएमा।</li>
+                    <li><strong>अधिकारको संरक्षण</strong> — शङ्कास्पद ठगीको छानबिन, वेबसाइटको सुरक्षा वा कानूनी दाबीको प्रतिरक्षाका लागि खुलासा आवश्यक भएमा।</li>
+                </ul>
+                <p>सेवा प्रदायकको सर्भर विदेशमा रहेको अवस्थामा बाहेक हामी तपाईंको व्यक्तिगत जानकारी प्रशोधनका लागि नेपालबाहिर स्थानान्तरण गर्दैनौं। त्यस्तो अवस्थामा समान स्तरको संरक्षण सुनिश्चित गर्न उचित कदम चाल्छौं।</p>
+
+                <h2>७. अवधारण</h2>
+                <p>व्यक्तिगत जानकारी सङ्कलन गरिएको उद्देश्यका लागि आवश्यक अवधिसम्म मात्र राखिन्छ:</p>
+                <table>
+                    <tr>
+                        <th>जानकारीको प्रकार</th>
+                        <th>अवधारण अवधि</th>
+                    </tr>
+                    <tr>
+                        <td>सामान्य सम्पर्क जिज्ञासा</td>
+                        <td>अन्तिम पत्राचारपछि बढीमा २ वर्षसम्म, त्यसपछि मेटाइन्छ।</td>
+                    </tr>
+                    <tr>
+                        <td>अगाडि नबढाइएका प्रकाशन तथा अनुसन्धान प्रस्ताव</td>
+                        <td>पेश गरिएको मितिले बढीमा २ वर्षसम्म, त्यसपछि मेटाइन्छ।</td>
+                    </tr>
+                    <tr>
+                        <td>अगाडि बढाइएका प्रस्ताव वा कार्यसम्बन्ध</td>
+                        <td>कार्यसम्बन्धको अवधिभर र त्यसपछि लागू हुने कानूनी वा लेखा दायित्वबमोजिमको अवधिसम्म।</td>
+                    </tr>
+                    <tr>
+                        <td>होस्टिङ प्रदायकले राख्ने वेबसाइट पहुँच लग</td>
+                        <td>प्रदायकको मानक अवधिबमोजिम; सामान्यतया केही हप्ता।</td>
+                    </tr>
+                </table>
+
+                <h2>८. सुरक्षा</h2>
+                <p>अनधिकृत पहुँच, हानि वा परिवर्तनबाट व्यक्तिगत जानकारीको सुरक्षाका लागि हामी उचित प्रशासनिक तथा प्राविधिक कदम चाल्दछौं। यसमा वेबसाइट सामग्रीको इन्क्रिप्टेड प्रसारण (HTTPS), हाम्रा इमेल इनबक्समा प्रतिबन्धित पहुँच र ती पहुँच गर्न सक्ने यन्त्रहरूमाथिको नियन्त्रण समावेश छ।</p>
+                <p>इन्टरनेटमार्फत प्रसारण वा विद्युतीय भण्डारणको कुनै पनि विधि पूर्ण रूपमा सुरक्षित हुँदैन। यी कदम चाल्दा पनि तपाईंले पठाउनुभएको जानकारीको पूर्ण सुरक्षाको ग्यारेन्टी हामी दिन सक्दैनौं।</p>
+
+                <h2>९. तपाईंका अधिकार</h2>
+                <p>नेपालको प्रचलित कानून, गोपनीयता ऐन, २०७५ (सन् २०१८) तथा व्यक्तिगत गोपनीयता ऐन, २०७५ (सन् २०१८) समेतको अधीनमा रही तपाईंलाई देहायका अधिकार छन्:</p>
+                <ul>
+                    <li>हामीसँग तपाईंको कुन व्यक्तिगत जानकारी छ भनी सोध्न र प्रतिलिपि प्राप्त गर्न;</li>
+                    <li>अशुद्ध वा अपूर्ण जानकारी सच्याउन अनुरोध गर्न;</li>
+                    <li>कानूनले राख्नुपर्ने बाध्यता नभएमा व्यक्तिगत जानकारी मेटाउन अनुरोध गर्न;</li>
+                    <li>दिनुभएको कुनै पनि सहमति फिर्ता लिन;</li>
+                    <li>वैध हितमा आधारित प्रशोधनमा आपत्ति जनाउन; र</li>
+                    <li>तपाईंको गोपनीयतामा हस्तक्षेप भएको ठान्नुभएमा सम्बन्धित निकायमा उजुरी दिन।</li>
+                </ul>
+                <p>यीमध्ये कुनै अधिकार प्रयोग गर्न तलको सम्पर्क विवरणमार्फत हामीलाई लेख्नुहोस्। हामी ३० दिनभित्र जवाफ दिने लक्ष्य राख्छौं। अनुरोध कार्यान्वयन गर्नुअघि तपाईंको पहिचान प्रमाणित गर्न अनुरोध गर्न सक्छौं।</p>
+
+                <h2>१०. बालबालिका</h2>
+                <p>यो वेबसाइट १८ वर्ष मुनिका व्यक्तिहरूलाई लक्षित छैन र हामी जानाजानी तिनीहरूबाट व्यक्तिगत जानकारी सङ्कलन गर्दैनौं। कुनै बालबालिकाले हामीलाई व्यक्तिगत जानकारी दिएको तपाईंलाई थाहा भएमा कृपया सम्पर्क गर्नुहोस्, हामी त्यो मेटाउनेछौं।</p>
+
+                <h2>११. तेस्रो पक्षका लिङ्कहरू</h2>
+                <p>वेबसाइटमा हाम्रो नियन्त्रणमा नभएका बाह्य वेबसाइटहरूको लिङ्क हुन सक्छ — जस्तै सरकारी पोर्टल वा प्रकाशकका साइट। ती साइटको सामग्री वा गोपनीयता अभ्यासका लागि हामी जिम्मेवार छैनौं। व्यक्तिगत जानकारी दिनुअघि तिनका गोपनीयता सूचना पढ्नुहोस्।</p>
+
+                <h2>१२. यस नीतिमा परिवर्तन</h2>
+                <p>हामी समय–समयमा यो नीति अद्यावधिक गर्न सक्छौं। प्रभावी मितिसहितको पछिल्लो संस्करण सधैं यही पृष्ठमा रहनेछ। परिवर्तन महत्त्वपूर्ण भएमा हामी त्यसलाई स्पष्ट रूपमा देखाउनेछौं। परिवर्तन लागू भएपछि वेबसाइटको निरन्तर प्रयोगले अद्यावधिक नीतिको स्वीकारोक्ति जनाउँछ।</p>
+
+                <h2>१३. सम्पर्क</h2>
+                <p>यस गोपनीयता नीति वा तपाईंको व्यक्तिगत जानकारीसम्बन्धी कुनै प्रश्न, चिन्ता वा अनुरोधका लागि कृपया देहायमा लेख्नुहोस्:</p>
+                <p>
+                    नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>
+                    गण्डकी प्रदेश, कास्की जिल्ला<br>
+                    पोखरा महानगरपालिका वडा नं. २, नेपाल<br>
+                    इमेल: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
+                </p>
+
+                <h2>१४. शासक कानून</h2>
+                <p>यो गोपनीयता नीति नेपालको कानूनद्वारा शासित हुन्छ। यसबाट उत्पन्न हुने वा यससँग सम्बन्धित कुनै पनि विवाद कास्की जिल्ला, नेपालका अदालतहरूको अधिकार क्षेत्रमा पर्नेछ, जुन कम्पनीको रजिस्टर्ड कार्यालय रहेको जिल्ला हो, नेपाली कानूनका अनिवार्य प्रावधानहरूको अधीनमा रही।</p>
+
+                <p class="updated">यो गोपनीयता नीति अन्तिम पटक २०८३ मंसिर २७ मा अद्यावधिक गरिएको हो।</p>
             `,
-            footerText: "© २०८३ नेपाल ल ग्रुप – सबै अधिकार सुरक्षित",
-            termsText: "प्रयोगका सर्तहरू", privacyText: "गोपनीयता नीति", cookieText: "कुकी नीति"
+            footer: {
+                terms: "प्रयोगका सर्तहरू",
+                privacy: "गोपनीयता नीति",
+                cookie: "कुकी नीति",
+                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
+                copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
+            },
+            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
+            cookieAccept: "स्वीकार",
+            cookieReject: "अस्वीकार"
         }
     };
 
+    /* ---------------- State ---------------- */
     let currentLang = localStorage.getItem("nlgLang") || "en";
     let mobileMenuOpen = false;
 
-    function updateUI(lang) {
+    /* ---------------- Cookie consent ---------------- */
+    const cookieBanner = document.getElementById('cookieConsentBanner');
+    const acceptBtn = document.getElementById('acceptCookiesBtn');
+    const rejectBtn = document.getElementById('rejectCookiesBtn');
+
+    if (!localStorage.getItem('cookieConsent')) {
+        cookieBanner.style.display = 'flex';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'accepted');
+        cookieBanner.style.display = 'none';
+    });
+
+    rejectBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'rejected');
+        cookieBanner.style.display = 'none';
+    });
+
+    /* ---------------- Rendering ---------------- */
+    function buildNav(lang) {
         const d = content[lang];
-        document.getElementById("headerBrand").innerText = d.headerBrand;
-        // Desktop nav
-        const navContainer = document.getElementById("navLinks");
-        navContainer.innerHTML = `
-            <a href="index.html?reset=1">${d.navHome}</a>
-            <a href="about.html">${d.navAbout}</a>
-            <a href="membership.html">${d.navMembership}</a>
-            <a href="contact.html">${d.navContact}</a>
-        `;
-        // Mobile nav
-        const mobileNavContainer = document.getElementById("mobileNav");
-        mobileNavContainer.innerHTML = `
-            <a href="index.html?reset=1">${d.navHome}</a>
-            <a href="about.html">${d.navAbout}</a>
-            <a href="membership.html">${d.navMembership}</a>
-            <a href="contact.html">${d.navContact}</a>
-        `;
-        // Mark current page active
-        document.querySelectorAll("#navLinks a, #mobileNav a").forEach(link => {
-            if (link.getAttribute("href") === "privacy.html") link.classList.add("active");
-            else link.classList.remove("active");
+        const linkHtml = d.nav.map(item =>
+            `<a href="${item.href}">${item.label}</a>`
+        ).join("");
+
+        document.getElementById("navLinks").innerHTML = linkHtml;
+        document.getElementById("mobileNav").innerHTML = linkHtml;
+
+        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
         });
-        document.getElementById("termsLink").innerText = d.termsText;
-        document.getElementById("privacyLink").innerText = d.privacyText;
-        document.getElementById("cookieLink").innerText = d.cookieText;
-        document.getElementById("footerText").innerHTML = d.footerText;
+    }
+
+    function buildMain(lang) {
+        const d = content[lang];
+        document.getElementById("pageTitle").innerText = d.page.title;
+        document.getElementById("pageMeta").innerText = d.page.meta;
         document.getElementById("policyContent").innerHTML = d.htmlContent;
+    }
+
+    function buildFooter(lang) {
+        const d = content[lang];
+        document.getElementById("termsLink").innerText = d.footer.terms;
+        document.getElementById("privacyLink").innerText = d.footer.privacy;
+        document.getElementById("cookieLink").innerText = d.footer.cookie;
+        document.getElementById("footerInfo").innerText = d.footer.info;
+        document.getElementById("footerText").innerText = d.footer.copyright;
+
+        document.getElementById("cookieText").innerHTML = d.cookieText;
+        acceptBtn.innerText = d.cookieAccept;
+        rejectBtn.innerText = d.cookieReject;
+    }
+
+    function loadSite(lang) {
+        if (!content[lang]) lang = "en";
+        currentLang = lang;
+
+        document.getElementById("headerBrand").innerText = content[lang].brand;
+        document.title = content[lang].pageTitle;
+        document.documentElement.lang = (lang === "np") ? "ne" : "en";
+
+        buildNav(lang);
+        buildMain(lang);
+        buildFooter(lang);
+
         localStorage.setItem("nlgLang", lang);
     }
 
-    // Mobile menu toggle
+    /* ---------------- Mobile menu ---------------- */
     const hamburger = document.getElementById("hamburgerBtn");
     const mobileMenu = document.getElementById("mobileMenu");
+
     function toggleMobileMenu() {
-        if (mobileMenuOpen) {
-            mobileMenu.classList.remove("active");
-        } else {
-            mobileMenu.classList.add("active");
-        }
         mobileMenuOpen = !mobileMenuOpen;
+        mobileMenu.classList.toggle("active", mobileMenuOpen);
+        hamburger.setAttribute("aria-expanded", String(mobileMenuOpen));
     }
-    mobileMenu.addEventListener("click", (e) => {
-        if (e.target.tagName === "A") {
-            toggleMobileMenu();
-        }
-    });
-    mobileMenu.addEventListener("click", (e) => {
-        if (e.target === mobileMenu) {
-            toggleMobileMenu();
-        }
-    });
+
     hamburger.addEventListener("click", toggleMobileMenu);
 
-    updateUI(currentLang);
+    mobileMenu.addEventListener("click", (e) => {
+        if (e.target === mobileMenu || e.target.tagName === "A") {
+            if (mobileMenuOpen) toggleMobileMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileMenuOpen) toggleMobileMenu();
+    });
+
+    /* ---------------- Language controls ---------------- */
+    document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            loadSite(btn.dataset.lang);
+            if (mobileMenuOpen) toggleMobileMenu();
+        });
+    });
+
+    /* ---------------- Boot ---------------- */
+    loadSite(currentLang);
 </script>
 </body>
 </html>
