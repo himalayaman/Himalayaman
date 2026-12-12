@@ -3,80 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nepal Law Group – Cookie Policy</title>
+    <title>Cookie Policy | Nepal Law Group Private Limited</title>
+    <meta name="description" content="Cookie Policy for the website of Nepal Law Group Private Limited — what browser storage the site uses, what it does not use, and how to control it.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <!--
+        BEFORE PUBLISHING:
+        1. Confirm the domain. This page refers to nepallawgroup.org; the contact
+           page uses nepallawgroup.com. Pick one and use it everywhere.
+        2. If you add analytics, embedded video, social plugins, or a server-side
+           form, this policy MUST be updated to describe them.
+        3. The cookie banner's Accept/Reject buttons currently record a choice but
+           do not change what the site stores. See the closing note.
+    -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             background: #ffffff;
             color: #545454;
-            line-height: 1.5;
+            line-height: 1.6;
             scroll-behavior: smooth;
         }
+
+        /* ---------- Header ---------- */
         .site-header {
             background: #ffffff;
-            padding: 1rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid #d6a12f;
             position: sticky;
             top: 0;
             z-index: 100;
         }
         .header-inner {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 0 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 1rem;
-            position: relative;
         }
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.7rem;
             text-decoration: none;
+            flex-shrink: 0;
         }
-        .logo-small {
-            height: 50px;
-            width: auto;
-        }
+        .logo-small { height: 46px; width: auto; }
         .brand-name {
             font-family: 'Merriweather', serif;
-            font-size: 1.4rem;
+            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #545454;
             text-decoration: none;
+            white-space: nowrap;
         }
-        /* Desktop navigation */
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             flex-wrap: wrap;
+            align-items: center;
         }
         .nav-links a {
             color: #545454;
             text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: 0.95rem;
             padding-bottom: 4px;
             border-bottom: 2px solid transparent;
             transition: all 0.2s;
+            white-space: nowrap;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #d6a12f;
-            border-bottom-color: #d6a12f;
+        .nav-links a:hover,
+        .nav-links a.active { color: #d6a12f; border-bottom-color: #d6a12f; }
+
+        .header-tools { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+        .lang-switch {
+            display: flex;
+            gap: 0.15rem;
+            background: #e9ecef;
+            padding: 0.2rem;
+            border-radius: 60px;
         }
-        /* Hamburger button (hidden on desktop) */
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
+            transition: all 0.2s;
+        }
+        .lang-switch button.active,
+        .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+
         .hamburger {
             display: none;
             background: none;
             border: none;
             cursor: pointer;
-            padding: 0.5rem;
+            padding: 0.4rem;
             z-index: 101;
         }
         .hamburger span {
@@ -88,13 +119,12 @@
             transition: 0.2s;
             border-radius: 2px;
         }
-        /* Mobile menu overlay */
+
+        /* ---------- Mobile menu ---------- */
         .mobile-menu {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: rgba(255,255,255,0.98);
             backdrop-filter: blur(4px);
             z-index: 200;
@@ -105,75 +135,159 @@
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
         }
-        .mobile-menu.active {
-            visibility: visible;
-            opacity: 1;
-        }
+        .mobile-menu.active { visibility: visible; opacity: 1; }
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.8rem;
+            gap: 1.2rem;
             text-align: center;
             background: white;
-            padding: 2rem;
-            border-radius: 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 2rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             border: 1px solid #e9ecef;
         }
         .mobile-nav a {
             color: #545454;
             text-decoration: none;
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             font-weight: 500;
-            padding: 0.5rem 1rem;
+            padding: 0.35rem 1rem;
             transition: color 0.2s;
         }
-        .mobile-nav a:hover, .mobile-nav a.active {
-            color: #d6a12f;
+        .mobile-nav a:hover,
+        .mobile-nav a.active { color: #d6a12f; }
+        .mobile-lang {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
         }
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hamburger {
-                display: block;
-            }
-            .brand-name {
-                font-size: 1.2rem;
-            }
-            .logo-small {
-                height: 40px;
-            }
+        .mobile-lang button {
+            background: #e9ecef;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
         }
+        .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
+
+        /* ---------- Page content ---------- */
         .main-content {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 24px 3rem;
         }
-        .policy-content {
-            background: #ffffff;
-            padding: 1rem 0;
+        .page-head { margin-bottom: 2rem; }
+        .page-head h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            font-weight: 800;
+            color: #3f3f3f;
+            line-height: 1.25;
+            margin-bottom: 0.7rem;
         }
+        .page-head .meta {
+            font-size: 0.88rem;
+            color: #8a8478;
+        }
+
+        .policy-content { padding: 0.5rem 0 0; }
         .policy-content h2 {
             font-family: 'Merriweather', serif;
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #545454;
-            margin: 1.5rem 0 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3f3f3f;
+            margin: 2rem 0 0.7rem;
             border-left: 4px solid #d6a12f;
             padding-left: 1rem;
+            line-height: 1.35;
+        }
+        .policy-content h2:first-child { margin-top: 0; }
+        .policy-content h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #3f3f3f;
+            margin: 1.2rem 0 0.4rem;
         }
         .policy-content p {
             color: #3c3c3c;
             margin-bottom: 1rem;
+            font-size: 0.96rem;
         }
         .policy-content ul {
-            margin-left: 2rem;
+            margin: 0 0 1rem 1.6rem;
             color: #3c3c3c;
+            font-size: 0.96rem;
         }
+        .policy-content ul li { margin-bottom: 0.4rem; }
+        .policy-content a {
+            color: #b8891a;
+            text-decoration: none;
+            border-bottom: 1px dotted #d6a12f;
+        }
+        .policy-content a:hover { color: #d6a12f; }
+        .policy-content code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            background: #f8f6f0;
+            border: 1px solid #efeade;
+            border-radius: 4px;
+            padding: 0.05rem 0.35rem;
+            color: #3f3f3f;
+        }
+        .policy-content .callout {
+            background: #f8f6f0;
+            border-left: 4px solid #d6a12f;
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: #5c5c5c;
+            margin: 1.2rem 0;
+        }
+        .policy-content .callout p { margin-bottom: 0.6rem; }
+        .policy-content .callout p:last-child { margin-bottom: 0; }
+        .policy-content .updated {
+            font-size: 0.85rem;
+            color: #8a8478;
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e9ecef;
+        }
+        .policy-content table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 1.2rem;
+            border: 1px solid #e9ecef;
+        }
+        .policy-content th,
+        .policy-content td {
+            padding: 0.7rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        .policy-content th {
+            background: #f8f6f0;
+            font-weight: 600;
+            color: #3f3f3f;
+            white-space: nowrap;
+        }
+        .policy-content tr:last-child th,
+        .policy-content tr:last-child td { border-bottom: none; }
+
+        /* ---------- Footer ---------- */
         .footer {
             background: #f8f6f0;
-            padding: 2rem 0;
+            padding: 2rem 1.5rem 2.4rem;
             border-top: 1px solid #d6a12f;
             text-align: center;
         }
@@ -187,21 +301,35 @@
         .footer-policy a {
             color: #545454;
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
             transition: color 0.2s;
         }
-        .footer-policy a:hover {
-            color: #d6a12f;
-        }
-        .footer-copyright {
-            font-size: 0.8rem;
+        .footer-policy a:hover { color: #d6a12f; }
+        .footer-info {
+            font-size: 0.82rem;
             color: #6b7b8c;
-            margin-top: 0.5rem;
+            max-width: 820px;
+            margin: 0 auto 0.6rem;
+            line-height: 1.7;
+        }
+        .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
         }
         @media (max-width: 700px) {
+            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
-            .policy-content h2 { font-size: 1.3rem; }
+            .policy-content h2 { font-size: 1.08rem; }
+            .policy-content table { font-size: 0.84rem; }
+            .policy-content th { white-space: normal; }
+        }
+        @media (max-width: 480px) {
+            .brand-name { font-size: 0.8rem; }
+            .logo-small { height: 38px; }
         }
     </style>
 </head>
@@ -209,27 +337,43 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="index.html?reset=1" class="logo-area">
-            <img src="/images/logo.png" alt="Logo" class="logo-small">
-            <span class="brand-name" id="headerBrand">Nepal Law Group</span>
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
+            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
+            <span class="brand-name" id="headerBrand">Nepal Law Group Private Limited</span>
         </a>
-        <!-- Desktop navigation -->
-        <div class="nav-links" id="navLinks"></div>
-        <!-- Hamburger button for mobile -->
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
+
+        <div class="header-tools">
+            <div class="lang-switch" id="langSwitch">
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="np">नेपाली</button>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </div>
 </header>
 
-<!-- Mobile dropdown overlay -->
+<!-- Mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-nav" id="mobileNav"></div>
+    <div class="mobile-nav">
+        <div id="mobileNav"></div>
+        <div class="mobile-lang" id="mobileLang">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="np">नेपाली</button>
+        </div>
+    </div>
 </div>
 
-<div class="main-content">
+<main class="main-content">
+    <header class="page-head">
+        <h1 id="pageTitle">Cookie Policy</h1>
+        <p class="meta" id="pageMeta"></p>
+    </header>
     <div class="policy-content" id="policyContent"></div>
-</div>
+</main>
 
 <footer class="footer">
     <div class="footer-policy">
@@ -237,146 +381,412 @@
         <a href="privacy.html" id="privacyLink">Privacy Policy</a>
         <a href="cookie.html" id="cookieLink">Cookie Policy</a>
     </div>
-    <div class="footer-copyright" id="footerText">© 2026 Nepal Law Group – All rights reserved.</div>
+    <div class="footer-info" id="footerInfo"></div>
+    <div class="footer-copyright" id="footerText"></div>
 </footer>
 
+<!-- Cookie consent -->
+<div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
+    <p style="margin: 0;" id="cookieText">
+        We use cookies to improve your experience. By accepting, you agree to our
+        <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
+    </p>
+    <div style="display: inline-flex; gap: 0.8rem;">
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
+        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+    </div>
+</div>
+
 <script>
+    /* ---------------- Bilingual content ---------------- */
     const content = {
         en: {
-            headerBrand: "Nepal Law Group",
-            navHome: "Home", navAbout: "About", navMembership: "Membership", navContact: "Contact",
+            brand: "Nepal Law Group Private Limited",
+            pageTitle: "Cookie Policy | Nepal Law Group Private Limited",
+            nav: [
+                { label: "Home", href: "index.html" },
+                { label: "About", href: "about.html" },
+                { label: "Services", href: "services.html" },
+                { label: "Publications", href: "publications.html" },
+                { label: "Research & Training", href: "research.html" },
+                { label: "Contact", href: "contact.html" }
+            ],
+            page: {
+                title: "Cookie Policy",
+                meta: "Effective date: 13 December 2026 | Last updated: 13 December 2026"
+            },
             htmlContent: `
-                <p><strong>Nepal Law Group (proposed company, not yet incorporated under the Companies Act, 2063 of Nepal) (hereinafter referred to as "the Company", "we", "us", or "our") and Website: https://nepallawgroup.org (hereinafter referred to as "the Website")</strong></p>
-                <h2>1. Introduction</h2>
-                <p>This Cookie Policy explains how the Company uses cookies and similar tracking technologies on the Website. It describes what cookies are, why we use them, and your choices regarding their use. This Policy is incorporated into our Privacy Policy and Terms of Use. By continuing to browse or use the Website, you consent to our use of cookies as described in this Policy, unless you have set your browser to reject them. Because the Company is not yet incorporated, this Cookie Policy is issued by the founding group on behalf of the proposed company. After incorporation, the company shall adopt this Policy as its own.</p>
-                <h2>2. What Are Cookies?</h2>
-                <p>Cookies are small text files that are stored on your device (computer, tablet, smartphone) when you visit a website. They are widely used to make websites work more efficiently, enhance user experience, and provide information to the website operators. Cookies may be "persistent" (remain on your device after you close your browser) or "session" (deleted when you close your browser). Other similar technologies, such as local storage, pixels, and web beacons, may also be used for the same purposes. For simplicity, we refer to all such technologies as "cookies" in this Policy.</p>
-                <h2>3. Types of Cookies We Use</h2>
-                <p>We use the following categories of cookies on the Website:</p>
-                <p>(a) <strong>Strictly Necessary Cookies</strong> are essential for the Website to function properly. They enable basic features such as page navigation, secure access to certain areas, and load balancing. Without these cookies, the Website cannot operate as intended. You cannot disable these cookies through our Website, but you may block them via your browser settings (which may affect Website performance).</p>
-                <p>(b) <strong>Preference (Functionality) Cookies</strong> allow the Website to remember choices you make (such as your language preference or region) and provide enhanced, personalised features. They may also be used to remember changes you have made to text size, fonts, or other customisable parts of the Website. Disabling these cookies may prevent certain services from functioning properly.</p>
-                <p>(c) <strong>Analytics (Performance) Cookies</strong> are used to collect information about how visitors use the Website – for example, which pages are visited most often, how users navigate between pages, and whether they encounter error messages. This helps us improve the Website’s performance and user experience. All information collected by these cookies is aggregated and anonymous. The analytics service we may use (such as Google Analytics or a similar platform) will have its own privacy policy.</p>
-                <p>(d) <strong>Marketing (Targeting) Cookies</strong> are not intentionally set at present because the company does not engage in any advertising or marketing activities on the Website. If this changes in the future, we will update this Policy and seek your explicit consent where required by law.</p>
-                <h2>4. Cookies Used on This Website</h2>
-                <p>(1) The Website currently deploys a limited set of cookies, all of which fall into the categories described above. Strictly necessary cookies include a session identifier (session_id) that maintains your browsing session while you navigate the Website, allowing the server to recognise your requests as part of a continuous interaction. This cookie is deleted when you close your browser. Another strictly necessary cookie, csrf_token, provides security against cross site request forgery attacks by ensuring that any form submission or state changing request originates from the Website itself. This cookie also lasts only for the duration of your session.</p>
-                <p>(2) We also use a preference cookie, lang_pref, which remembers your chosen language preference (Nepali or English) so that you do not have to reselect it on each visit. This cookie persists for one year. Additionally, a strictly necessary cookie named cookie_consent records your acceptance of the cookie notice presented upon your first visit. This cookie is stored for six months and prevents the notice from reappearing repeatedly.</p>
-                <p>(3) For analytics purposes, we may deploy cookies such as _ga and _gid (if we use Google Analytics or a similar service). These cookies distinguish unique users and track their interactions with the Website, helping us understand which pages are visited most frequently, how users navigate between pages, and whether any technical errors occur. The _ga cookie typically lasts for two years, while _gid lasts for 24 hours. All data collected by analytics cookies is aggregated and anonymous; it does not personally identify you. We do not currently use any marketing or targeting cookies, as the Website carries no advertising. If this changes in the future, we will update this Cookie Policy accordingly and seek your explicit consent where required by law.</p>
-                <h2>5. Third Party Cookies</h2>
-                <p>(1) We may use third party services that set their own cookies on your device when you use the Website. These third parties include: (a) Web hosting provider for ensuring reliable delivery of the Website; (b) Analytics provider (e.g., Google Analytics) for collecting anonymous usage statistics; (c) Email service provider (if you contact us or subscribe) for managing communications.</p>
-                <p>(2) We do not control the setting of third party cookies. You should review the cookie and privacy policies of these third parties for more information. Currently, the Company does not integrate social media plugins that would set third party tracking cookies.</p>
-                <h2>6. Your Consent and Control</h2>
-                <p>(1) When you first visit the Website, we will display a prominent cookie notice informing you of our use of cookies. By continuing to browse or use the Website after seeing this notice, you consent to our use of cookies as described in this Policy, except for strictly necessary cookies which require no consent.</p>
-                <p>(2) You may withdraw your consent at any time by: (a) Clearing cookies from your browser; (b) Disabling cookies in your browser settings; (c) Using the opt out mechanisms provided by third party analytics services (e.g., Google Analytics Opt out Browser Add on).</p>
-                <p>(3) Most web browsers allow you to control cookies through their settings. You can: (a) See what cookies are stored on your device and delete them individually; (b) Block third party cookies; (c) Block all cookies (including strictly necessary ones); (d) Receive a notification before a cookie is set.</p>
-                <p>(4) Please refer to your browser’s help section for instructions. Be aware that blocking all cookies may impair or break the functionality of the Website.</p>
-                <h2>7. Changes to This Cookie Policy</h2>
-                <p>We may update this Cookie Policy from time to time to reflect changes in technology, legal requirements, or our use of cookies. Any material changes will be posted on this page with an updated effective date. We encourage you to review this Policy periodically. Your continued use of the Website after any changes constitutes your acceptance of the revised Policy.</p>
-                <h2>8. Contact Information</h2>
-                <p>If you have any questions, concerns, or requests regarding this Cookie Policy or our use of cookies, please contact to Company. Because the Company is not yet incorporated, inquiries will be handled by the founding group. After incorporation, the company shall appoint a designated data protection contact person.</p>
+                <div class="callout">
+                    <p><strong>In short:</strong> this website does not set any cookies. It does not use analytics, advertising, or tracking cookies. It uses two items of browser storage — one to remember your language choice and one to remember whether you closed the cookie banner. Font files are loaded from Google's servers, which involves a request to Google.</p>
+                </div>
+
+                <p>This Cookie Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), uses cookies and similar browser technologies on <strong>nepallawgroup.org</strong> (referred to as “the Website”).</p>
+
+                <h2>1. What Cookies and Browser Storage Are</h2>
+
+                <h3>1.1 Cookies</h3>
+                <p>Cookies are small text files that a website asks your browser to store. They are sent back to the site's server with each request, which is what allows a site to recognise a returning visitor or keep someone logged in. Cookies can be “session” cookies, which are deleted when you close the browser, or “persistent” cookies, which remain until they expire or are deleted.</p>
+
+                <h3>1.2 Local storage</h3>
+                <p>Local storage is a similar feature built into browsers, but with one important difference: the contents are <strong>not sent back to any server</strong>. They stay on your device and are only readable by code running on the same website. Local storage is typically used for small preferences that the site needs to remember between visits.</p>
+
+                <p>This Policy covers both, because they raise the same practical question: what does the site keep on your device?</p>
+
+                <h2>2. What This Website Uses</h2>
+                <p>The Website uses <strong>no cookies</strong>. It uses two items of local storage, both of which are set by the site's own code and remain entirely on your device:</p>
+
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Purpose</th>
+                        <th>Duration</th>
+                    </tr>
+                    <tr>
+                        <td><code>nlgLang</code></td>
+                        <td>localStorage</td>
+                        <td>Remembers whether you selected English or Nepali, so that pages open in the same language on your next visit.</td>
+                        <td>Until you clear it</td>
+                    </tr>
+                    <tr>
+                        <td><code>cookieConsent</code></td>
+                        <td>localStorage</td>
+                        <td>Records whether you pressed “Accept” or “Reject” on the cookie banner, so the banner is not shown again.</td>
+                        <td>Until you clear it</td>
+                    </tr>
+                </table>
+
+                <p>Neither item contains personal information, neither is transmitted to us or to any third party, and neither can be used to identify you.</p>
+
+                <h2>3. What This Website Does Not Use</h2>
+                <p>To be clear about the limits of what the site does:</p>
+                <ul>
+                    <li><strong>No analytics.</strong> We do not use Google Analytics or any other analytics service. We do not measure traffic, page views, or visitor behaviour.</li>
+                    <li><strong>No advertising or targeting.</strong> There is no advertising on the Website and no advertising or retargeting cookies.</li>
+                    <li><strong>No social media plugins.</strong> There are no Facebook, X, LinkedIn, or similar embed buttons that would set third-party cookies.</li>
+                    <li><strong>No session or security cookies.</strong> The Website has no login, no user accounts, and no server-side form submission, so it sets no session identifier or CSRF token.</li>
+                    <li><strong>No embedded video or maps.</strong> The Website does not embed YouTube, Vimeo, Google Maps, or similar services that would set their own cookies.</li>
+                </ul>
+
+                <h2>4. Third-Party Requests</h2>
+                <p>Although the Website sets no cookies, some parts of it are loaded from third-party servers. When your browser loads a page, it makes requests to those servers, and those requests necessarily include your IP address and basic browser information.</p>
+
+                <table>
+                    <tr>
+                        <th>Service</th>
+                        <th>What is requested</th>
+                        <th>Why</th>
+                    </tr>
+                    <tr>
+                        <td>Google Fonts<br>(<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>)</td>
+                        <td>The stylesheet and font files used by the Website.</td>
+                        <td>To display the site's typography consistently across devices.</td>
+                    </tr>
+                    <tr>
+                        <td>Website hosting provider</td>
+                        <td>The pages, images, and files that make up the Website.</td>
+                        <td>To deliver the Website to your browser.</td>
+                    </tr>
+                </table>
+
+                <p>Google states that requests to Google Fonts do not set cookies and are not used for advertising or profiling, but Google does receive the request, including your IP address. If you prefer to avoid this, you can block <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code> in your browser or an extension. The Website will still work; the text will simply display in your device's default fonts.</p>
+
+                <p>We do not control these third-party services. Their own privacy notices apply to the requests they receive.</p>
+
+                <h2>5. The Cookie Banner and Your Choices</h2>
+                <p>When you first visit the Website, a banner appears at the bottom of the page with “Accept” and “Reject” buttons.</p>
+                <ul>
+                    <li>Pressing <strong>Accept</strong> stores <code>cookieConsent = "accepted"</code> in your browser and hides the banner.</li>
+                    <li>Pressing <strong>Reject</strong> stores <code>cookieConsent = "rejected"</code> in your browser and hides the banner.</li>
+                </ul>
+                <p>Because the Website sets no cookies, neither choice changes what the Website stores beyond recording the choice itself. Language preference (<code>nlgLang</code>) is stored either way, because without it the site would not be able to remember your language between pages.</p>
+
+                <h2>6. How to Clear or Block Browser Storage</h2>
+                <p>You can clear both items at any time, and the Website will continue to work. The exact steps depend on your browser:</p>
+                <ul>
+                    <li><strong>Chrome:</strong> Settings → Privacy and security → Third-party cookies → See all site data and permissions → find <code>nepallawgroup.org</code> → Delete.</li>
+                    <li><strong>Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data → Manage Data → select <code>nepallawgroup.org</code> → Remove.</li>
+                    <li><strong>Safari:</strong> Settings → Privacy → Manage Website Data → select <code>nepallawgroup.org</code> → Remove.</li>
+                    <li><strong>Edge:</strong> Settings → Cookies and site permissions → Manage and delete cookies and site data → See all cookies and site data → find <code>nepallawgroup.org</code> → Delete.</li>
+                </ul>
+                <p>You can also browse in a private or incognito window, which discards local storage when you close the window. If you block all site storage, the Website will still load, but it will not be able to remember your language choice, and the cookie banner will appear on each visit.</p>
+
+                <h2>7. Changes to This Policy</h2>
+                <p>We may update this Policy if the Website changes — for example, if we add analytics, embed a video, or introduce a server-side contact form. The current version, with its effective date, will always be on this page. Where a change is material, we will highlight it.</p>
+                <p>If we ever introduce cookies that require consent, we will not set them until you have given that consent, and this Policy will describe them before they are deployed.</p>
+
+                <h2>8. Contact</h2>
+                <p>For questions about this Cookie Policy or about browser storage on the Website, please write to:</p>
+                <p>
+                    Nepal Law Group Private Limited<br>
+                    Gandaki Province, Kaski District<br>
+                    Pokhara Metropolitan City, Ward No. 2, Nepal<br>
+                    Email: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
+                </p>
+
                 <h2>9. Governing Law</h2>
-                <p>(1) This Cookie Policy and any disputes arising under it shall be governed by the laws of Nepal. Any legal action related to this Policy shall be brought before the courts of Kathmandu district, Nepal (or, after incorporation, the district where the registered office of the Company is located), subject to the limitations set forth in our Terms of Use.</p>
-                <p>(2) By continuing to use this Website, you acknowledge that you have read, understood, and agree to this Cookie Policy.</p>
-                <p><em>Dated of 17th day of April, 2026.</em></p>
+                <p>This Cookie Policy is governed by the laws of Nepal. Any dispute arising out of or in connection with it is subject to the jurisdiction of the courts of Kaski District, Nepal, being the district in which the Company's registered office is located, subject to any mandatory provision of Nepali law. This Policy should be read together with our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
+
+                <p class="updated">This Cookie Policy was last updated on 13 December 2026.</p>
             `,
-            footerText: "© 2026 Nepal Law Group – All rights reserved.",
-            termsText: "Terms of Use", privacyText: "Privacy Policy", cookieText: "Cookie Policy"
+            footer: {
+                terms: "Terms of Use",
+                privacy: "Privacy Policy",
+                cookie: "Cookie Policy",
+                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
+                copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
+            },
+            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Accept",
+            cookieReject: "Reject"
         },
         np: {
-            headerBrand: "नेपाल ल ग्रुप",
-            navHome: "गृह पृष्ठ", navAbout: "बारेमा", navMembership: "सदस्यता", navContact: "सम्पर्क",
+            brand: "नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            pageTitle: "कुकी नीति | नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            nav: [
+                { label: "गृह पृष्ठ", href: "index.html" },
+                { label: "हाम्रो बारेमा", href: "about.html" },
+                { label: "सेवाहरू", href: "services.html" },
+                { label: "प्रकाशनहरू", href: "publications.html" },
+                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "सम्पर्क", href: "contact.html" }
+            ],
+            page: {
+                title: "कुकी नीति",
+                meta: "प्रभावी मिति: २०८३ मंसिर २७ | अन्तिम अद्यावधिक: २०८३ मंसिर २७"
+            },
             htmlContent: `
-                <p><strong>नेपाल ल ग्रुप (प्रस्तावित कम्पनी, कम्पनी ऐन, २०६३, नेपाल अन्तर्गत अझै सम्मिलित नभएको) (यसपछि "कम्पनी", "हामी", "हामीलाई", वा "हाम्रो" भनेर चिनिन्छ) र वेबसाइट: https://nepallawgroup.org (यसपछि "वेबसाइट" भनेर चिनिन्छ)</strong></p>
-                <h2>१. परिचय</h2>
-                <p>यो कुकी नीतिले कम्पनीले वेबसाइटमा कुकीहरू र समान ट्र्याकिङ प्रविधिहरू कसरी प्रयोग गर्छ भनेर वर्णन गर्दछ। यसले कुकीहरू के हुन्, हामी तिनीहरूलाई किन प्रयोग गर्छौं, र तिनीहरूको प्रयोगको सम्बन्धमा तपाईंको छनौटहरू वर्णन गर्दछ। यो नीति हाम्रो गोपनीयता नीति र प्रयोगका सर्तहरूमा समावेश गरिएको छ। वेबसाइट ब्राउज गर्न वा प्रयोग गर्न जारी राखेर, तपाईंले यस नीतिमा वर्णन गरिए अनुसार कुकीहरूको हाम्रो प्रयोगमा सहमति जनाउनुहुन्छ, जबसम्म तपाईंले आफ्नो ब्राउजरलाई तिनीहरूलाई अस्वीकार गर्न सेट गर्नुभएको छैन। कम्पनी अझै सम्म सम्मिलित नभएको हुनाले, यो कुकी नीति प्रस्तावित कम्पनीको तर्फबाट संस्थापक समूहद्वारा जारी गरिएको हो। समावेश पछि, कम्पनीले यो नीतिलाई आफ्नै रूपमा अपनाउनेछ।</p>
-                <h2>२. कुकीहरू के हुन्?</h2>
-                <p>कुकीहरू साना पाठ फाइलहरू हुन् जुन तपाईंले वेबसाइट भ्रमण गर्दा तपाईंको उपकरण (कम्प्युटर, ट्याब्लेट, स्मार्टफोन) मा भण्डारण गरिन्छ। वेबसाइटहरूलाई अझ प्रभावकारी रूपमा काम गर्न, प्रयोगकर्ता अनुभव बढाउन र वेबसाइट अपरेटरहरूलाई जानकारी प्रदान गर्न तिनीहरू व्यापक रूपमा प्रयोग गरिन्छ। कुकीहरू "स्थिर" हुन सक्छन् (तपाईंले आफ्नो ब्राउजर बन्द गरेपछि तपाईंको उपकरणमा रहन्छन्) वा "सत्र" (तपाईंले आफ्नो ब्राउजर बन्द गर्दा मेटाइन्छ)। स्थानीय भण्डारण, पिक्सेल, र वेब बीकन जस्ता अन्य समान प्रविधिहरू पनि उही उद्देश्यका लागि प्रयोग गर्न सकिन्छ। सरलताको लागि, हामी यस नीतिमा "कुकीज" जस्ता सबै प्रविधिहरूलाई उल्लेख गर्छौं।</p>
-                <h2>३. हामीले प्रयोग गर्ने कुकीहरूका प्रकारहरू</h2>
-                <p>(क) <strong>कडा रूपमा आवश्यक कुकीहरू</strong> वेबसाइटलाई राम्रोसँग काम गर्नको लागि आवश्यक छन्। तिनीहरूले पृष्ठ नेभिगेसन, निश्चित क्षेत्रहरूमा सुरक्षित पहुँच, र लोड सन्तुलन जस्ता आधारभूत सुविधाहरू सक्षम गर्छन्। यी कुकीहरू बिना, वेबसाइटले उद्देश्य अनुसार काम गर्न सक्दैन।</p>
-                <p>(ख) <strong>प्राथमिकता (कार्यात्मकता) कुकीहरू</strong> ले वेबसाइटलाई तपाईंले गर्नुभएका छनौटहरू (जस्तै तपाईंको भाषा प्राथमिकता) सम्झन र परिष्कृत सुविधाहरू प्रदान गर्न अनुमति दिन्छ।</p>
-                <p>(ग) <strong>विश्लेषण (प्रदर्शन) कुकीहरू</strong> आगन्तुकहरूले वेबसाइट कसरी प्रयोग गर्छन् भन्ने बारे जानकारी सङ्कलन गर्न प्रयोग गरिन्छ। यी कुकीहरूद्वारा सङ्कलन गरिएका सबै जानकारीहरू एकत्रित र बेनामी छन्।</p>
-                <p>(घ) <strong>मार्केटिङ (लक्ष्यीकरण) कुकीहरू</strong> हाल जानाजानी सेट गरिएको छैन किनभने कम्पनीले कुनै विज्ञापन गतिविधिहरूमा संलग्न छैन।</p>
-                <h2>४. यस वेबसाइटमा प्रयोग गरिएका कुकीहरू</h2>
-                <p>(१) वेबसाइटले हाल सीमित कुकीहरू तैनाथ गर्दछ। कडा रूपमा आवश्यक कुकीहरूमा सत्र पहिचानकर्ता (session_id) र csrf_token समावेश छ। यी कुकीहरू तपाईंको ब्राउजर बन्द गर्दा मेटाइन्छन्।</p>
-                <p>(२) हामी प्राथमिकता कुकी, lang_pref पनि प्रयोग गर्छौं, जसले तपाईंको छनौट गरिएको भाषा प्राथमिकता (नेपाली वा अंग्रेजी) सम्झन्छ। यो कुकी एक वर्षको लागि रहन्छ। थप रूपमा, cookie_consent कुकीले तपाईंको पहिलो भ्रमणमा प्रस्तुत गरिएको कुकी सूचनाको स्वीकृति रेकर्ड गर्दछ।</p>
-                <p>(३) विश्लेषण उद्देश्यका लागि, हामी _ga र _gid जस्ता कुकीहरू प्रयोग गर्न सक्छौं। यी कुकीहरूले अद्वितीय प्रयोगकर्ताहरूलाई छुट्याउँछन् र वेबसाइटसँगको उनीहरूको अन्तरक्रिया ट्र्याक गर्छन्। हामी हाल कुनै पनि मार्केटिङ वा लक्षित कुकीहरू प्रयोग गर्दैनौं।</p>
-                <h2>५. तेस्रो पक्ष कुकीहरू</h2>
-                <p>(१) हामी तेस्रो पक्ष सेवाहरू (जस्तै होस्टिंग प्रदायक, विश्लेषण प्रदायक, इमेल सेवा प्रदायक) प्रयोग गर्न सक्छौं जसले आफ्नै कुकीहरू सेट गर्दछ।</p>
-                <p>(२) हामी तेस्रो पक्ष कुकीहरूको सेटिङ नियन्त्रण गर्दैनौं।</p>
-                <h2>६. तपाईंको सहमति र नियन्त्रण</h2>
-                <p>(१) वेबसाइट ब्राउज गर्न जारी राख्दा, तपाईं कुकीहरूको हाम्रो प्रयोगमा सहमत हुनुहुन्छ।</p>
-                <p>(२) तपाईं आफ्नो ब्राउजर सेटिङमार्फत कुकीहरू खाली वा असक्षम गर्न सक्नुहुन्छ।</p>
-                <h2>७. यस कुकी नीतिमा परिवर्तनहरू</h2>
-                <p>हामी यो कुकी नीति समय-समयमा अद्यावधिक गर्न सक्छौं। परिवर्तनहरू यस पृष्ठमा पोस्ट गरिनेछन्।</p>
-                <h2>८. सम्पर्क जानकारी</h2>
-                <p>प्रश्न वा अनुरोधको लागि कृपया कम्पनीलाई सम्पर्क गर्नुहोस्।</p>
-                <h2>९. शासकीय कानून</h2>
-                <p>यो कुकी नीति नेपालको कानूनद्वारा शासित हुनेछ। विवादहरू काठमाडौं जिल्ला अदालतको अधिकार क्षेत्रमा पेश गरिनेछन्।</p>
-                <p><em>इति सम्वत् २०८३ साल वैशाख महिना ४ गते रोज ६ शुभम्</em></p>
+                <div class="callout">
+                    <p><strong>संक्षेपमा:</strong> यस वेबसाइटले कुनै पनि कुकी सेट गर्दैन। यसले विश्लेषण, विज्ञापन वा ट्र्याकिङ कुकीहरू प्रयोग गर्दैन। यसले दुई ब्राउजर भण्डारण वस्तु प्रयोग गर्दछ — एउटा तपाईंको भाषा छनोट सम्झन र अर्को कुकी ब्यानर बन्द गर्नुभयो कि भनी अभिलेख राख्न। फन्ट फाइलहरू गुगलका सर्भरबाट लोड हुन्छन्, जसका लागि गुगलमा अनुरोध जान्छ।</p>
+                </div>
+
+                <p>यो कुकी नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.org</strong> वेबसाइटमा कुकी तथा समान ब्राउजर प्रविधिहरू कसरी प्रयोग गर्दछ भनी व्याख्या गर्दछ।</p>
+
+                <h2>१. कुकी तथा ब्राउजर भण्डारण के हुन्</h2>
+
+                <h3>१.१ कुकीहरू</h3>
+                <p>कुकीहरू साना पाठ फाइलहरू हुन् जुन वेबसाइटले तपाईंको ब्राउजरलाई भण्डारण गर्न अनुरोध गर्दछ। प्रत्येक अनुरोधसँगै ती साइटको सर्भरमा फर्काइन्छ, जसले साइटलाई फर्केर आउने आगन्तुक चिन्न वा कसैलाई लगइन अवस्थामा राख्न सक्षम बनाउँछ। कुकीहरू “सत्र” कुकी हुन सक्छन्, जुन ब्राउजर बन्द गर्दा मेटिन्छन्, वा “स्थायी” कुकी, जुन समाप्त हुने वा मेटाउने सम्म रहन्छन्।</p>
+
+                <h3>१.२ स्थानीय भण्डारण (local storage)</h3>
+                <p>स्थानीय भण्डारण ब्राउजरमा निर्मित समान सुविधा हो, तर एउटा महत्त्वपूर्ण भिन्नतासहित: यसको सामग्री <strong>कुनै पनि सर्भरमा फर्काइँदैन</strong>। ती तपाईंको यन्त्रमै रहन्छन् र एउटै वेबसाइटमा चल्ने कोडले मात्र पढ्न सक्छ। स्थानीय भण्डारण सामान्यतया साना प्राथमिकताहरूका लागि प्रयोग गरिन्छ जुन साइटले भ्रमणहरूबीच सम्झनु पर्ने हुन्छ।</p>
+
+                <p>यो नीतिले दुवैलाई समेट्दछ, किनभने दुवैले एउटै व्यावहारिक प्रश्न उठाउँछन्: साइटले तपाईंको यन्त्रमा के राख्छ?</p>
+
+                <h2>२. यस वेबसाइटले के प्रयोग गर्दछ</h2>
+                <p>यस वेबसाइटले <strong>कुनै कुकी प्रयोग गर्दैन</strong>। यसले दुई स्थानीय भण्डारण वस्तु प्रयोग गर्दछ, दुवै साइटको आफ्नै कोडले सेट गर्दछ र पूर्ण रूपमा तपाईंको यन्त्रमै रहन्छन्:</p>
+
+                <table>
+                    <tr>
+                        <th>नाम</th>
+                        <th>प्रकार</th>
+                        <th>उद्देश्य</th>
+                        <th>अवधि</th>
+                    </tr>
+                    <tr>
+                        <td><code>nlgLang</code></td>
+                        <td>localStorage</td>
+                        <td>तपाईंले अंग्रेजी वा नेपाली छनोट गर्नुभएको हो भनी सम्झन्छ, जसले अर्को भ्रमणमा पृष्ठहरू उही भाषामा खुल्छन्।</td>
+                        <td>तपाईंले मेटाउनेसम्म</td>
+                    </tr>
+                    <tr>
+                        <td><code>cookieConsent</code></td>
+                        <td>localStorage</td>
+                        <td>कुकी ब्यानरमा “स्वीकार” वा “अस्वीकार” थिच्नुभयो कि भनी अभिलेख राख्छ, जसले ब्यानर पुनः देखाइँदैन।</td>
+                        <td>तपाईंले मेटाउनेसम्म</td>
+                    </tr>
+                </table>
+
+                <p>दुवै वस्तुमा व्यक्तिगत जानकारी हुँदैन, दुवै हामी वा कुनै तेस्रो पक्षलाई प्रसारण गरिँदैन, र दुवैले तपाईंको पहिचान गर्न सक्दैनन्।</p>
+
+                <h2>३. यस वेबसाइटले के प्रयोग गर्दैन</h2>
+                <p>साइटले के गर्दछ भन्ने स्पष्ट पार्न:</p>
+                <ul>
+                    <li><strong>विश्लेषण छैन।</strong> हामी गुगल एनालिटिक्स वा अन्य कुनै विश्लेषण सेवा प्रयोग गर्दैनौं। हामी ट्राफिक, पृष्ठ अवलोकन वा आगन्तुक व्यवहार नाप्दैनौं।</li>
+                    <li><strong>विज्ञापन वा लक्ष्यीकरण छैन।</strong> वेबसाइटमा कुनै विज्ञापन छैन र कुनै विज्ञापन वा रिटार्गेटिङ कुकी छैन।</li>
+                    <li><strong>सामाजिक सञ्जाल प्लगइन छैन।</strong> फेसबुक, एक्स, लिंक्डइन वा समान इम्बेड बटनहरू छैनन् जसले तेस्रो पक्षका कुकी सेट गर्न सक्छन्।</li>
+                    <li><strong>सत्र वा सुरक्षा कुकी छैन।</strong> वेबसाइटमा लगइन, प्रयोगकर्ता खाता वा सर्भर-साइड फारम पेश्की छैन, त्यसैले यसले कुनै सत्र पहिचानकर्ता वा CSRF टोकन सेट गर्दैन।</li>
+                    <li><strong>इम्बेड गरिएको भिडियो वा नक्सा छैन।</strong> वेबसाइटले युट्युब, भिमियो, गुगल म्याप वा समान सेवाहरू इम्बेड गर्दैन जसले आफ्नै कुकी सेट गर्न सक्छन्।</li>
+                </ul>
+
+                <h2>४. तेस्रो पक्षका अनुरोधहरू</h2>
+                <p>वेबसाइटले कुनै कुकी सेट नगरे पनि यसका केही भागहरू तेस्रो पक्षका सर्भरबाट लोड हुन्छन्। तपाईंको ब्राउजरले पृष्ठ लोड गर्दा ती सर्भरहरूमा अनुरोध गर्दछ, र ती अनुरोधहरूमा अनिवार्य रूपमा तपाईंको IP ठेगाना र आधारभूत ब्राउजर जानकारी समावेश हुन्छ।</p>
+
+                <table>
+                    <tr>
+                        <th>सेवा</th>
+                        <th>के अनुरोध गरिन्छ</th>
+                        <th>किन</th>
+                    </tr>
+                    <tr>
+                        <td>गुगल फन्ट्स<br>(<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>)</td>
+                        <td>वेबसाइटले प्रयोग गर्ने स्टाइलसिट र फन्ट फाइलहरू।</td>
+                        <td>यन्त्रहरूमा साइटको टाइपोग्राफी एकरूपतासाथ देखाउन।</td>
+                    </tr>
+                    <tr>
+                        <td>वेबसाइट होस्टिङ प्रदायक</td>
+                        <td>वेबसाइट बनाउने पृष्ठ, तस्बिर र फाइलहरू।</td>
+                        <td>वेबसाइट तपाईंको ब्राउजरसम्म पुर्‍याउन।</td>
+                    </tr>
+                </table>
+
+                <p>गुगलले गुगल फन्ट्समा गरिने अनुरोधले कुकी सेट गर्दैन र विज्ञापन वा प्रोफाइलिङका लागि प्रयोग गरिँदैन भनी बताउँछ, तर गुगलले तपाईंको IP ठेगानासमेतको अनुरोध प्राप्त गर्दछ। यसबाट बच्न चाहनुहुन्छ भने तपाईं आफ्नो ब्राउजर वा एक्सटेन्सनमा <code>fonts.googleapis.com</code> र <code>fonts.gstatic.com</code> ब्लक गर्न सक्नुहुन्छ। वेबसाइट कार्यरत रहनेछ; पाठ तपाईंको यन्त्रको पूर्वनिर्धारित फन्टमा देखिनेछ।</p>
+
+                <p>यी तेस्रो पक्ष सेवाहरू हामी नियन्त्रण गर्दैनौं। तिनीहरूले प्राप्त गर्ने अनुरोधमा तिनका आफ्नै गोपनीयता सूचना लागू हुन्छन्।</p>
+
+                <h2>५. कुकी ब्यानर तथा तपाईंका छनोटहरू</h2>
+                <p>तपाईंले वेबसाइट पहिलो पटक भ्रमण गर्दा पृष्ठको तल “स्वीकार” र “अस्वीकार” बटनसहितको ब्यानर देखिन्छ।</p>
+                <ul>
+                    <li><strong>स्वीकार</strong> थिच्दा तपाईंको ब्राउजरमा <code>cookieConsent = "accepted"</code> भण्डारण हुन्छ र ब्यानर लुक्छ।</li>
+                    <li><strong>अस्वीकार</strong> थिच्दा तपाईंको ब्राउजरमा <code>cookieConsent = "rejected"</code> भण्डारण हुन्छ र ब्यानर लुक्छ।</li>
+                </ul>
+                <p>वेबसाइटले कुनै कुकी सेट नगर्ने भएकाले यी दुवै छनोटले छनोट आफैं अभिलेख गर्नुभन्दा बढी केही परिवर्तन गर्दैन। भाषा प्राथमिकता (<code>nlgLang</code>) दुवै अवस्थामा भण्डारण हुन्छ, किनभने त्यो बिना साइटले पृष्ठहरूबीच तपाईंको भाषा सम्झन सक्दैन।</p>
+
+                <h2>६. ब्राउजर भण्डारण कसरी खाली वा ब्लक गर्ने</h2>
+                <p>तपाईं कुनै पनि बेला दुवै वस्तु खाली गर्न सक्नुहुन्छ, र वेबसाइट कार्यरत रहनेछ। ठ्याक्कै प्रक्रिया तपाईंको ब्राउजरमा निर्भर हुन्छ:</p>
+                <ul>
+                    <li><strong>क्रोम:</strong> सेटिङ → गोपनीयता र सुरक्षा → तेस्रो पक्ष कुकी → सबै साइट डेटा र अनुमति हेर्नुहोस् → <code>nepallawgroup.org</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
+                    <li><strong>फायरफक्स:</strong> सेटिङ → गोपनीयता र सुरक्षा → कुकी र साइट डेटा → डेटा व्यवस्थापन → <code>nepallawgroup.org</code> छान्नुहोस् → हटाउनुहोस्।</li>
+                    <li><strong>सफारी:</strong> सेटिङ → गोपनीयता → वेबसाइट डेटा व्यवस्थापन → <code>nepallawgroup.org</code> छान्नुहोस् → हटाउनुहोस्।</li>
+                    <li><strong>एज:</strong> सेटिङ → कुकी र साइट अनुमति → कुकी र साइट डेटा व्यवस्थापन र मेटाउने → सबै कुकी र साइट डेटा हेर्नुहोस् → <code>nepallawgroup.org</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
+                </ul>
+                <p>तपाईं निजी वा इन्कग्निटो विन्डोमा ब्राउज गर्न पनि सक्नुहुन्छ, जसले विन्डो बन्द गर्दा स्थानीय भण्डारण खारेज गर्दछ। यदि तपाईंले सबै साइट भण्डारण ब्लक गर्नुभयो भने वेबसाइट लोड हुनेछ, तर तपाईंको भाषा छनोट सम्झन सक्दैन र कुकी ब्यानर प्रत्येक भ्रमणमा देखिनेछ।</p>
+
+                <h2>७. यस नीतिमा परिवर्तन</h2>
+                <p>वेबसाइट परिवर्तन भएमा — उदाहरणका लागि विश्लेषण थपिएमा, भिडियो इम्बेड गरिएमा वा सर्भर-साइड सम्पर्क फारम सुरु गरिएमा — हामी यो नीति अद्यावधिक गर्न सक्छौं। प्रभावी मितिसहितको पछिल्लो संस्करण सधैं यही पृष्ठमा रहनेछ। परिवर्तन महत्त्वपूर्ण भएमा हामी त्यसलाई स्पष्ट रूपमा देखाउनेछौं।</p>
+                <p>यदि हामीले कहिल्यै सहमति आवश्यक पर्ने कुकीहरू सुरु गर्यौं भने तपाईंले त्यस्तो सहमति नदिएसम्म ती सेट गरिने छैनन्, र ती तैनाथ गर्नुअघि यो नीतिले तिनको वर्णन गर्नेछ।</p>
+
+                <h2>८. सम्पर्क</h2>
+                <p>यस कुकी नीति वा वेबसाइटको ब्राउजर भण्डारणसम्बन्धी प्रश्नका लागि कृपया देहायमा लेख्नुहोस्:</p>
+                <p>
+                    नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>
+                    गण्डकी प्रदेश, कास्की जिल्ला<br>
+                    पोखरा महानगरपालिका वडा नं. २, नेपाल<br>
+                    इमेल: <a href="mailto:info@nepallawgroup.com">info@nepallawgroup.com</a>
+                </p>
+
+                <h2>९. शासक कानून</h2>
+                <p>यो कुकी नीति नेपालको कानूनद्वारा शासित हुन्छ। यसबाट उत्पन्न हुने वा यससँग सम्बन्धित कुनै पनि विवाद कास्की जिल्ला, नेपालका अदालतहरूको अधिकार क्षेत्रमा पर्नेछ, जुन कम्पनीको रजिस्टर्ड कार्यालय रहेको जिल्ला हो, नेपाली कानूनका अनिवार्य प्रावधानहरूको अधीनमा रही। यो नीति हाम्रो <a href="privacy.html">गोपनीयता नीति</a> र <a href="terms.html">प्रयोगका सर्तहरू</a>सँगै पढ्नुपर्नेछ।</p>
+
+                <p class="updated">यो कुकी नीति अन्तिम पटक २०८३ मंसिर २७ मा अद्यावधिक गरिएको हो।</p>
             `,
-            footerText: "© २०८३ नेपाल ल ग्रुप – सबै अधिकार सुरक्षित",
-            termsText: "प्रयोगका सर्तहरू", privacyText: "गोपनीयता नीति", cookieText: "कुकी नीति"
+            footer: {
+                terms: "प्रयोगका सर्तहरू",
+                privacy: "गोपनीयता नीति",
+                cookie: "कुकी नीति",
+                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
+                copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
+            },
+            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
+            cookieAccept: "स्वीकार",
+            cookieReject: "अस्वीकार"
         }
     };
 
+    /* ---------------- State ---------------- */
     let currentLang = localStorage.getItem("nlgLang") || "en";
     let mobileMenuOpen = false;
 
-    function updateUI(lang) {
+    /* ---------------- Cookie consent ---------------- */
+    const cookieBanner = document.getElementById('cookieConsentBanner');
+    const acceptBtn = document.getElementById('acceptCookiesBtn');
+    const rejectBtn = document.getElementById('rejectCookiesBtn');
+
+    if (!localStorage.getItem('cookieConsent')) {
+        cookieBanner.style.display = 'flex';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'accepted');
+        cookieBanner.style.display = 'none';
+    });
+
+    rejectBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'rejected');
+        cookieBanner.style.display = 'none';
+    });
+
+    /* ---------------- Rendering ---------------- */
+    function buildNav(lang) {
         const d = content[lang];
-        document.getElementById("headerBrand").innerText = d.headerBrand;
-        // Desktop nav
-        const navContainer = document.getElementById("navLinks");
-        navContainer.innerHTML = `
-            <a href="index.html?reset=1">${d.navHome}</a>
-            <a href="about.html">${d.navAbout}</a>
-            <a href="membership.html">${d.navMembership}</a>
-            <a href="contact.html">${d.navContact}</a>
-        `;
-        // Mobile nav
-        const mobileNavContainer = document.getElementById("mobileNav");
-        mobileNavContainer.innerHTML = `
-            <a href="index.html?reset=1">${d.navHome}</a>
-            <a href="about.html">${d.navAbout}</a>
-            <a href="membership.html">${d.navMembership}</a>
-            <a href="contact.html">${d.navContact}</a>
-        `;
-        // Highlight current page (cookie)
-        document.querySelectorAll("#navLinks a, #mobileNav a").forEach(link => {
-            if (link.getAttribute("href") === "cookie.html") link.classList.add("active");
-            else link.classList.remove("active");
+        const linkHtml = d.nav.map(item =>
+            `<a href="${item.href}">${item.label}</a>`
+        ).join("");
+
+        document.getElementById("navLinks").innerHTML = linkHtml;
+        document.getElementById("mobileNav").innerHTML = linkHtml;
+
+        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
         });
-        document.getElementById("termsLink").innerText = d.termsText;
-        document.getElementById("privacyLink").innerText = d.privacyText;
-        document.getElementById("cookieLink").innerText = d.cookieText;
-        document.getElementById("footerText").innerHTML = d.footerText;
+    }
+
+    function buildMain(lang) {
+        const d = content[lang];
+        document.getElementById("pageTitle").innerText = d.page.title;
+        document.getElementById("pageMeta").innerText = d.page.meta;
         document.getElementById("policyContent").innerHTML = d.htmlContent;
+    }
+
+    function buildFooter(lang) {
+        const d = content[lang];
+        document.getElementById("termsLink").innerText = d.footer.terms;
+        document.getElementById("privacyLink").innerText = d.footer.privacy;
+        document.getElementById("cookieLink").innerText = d.footer.cookie;
+        document.getElementById("footerInfo").innerText = d.footer.info;
+        document.getElementById("footerText").innerText = d.footer.copyright;
+
+        document.getElementById("cookieText").innerHTML = d.cookieText;
+        acceptBtn.innerText = d.cookieAccept;
+        rejectBtn.innerText = d.cookieReject;
+    }
+
+    function loadSite(lang) {
+        if (!content[lang]) lang = "en";
+        currentLang = lang;
+
+        document.getElementById("headerBrand").innerText = content[lang].brand;
+        document.title = content[lang].pageTitle;
+        document.documentElement.lang = (lang === "np") ? "ne" : "en";
+
+        buildNav(lang);
+        buildMain(lang);
+        buildFooter(lang);
+
         localStorage.setItem("nlgLang", lang);
     }
 
-    // Mobile menu toggle
+    /* ---------------- Mobile menu ---------------- */
     const hamburger = document.getElementById("hamburgerBtn");
     const mobileMenu = document.getElementById("mobileMenu");
+
     function toggleMobileMenu() {
-        if (mobileMenuOpen) {
-            mobileMenu.classList.remove("active");
-        } else {
-            mobileMenu.classList.add("active");
-        }
         mobileMenuOpen = !mobileMenuOpen;
+        mobileMenu.classList.toggle("active", mobileMenuOpen);
+        hamburger.setAttribute("aria-expanded", String(mobileMenuOpen));
     }
-    mobileMenu.addEventListener("click", (e) => {
-        if (e.target.tagName === "A") {
-            toggleMobileMenu();
-        }
-    });
-    mobileMenu.addEventListener("click", (e) => {
-        if (e.target === mobileMenu) {
-            toggleMobileMenu();
-        }
-    });
+
     hamburger.addEventListener("click", toggleMobileMenu);
 
-    updateUI(currentLang);
+    mobileMenu.addEventListener("click", (e) => {
+        if (e.target === mobileMenu || e.target.tagName === "A") {
+            if (mobileMenuOpen) toggleMobileMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileMenuOpen) toggleMobileMenu();
+    });
+
+    /* ---------------- Language controls ---------------- */
+    document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            loadSite(btn.dataset.lang);
+            if (mobileMenuOpen) toggleMobileMenu();
+        });
+    });
+
+    /* ---------------- Boot ---------------- */
+    loadSite(currentLang);
 </script>
 </body>
 </html>
