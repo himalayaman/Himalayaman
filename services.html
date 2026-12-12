@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Services | Nepal Law Group Private Limited</title>
+    <meta name="description" content="Services of Nepal Law Group Private Limited — book and periodical publishing, legal research and documentation, social-science research, office support, and permitted professional, scientific and technical activities.">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #545454;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            background: #ffffff;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #d6a12f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-small { height: 46px; width: auto; }
+        .brand-name {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
+            font-weight: 700;
+            color: #545454;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #545454;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: #d6a12f; border-bottom-color: #d6a12f; }
+
+        .header-tools { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+        .lang-switch {
+            display: flex;
+            gap: 0.15rem;
+            background: #e9ecef;
+            padding: 0.2rem;
+            border-radius: 60px;
+        }
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
+            transition: all 0.2s;
+        }
+        .lang-switch button.active,
+        .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            z-index: 101;
+        }
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #545454;
+            margin: 5px 0;
+            transition: 0.2s;
+            border-radius: 2px;
+        }
+
+        /* ---------- Mobile menu ---------- */
+        .mobile-menu {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .mobile-menu.active { visibility: visible; opacity: 1; }
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+            background: white;
+            padding: 2rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 1px solid #e9ecef;
+        }
+        .mobile-nav a {
+            color: #545454;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 500;
+            padding: 0.35rem 1rem;
+            transition: color 0.2s;
+        }
+        .mobile-nav a:hover,
+        .mobile-nav a.active { color: #d6a12f; }
+        .mobile-lang {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
+        }
+        .mobile-lang button {
+            background: #e9ecef;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #545454;
+        }
+        .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
+
+        /* ---------- Page content ---------- */
+        .main-content {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 2.5rem 24px 3rem;
+        }
+        .page-head { margin-bottom: 2.5rem; }
+        .page-head h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            font-weight: 800;
+            color: #3f3f3f;
+            line-height: 1.25;
+            margin-bottom: 0.9rem;
+        }
+        .page-head p { font-size: 1.05rem; color: #5c5c5c; max-width: 820px; }
+
+        .section { margin: 3rem 0; }
+        .section h2 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+            font-weight: 700;
+            color: #3f3f3f;
+            border-left: 4px solid #d6a12f;
+            padding-left: 1rem;
+            margin-bottom: 1.1rem;
+        }
+        .section > p { color: #3c3c3c; margin-bottom: 1.4rem; }
+
+        /* ---------- Service cards ---------- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.2rem;
+        }
+        .service-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-top: 4px solid #d6a12f;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .service-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .service-card .obj-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #b8891a;
+            background: #f8f6f0;
+            border-radius: 4px;
+            padding: 0.15rem 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+        .service-card h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #3f3f3f;
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+        .service-card > p {
+            font-size: 0.93rem;
+            color: #5c5c5c;
+            margin-bottom: 0.9rem;
+        }
+        .service-card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.4rem;
+        }
+        .service-card ul li {
+            position: relative;
+            padding-left: 1.15rem;
+            font-size: 0.9rem;
+            color: #3c3c3c;
+            line-height: 1.5;
+        }
+        .service-card ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d6a12f;
+        }
+
+        /* ---------- Steps ---------- */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        .steps li {
+            counter-increment: step;
+            background: #f8f6f0;
+            border: 1px solid #efeade;
+            border-radius: 10px;
+            padding: 1.2rem 1.1rem;
+        }
+        .steps li::before {
+            content: counter(step, decimal-leading-zero);
+            display: block;
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #b8891a;
+            margin-bottom: 0.4rem;
+        }
+        .steps strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #3f3f3f;
+            margin-bottom: 0.3rem;
+        }
+        .steps span { font-size: 0.88rem; color: #5c5c5c; }
+
+        /* ---------- Notes ---------- */
+        .note {
+            background: #f8f6f0;
+            border-left: 5px solid #d6a12f;
+            padding: 1.2rem 1.4rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: #5c5c5c;
+            margin-top: 1.4rem;
+        }
+        .note p { margin-bottom: 0.7rem; }
+        .note p:last-child { margin-bottom: 0; }
+
+        .not-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+        .not-list li {
+            position: relative;
+            padding-left: 1.6rem;
+            font-size: 0.93rem;
+            color: #3c3c3c;
+            line-height: 1.55;
+        }
+        .not-list li::before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: #b8891a;
+            font-size: 1.05rem;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq { display: grid; gap: 0.7rem; }
+        .faq details {
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .faq details[open] { border-color: #d6a12f; }
+        .faq summary {
+            cursor: pointer;
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #3f3f3f;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after {
+            content: "+";
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #d6a12f;
+            flex-shrink: 0;
+        }
+        .faq details[open] summary::after { content: "–"; }
+        .faq .faq-body {
+            padding: 0 1.2rem 1.1rem;
+            font-size: 0.92rem;
+            color: #5c5c5c;
+        }
+
+        /* ---------- CTA ---------- */
+        .cta-band {
+            background: #f8f6f0;
+            border-left: 6px solid #d6a12f;
+            padding: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 3rem 0 0;
+        }
+        .cta-band h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #3f3f3f;
+            margin-bottom: 0.35rem;
+        }
+        .cta-band p { margin: 0; color: #5c5c5c; font-size: 0.95rem; }
+        .btn {
+            display: inline-block;
+            background: #d6a12f;
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .btn:hover { background: #b8891a; }
+
+        /* ---------- Footer ---------- */
+        .footer {
+            background: #f8f6f0;
+            padding: 2rem 1.5rem 2.4rem;
+            border-top: 1px solid #d6a12f;
+            text-align: center;
+        }
+        .footer-policy {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .footer-policy a {
+            color: #545454;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-policy a:hover { color: #d6a12f; }
+        .footer-info {
+            font-size: 0.82rem;
+            color: #6b7b8c;
+            max-width: 820px;
+            margin: 0 auto 0.6rem;
+            line-height: 1.7;
+        }
+        .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+        }
+        @media (max-width: 700px) {
+            .header-tools .lang-switch { display: none; }
+            .footer-policy a { font-size: 0.85rem; }
+        }
+        @media (max-width: 480px) {
+            .brand-name { font-size: 0.8rem; }
+            .logo-small { height: 38px; }
+            .cta-band { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
+            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
+            <span class="brand-name" id="headerBrand">Nepal Law Group Private Limited</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
+
+        <div class="header-tools">
+            <div class="lang-switch" id="langSwitch">
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="np">नेपाली</button>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-nav">
+        <div id="mobileNav"></div>
+        <div class="mobile-lang" id="mobileLang">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="np">नेपाली</button>
+        </div>
+    </div>
+</div>
+
+<main class="main-content" id="mainContent"></main>
+
+<footer class="footer">
+    <div class="footer-policy">
+        <a href="terms.html" id="termsLink">Terms of Use</a>
+        <a href="privacy.html" id="privacyLink">Privacy Policy</a>
+        <a href="cookie.html" id="cookieLink">Cookie Policy</a>
+    </div>
+    <div class="footer-info" id="footerInfo"></div>
+    <div class="footer-copyright" id="footerText"></div>
+</footer>
+
+<!-- Cookie consent -->
+<div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
+    <p style="margin: 0;" id="cookieText">
+        We use cookies to improve your experience. By accepting, you agree to our
+        <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
+    </p>
+    <div style="display: inline-flex; gap: 0.8rem;">
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
+        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+    </div>
+</div>
+
+<script>
+    /* ---------------- Bilingual content ---------------- */
+    const content = {
+        en: {
+            brand: "Nepal Law Group Private Limited",
+            pageTitle: "Services | Nepal Law Group Private Limited",
+            nav: [
+                { label: "Home", href: "index.html" },
+                { label: "About", href: "about.html" },
+                { label: "Services", href: "services.html", active: true },
+                { label: "Publications", href: "publications.html" },
+                { label: "Research & Training", href: "research.html" },
+                { label: "Contact", href: "contact.html" }
+            ],
+            head: {
+                title: "Our Services",
+                lead: "Nepal Law Group Private Limited provides publishing, legal research and documentation, social-science research, and professional office-support services. All activities are carried out within the objectives recorded in our Memorandum of Association and in compliance with applicable Nepali law."
+            },
+            services: {
+                title: "What We Offer",
+                intro: "Our work falls within five broad areas. The exact scope of any assignment is agreed in writing before work begins.",
+                items: [
+                    {
+                        tag: "Publishing",
+                        title: "Book and Periodical Publishing",
+                        desc: "Publication of books, newspapers, magazines, journals, and other materials, with support from manuscript to finished publication.",
+                        points: [
+                            "Publication of books, monographs, and reference materials",
+                            "Publication of newspapers, magazines, and journals",
+                            "Editorial support, copy-editing, and proofreading coordination",
+                            "Publication documentation and records management"
+                        ]
+                    },
+                    {
+                        tag: "Legal",
+                        title: "Legal Research and Documentation",
+                        desc: "Structured legal research and documentation support for institutions, professionals, and publications. This is research and documentation support only, not legal advice.",
+                        points: [
+                            "Legal research and comparative legal study",
+                            "Statutory and case-law research and summarisation",
+                            "Support in preparing and organising legal documents",
+                            "Editing and publication support for legal content"
+                        ]
+                    },
+                    {
+                        tag: "Research",
+                        title: "Social Science and Humanities Research",
+                        desc: "Research and experimental development in social sciences and humanities, including research documentation and knowledge dissemination.",
+                        points: [
+                            "Research design and methodology support",
+                            "Literature review and reference management",
+                            "Coordination of field-based research",
+                            "Report writing and documentation of findings"
+                        ]
+                    },
+                    {
+                        tag: "Office support",
+                        title: "Office and Administrative Support",
+                        desc: "Day-to-day office support activities for organisations that need reliable documentation and administrative assistance.",
+                        points: [
+                            "Photocopying, scanning, and printing",
+                            "Document preparation, formatting, and editing",
+                            "Records management and filing",
+                            "General office administrative support"
+                        ]
+                    },
+                    {
+                        tag: "Professional",
+                        title: "Professional, Scientific and Technical Activities",
+                        desc: "Other permitted professional, scientific, and technical activities within the company’s registered objectives.",
+                        points: [
+                            "Other professional activities within registered objectives",
+                            "Support for projects and programmes",
+                            "Coordination of publishing and research projects"
+                        ]
+                    }
+                ],
+                note: "Where an activity requires a licence, permission, or approval under prevailing law, it is undertaken only after the required approval has been obtained from the competent authority."
+            },
+            process: {
+                title: "How We Work",
+                intro: "Every assignment follows a simple, documented process so that scope, responsibilities, and deliverables are clear to both sides.",
+                steps: [
+                    { title: "Enquiry", text: "You contact our office with a short description of what you need." },
+                    { title: "Scope note", text: "We confirm in writing what is included, the timeline, and the basis of fees." },
+                    { title: "Written engagement", text: "Work begins only after both sides agree in writing." },
+                    { title: "Delivery", text: "We carry out the work and share drafts or deliverables for review." },
+                    { title: "Review", text: "We incorporate agreed feedback and close the assignment with a final record." }
+                ]
+            },
+            limits: {
+                title: "What We Do Not Do",
+                intro: "To avoid any misunderstanding, please note the following limits on our services:",
+                items: [
+                    "We are not a law firm and do not hold ourselves out as advocates or legal practitioners.",
+                    "We do not provide legal representation or appear before courts, tribunals, or other judicial bodies on behalf of any person.",
+                    "We do not provide legal advice or legal opinions, unless separately engaged in writing and permitted by applicable law.",
+                    "We do not provide notarial, attestation, or registration services.",
+                    "We do not undertake activities outside the objectives recorded in our Memorandum of Association."
+                ]
+            },
+            faq: {
+                title: "Frequently Asked Questions",
+                items: [
+                    {
+                        q: "Is Nepal Law Group Private Limited a law firm?",
+                        a: "No. Nepal Law Group Private Limited is a private limited company registered under the Company Act, 2063. We provide publishing, legal research and documentation, research, and office-support services within our registered objectives. We do not provide legal representation or legal advice."
+                    },
+                    {
+                        q: "Can authors and institutions approach you for publishing projects?",
+                        a: "Yes. We work on publishing projects within our registered objectives. Please contact our office with a short description of your manuscript or project, and we will confirm whether it falls within our scope."
+                    },
+                    {
+                        q: "How are fees determined?",
+                        a: "Fees are agreed in writing before work begins and are based on the scope, timeline, and deliverables of the assignment. We do not begin chargeable work without a written scope note."
+                    },
+                    {
+                        q: "Do you need approvals for regulated activities?",
+                        a: "Yes. Where an activity requires a licence, permission, or approval under prevailing law, we undertake it only after obtaining the required approval, and we submit a copy of the approval to the Office of the Company Registrar within fifteen days of receipt."
+                    },
+                    {
+                        q: "How do I submit a research or publication proposal?",
+                        a: "Please use the contact form or write to our registered office. Include a brief summary, the expected output, and your timeline. We will respond with next steps."
+                    }
+                ]
+            },
+            cta: {
+                title: "Have a project in mind?",
+                text: "Tell us what you need and we will confirm whether it falls within our scope.",
+                btn: "Contact Our Office"
+            },
+            footer: {
+                terms: "Terms of Use",
+                privacy: "Privacy Policy",
+                cookie: "Cookie Policy",
+                info: "Registered under the Company Act, 2063 | Registration No. 17366 | Registered office: Pokhara Metropolitan City-2, Kaski, Gandaki Province, Nepal",
+                copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
+            },
+            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Accept",
+            cookieReject: "Reject"
+        },
+        np: {
+            brand: "नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            pageTitle: "सेवाहरू | नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            nav: [
+                { label: "गृह पृष्ठ", href: "index.html" },
+                { label: "हाम्रो बारेमा", href: "about.html" },
+                { label: "सेवाहरू", href: "services.html", active: true },
+                { label: "प्रकाशनहरू", href: "publications.html" },
+                { label: "अनुसन्धान तथा तालिम", href: "research.html" },
+                { label: "सम्पर्क", href: "contact.html" }
+            ],
+            head: {
+                title: "हाम्रा सेवाहरू",
+                lead: "नेपाल ल ग्रुप प्राइभेट लिमिटेडले प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ, सामाजिक विज्ञान अनुसन्धान र व्यावसायिक कार्यालय सहयोग सेवा प्रदान गर्दछ। सम्पूर्ण क्रियाकलाप प्रबन्धपत्रमा उल्लेखित उद्देश्यभित्र रही प्रचलित नेपाली कानूनको अधीनमा सञ्चालन गरिन्छ।"
+            },
+            services: {
+                title: "हामी के सेवा दिन्छौं",
+                intro: "हाम्रा काम मुख्यतः पाँच क्षेत्रभित्र पर्दछन्। कुनै पनि कामको ठ्याक्कै कार्यक्षेत्र काम सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।",
+                items: [
+                    {
+                        tag: "प्रकाशन",
+                        title: "पुस्तक तथा पत्रपत्रिका प्रकाशन",
+                        desc: "पुस्तक, अखबार, पत्रिका, जर्नल तथा अन्य सामग्रीको प्रकाशन, पाण्डुलिपिदेखि अन्तिम प्रकाशनसम्मको सहयोगसहित।",
+                        points: [
+                            "पुस्तक, मोनोग्राफ तथा सन्दर्भ सामग्रीको प्रकाशन",
+                            "अखबार, पत्रिका तथा जर्नलको प्रकाशन",
+                            "सम्पादन, प्रुफ रिडिङ तथा प्रकाशन पूर्वको तयारी सहयोग",
+                            "प्रकाशनसम्बन्धी कागजात तथा अभिलेख व्यवस्थापन"
+                        ]
+                    },
+                    {
+                        tag: "कानूनी",
+                        title: "कानूनी अनुसन्धान तथा लेखाबुझ",
+                        desc: "संस्था, पेशाविद् तथा प्रकाशनका लागि व्यवस्थित कानूनी अनुसन्धान र लेखाबुझ सहयोग। यो अनुसन्धान तथा लेखाबुझ सहयोग मात्र हो, कानूनी सल्लाह होइन।",
+                        points: [
+                            "कानूनी अनुसन्धान तथा तुलनात्मक कानूनी अध्ययन",
+                            "कानून तथा नजिरको अनुसन्धान र सारांश तयारी",
+                            "कानूनी कागजात तयार तथा व्यवस्थित गर्न सहयोग",
+                            "कानूनी सामग्रीको सम्पादन तथा प्रकाशन सहयोग"
+                        ]
+                    },
+                    {
+                        tag: "अनुसन्धान",
+                        title: "सामाजिक विज्ञान तथा मानविकी अनुसन्धान",
+                        desc: "सामाजिक विज्ञान र मानविकी क्षेत्रमा अनुसन्धान तथा प्रयोगात्मक विकास, अनुसन्धान लेखाबुझ र ज्ञान प्रसार।",
+                        points: [
+                            "अनुसन्धान ढाँचा तथा विधिसम्बन्धी सहयोग",
+                            "साहित्य समीक्षा तथा सन्दर्भ व्यवस्थापन",
+                            "क्षेत्रीय अनुसन्धानको समन्वय",
+                            "प्रतिवेदन लेखन तथा नतिजाको लेखाबुझ"
+                        ]
+                    },
+                    {
+                        tag: "कार्यालय सहयोग",
+                        title: "कार्यालय तथा प्रशासनिक सहयोग",
+                        desc: "विश्वसनीय लेखाबुझ तथा प्रशासनिक सहयोग आवश्यक पर्ने संस्थाहरूका लागि दैनिक कार्यालय सहयोग सेवा।",
+                        points: [
+                            "फोटोकपी, स्क्यानिङ तथा प्रिन्टिङ",
+                            "कागजात तयारी, ढाँचा तथा सम्पादन",
+                            "अभिलेख व्यवस्थापन तथा फाइलिङ",
+                            "सामान्य कार्यालय प्रशासनिक सहयोग"
+                        ]
+                    },
+                    {
+                        tag: "व्यावसायिक",
+                        title: "व्यावसायिक, वैज्ञानिक तथा प्राविधिक क्रियाकलाप",
+                        desc: "कम्पनीका दर्ता भएका उद्देश्यभित्र पर्ने अन्य अनुमतिप्राप्त व्यावसायिक, वैज्ञानिक तथा प्राविधिक क्रियाकलाप।",
+                        points: [
+                            "दर्ता भएका उद्देश्यभित्रका अन्य व्यावसायिक क्रियाकलाप",
+                            "परियोजना तथा कार्यक्रम सहयोग",
+                            "प्रकाशन तथा अनुसन्धान परियोजनाको समन्वय"
+                        ]
+                    }
+                ],
+                note: "प्रचलित कानून बमोजिम इजाजत, अनुमति वा स्वीकृति आवश्यक पर्ने क्रियाकलाप सम्बन्धित निकायबाट आवश्यक अनुमति प्राप्त भएपछि मात्र सञ्चालन गरिन्छ।"
+            },
+            process: {
+                title: "हामी कसरी काम गर्छौं",
+                intro: "प्रत्येक काम सरल र अभिलेखित प्रक्रियाबाट अगाडि बढाइन्छ, जसले कार्यक्षेत्र, जिम्मेवारी र उत्पादन दुवै पक्षका लागि स्पष्ट पार्छ।",
+                steps: [
+                    { title: "जिज्ञासा", text: "तपाईंलाई के आवश्यक छ भन्ने छोटो विवरणसहित हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।" },
+                    { title: "कार्यक्षेत्र नोट", text: "के समावेश छ, समयसीमा र शुल्कको आधार लिखित रूपमा पुष्टि गरिन्छ।" },
+                    { title: "लिखित सम्झौता", text: "दुवै पक्ष लिखित रूपमा सहमत भएपछि मात्र काम सुरु गरिन्छ।" },
+                    { title: "कार्य सम्पादन", text: "काम सम्पन्न गरी मस्यौदा वा उत्पादन पुनरावलोकनका लागि उपलब्ध गराइन्छ।" },
+                    { title: "पुनरावलोकन", text: "सहमत भएका सुझाव समावेश गरी अन्तिम अभिलेखसहित काम टुंग्याइन्छ।" }
+                ]
+            },
+            limits: {
+                title: "हामी के गर्दैनौं",
+                intro: "कुनै पनि भ्रम नहोस् भन्नका लागि हाम्रा सेवाका सीमाहरू यहाँ स्पष्ट पारिएका छन्:",
+                items: [
+                    "हामी कानून व्यवसायीको फर्म होइनौं र आफूलाई अधिवक्ता वा कानून व्यवसायीका रूपमा प्रस्तुत गर्दैनौं।",
+                    "हामी कानूनी प्रतिनिधित्व गर्दैनौं र कसैको तर्फबाट अदालत, न्यायाधिकरण वा अन्य न्यायिक निकायमा उपस्थित हुँदैनौं।",
+                    "हामी कानूनी सल्लाह वा कानूनी राय प्रदान गर्दैनौं, सिवाय छुट्टै लिखित सम्झौता भएको र प्रचलित कानूनले अनुमति दिएको अवस्थामा।",
+                    "हामी नोटरी, प्रमाणीकरण वा दर्तासम्बन्धी सेवा प्रदान गर्दैनौं।",
+                    "हामी प्रबन्धपत्रमा उल्लेख भएका उद्देश्य बाहिरका क्रियाकलाप सञ्चालन गर्दैनौं।"
+                ]
+            },
+            faq: {
+                title: "बारम्बार सोधिने प्रश्नहरू",
+                items: [
+                    {
+                        q: "नेपाल ल ग्रुप प्राइभेट लिमिटेड कानून व्यवसायीको फर्म हो?",
+                        a: "होइन। नेपाल ल ग्रुप प्राइभेट लिमिटेड कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। हामी दर्ता भएका उद्देश्यभित्र रही प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ, अनुसन्धान र कार्यालय सहयोग सेवा प्रदान गर्दछौं। हामी कानूनी प्रतिनिधित्व वा कानूनी सल्लाह प्रदान गर्दैनौं।"
+                    },
+                    {
+                        q: "लेखक तथा संस्थाहरूले प्रकाशन परियोजनाका लागि सम्पर्क गर्न सक्छन्?",
+                        a: "सक्छन्। हामी दर्ता भएका उद्देश्यभित्र पर्ने प्रकाशन परियोजनामा काम गर्दछौं। आफ्नो पाण्डुलिपि वा परियोजनाको छोटो विवरणसहित हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्; त्यो हाम्रो कार्यक्षेत्रभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।"
+                    },
+                    {
+                        q: "शुल्क कसरी निर्धारण गरिन्छ?",
+                        a: "काम सुरु हुनुअघि शुल्क लिखित रूपमा तय गरिन्छ र त्यो कामको कार्यक्षेत्र, समयसीमा र उत्पादनमा आधारित हुन्छ। लिखित कार्यक्षेत्र नोटबिना हामी शुल्क लाग्ने काम सुरु गर्दैनौं।"
+                    },
+                    {
+                        q: "नियमन गरिएका क्रियाकलापका लागि अनुमति आवश्यक पर्छ?",
+                        a: "पर्छ। प्रचलित कानून बमोजिम इजाजत, अनुमति वा स्वीकृति आवश्यक पर्ने क्रियाकलाप आवश्यक अनुमति प्राप्त भएपछि मात्र सञ्चालन गरिन्छ र त्यस्तो अनुमतिको प्रतिलिपि प्राप्त भएको पन्ध्र दिनभित्र कम्पनी रजिष्ट्रारको कार्यालयमा पेश गरिन्छ।"
+                    },
+                    {
+                        q: "अनुसन्धान वा प्रकाशन प्रस्ताव कसरी पेश गर्ने?",
+                        a: "सम्पर्क फारम प्रयोग गर्नुहोस् वा हाम्रो रजिस्टर्ड कार्यालयमा लेख्नुहोस्। छोटो सारांश, अपेक्षित उत्पादन र तपाईंको समयसीमा समावेश गर्नुहोस्। हामी अर्को प्रक्रियासहित जवाफ दिनेछौं।"
+                    }
+                ]
+            },
+            cta: {
+                title: "कुनै परियोजना मनमा छ?",
+                text: "तपाईंलाई के आवश्यक छ भन्नुहोस्, त्यो हाम्रो कार्यक्षेत्रभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।",
+                btn: "कार्यालयमा सम्पर्क गर्नुहोस्"
+            },
+            footer: {
+                terms: "प्रयोगका सर्तहरू",
+                privacy: "गोपनीयता नीति",
+                cookie: "कुकी नीति",
+                info: "कम्पनी ऐन, २०६३ अन्तर्गत दर्ता | दर्ता नं. १७३६६ | रजिस्टर्ड कार्यालय: पोखरा महानगरपालिका–२, कास्की, गण्डकी प्रदेश, नेपाल",
+                copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
+            },
+            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
+            cookieAccept: "स्वीकार",
+            cookieReject: "अस्वीकार"
+        }
+    };
+
+    /* ---------------- State ---------------- */
+    let currentLang = localStorage.getItem("nlgLang") || "en";
+    let mobileMenuOpen = false;
+
+    /* ---------------- Cookie consent ---------------- */
+    const cookieBanner = document.getElementById('cookieConsentBanner');
+    const acceptBtn = document.getElementById('acceptCookiesBtn');
+    const rejectBtn = document.getElementById('rejectCookiesBtn');
+
+    if (!localStorage.getItem('cookieConsent')) {
+        cookieBanner.style.display = 'flex';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'accepted');
+        cookieBanner.style.display = 'none';
+    });
+
+    rejectBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'rejected');
+        cookieBanner.style.display = 'none';
+    });
+
+    /* ---------------- Rendering ---------------- */
+    function buildNav(lang) {
+        const d = content[lang];
+        const linkHtml = d.nav.map(item =>
+            `<a href="${item.href}"${item.active ? ' class="active"' : ''}>${item.label}</a>`
+        ).join("");
+
+        document.getElementById("navLinks").innerHTML = linkHtml;
+        document.getElementById("mobileNav").innerHTML = linkHtml;
+
+        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+    }
+
+    function buildMain(lang) {
+        const d = content[lang];
+
+        const cards = d.services.items.map(s => {
+            const points = s.points.map(p => `<li>${p}</li>`).join("");
+            return `
+                <article class="service-card">
+                    <span class="obj-tag">${s.tag}</span>
+                    <h3>${s.title}</h3>
+                    <p>${s.desc}</p>
+                    <ul>${points}</ul>
+                </article>
+            `;
+        }).join("");
+
+        const steps = d.process.steps.map(s => `
+            <li>
+                <strong>${s.title}</strong>
+                <span>${s.text}</span>
+            </li>
+        `).join("");
+
+        const limits = d.limits.items.map(i => `<li>${i}</li>`).join("");
+
+        const faq = d.faq.items.map(item => `
+            <details>
+                <summary>${item.q}</summary>
+                <div class="faq-body">${item.a}</div>
+            </details>
+        `).join("");
+
+        document.getElementById("mainContent").innerHTML = `
+            <header class="page-head">
+                <h1>${d.head.title}</h1>
+                <p>${d.head.lead}</p>
+            </header>
+
+            <section class="section">
+                <h2>${d.services.title}</h2>
+                <p>${d.services.intro}</p>
+                <div class="services-grid">${cards}</div>
+                <div class="note"><p>${d.services.note}</p></div>
+            </section>
+
+            <section class="section">
+                <h2>${d.process.title}</h2>
+                <p>${d.process.intro}</p>
+                <ol class="steps">${steps}</ol>
+            </section>
+
+            <section class="section">
+                <h2>${d.limits.title}</h2>
+                <p>${d.limits.intro}</p>
+                <ul class="not-list">${limits}</ul>
+            </section>
+
+            <section class="section">
+                <h2>${d.faq.title}</h2>
+                <div class="faq">${faq}</div>
+            </section>
+
+            <section class="cta-band">
+                <div>
+                    <h2>${d.cta.title}</h2>
+                    <p>${d.cta.text}</p>
+                </div>
+                <a href="contact.html" class="btn">${d.cta.btn}</a>
+            </section>
+        `;
+    }
+
+    function buildFooter(lang) {
+        const d = content[lang];
+        document.getElementById("termsLink").innerText = d.footer.terms;
+        document.getElementById("privacyLink").innerText = d.footer.privacy;
+        document.getElementById("cookieLink").innerText = d.footer.cookie;
+        document.getElementById("footerInfo").innerText = d.footer.info;
+        document.getElementById("footerText").innerText = d.footer.copyright;
+
+        document.getElementById("cookieText").innerHTML = d.cookieText;
+        acceptBtn.innerText = d.cookieAccept;
+        rejectBtn.innerText = d.cookieReject;
+    }
+
+    function loadSite(lang) {
+        if (!content[lang]) lang = "en";
+        currentLang = lang;
+
+        document.getElementById("headerBrand").innerText = content[lang].brand;
+        document.title = content[lang].pageTitle;
+        document.documentElement.lang = (lang === "np") ? "ne" : "en";
+
+        buildNav(lang);
+        buildMain(lang);
+        buildFooter(lang);
+
+        localStorage.setItem("nlgLang", lang);
+    }
+
+    /* ---------------- Mobile menu ---------------- */
+    const hamburger = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function toggleMobileMenu() {
+        mobileMenuOpen = !mobileMenuOpen;
+        mobileMenu.classList.toggle("active", mobileMenuOpen);
+        hamburger.setAttribute("aria-expanded", String(mobileMenuOpen));
+    }
+
+    hamburger.addEventListener("click", toggleMobileMenu);
+
+    mobileMenu.addEventListener("click", (e) => {
+        if (e.target === mobileMenu || e.target.tagName === "A") {
+            if (mobileMenuOpen) toggleMobileMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileMenuOpen) toggleMobileMenu();
+    });
+
+    /* ---------------- Language controls ---------------- */
+    document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            loadSite(btn.dataset.lang);
+            if (mobileMenuOpen) toggleMobileMenu();
+        });
+    });
+
+    /* ---------------- Boot ---------------- */
+    loadSite(currentLang);
+</script>
+</body>
+</html>
