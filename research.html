@@ -192,7 +192,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index and legal pages) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -250,7 +250,7 @@
         .info-table tr:last-child th,
         .info-table tr:last-child td { border-bottom: none; }
 
-        /* ---------- Empty state (heading + button only) ---------- */
+        /* ---------- Empty state (heading only, no button) ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -263,7 +263,7 @@
             font-size: 1.05rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin: 0 0 1.1rem;
+            margin: 0;
         }
 
         /* ---------- Note (plain rounded box, no bar) ---------- */
@@ -278,31 +278,29 @@
         .note p { margin-bottom: 0.6rem; }
         .note p:last-child { margin-bottom: 0; }
 
-        /* ---------- Compact CTA (matches about/services/publications) ---------- */
+        /* ---------- Centered CTA with button ---------- */
         .research-cta {
             background: #f8f6f0;
-            padding: 1.8rem 2rem;
+            padding: 2.5rem 2rem;
             border-radius: 10px;
             margin-top: 3rem;
+            text-align: center;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            text-align: left;
         }
-        .research-cta > div { min-width: 0; }
         .research-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+            font-size: clamp(1.15rem, 1.9vw, 1.35rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.6rem;
         }
         .research-cta p {
             color: #5c5c5c;
-            margin: 0;
-            font-size: 0.95rem;
+            margin: 0 0 1.4rem;
+            font-size: 0.98rem;
+            max-width: 620px;
         }
         .btn {
             display: inline-block;
@@ -314,7 +312,6 @@
             font-weight: 500;
             transition: background 0.2s;
             white-space: nowrap;
-            flex-shrink: 0;
         }
         .btn:hover { background: #b8891a; }
 
@@ -368,9 +365,7 @@
             .info-table { font-size: 0.86rem; }
             .info-table th { width: 42%; white-space: normal; }
             .note { padding: 1rem 1.1rem; }
-            .research-cta { padding: 1.4rem 1.3rem; gap: 1rem; }
-            .research-cta h2 { font-size: 1.05rem; }
-            .research-cta p { font-size: 0.9rem; }
+            .research-cta { padding: 1.8rem 1.3rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -478,8 +473,7 @@
             current: {
                 title: "Current Research Work",
                 intro: "Our research programme is being established. Work currently in preparation will be listed here as it is completed.",
-                emptyTitle: "No research outputs published yet",
-                emptyBtn: "Register Your Interest"
+                emptyTitle: "No research outputs published yet"
             },
 
             ethics: {
@@ -550,8 +544,7 @@
             current: {
                 title: "हालको अनुसन्धान कार्य",
                 intro: "हाम्रो अनुसन्धान कार्यक्रम स्थापना हुँदै छ। तयारीमा रहेका काम सम्पन्न भएपछि यहाँ सूचीबद्ध गरिनेछन्।",
-                emptyTitle: "अहिलेसम्म कुनै अनुसन्धान उत्पादन प्रकाशित भएको छैन",
-                emptyBtn: "रुचि दर्ता गर्नुहोस्"
+                emptyTitle: "अहिलेसम्म कुनै अनुसन्धान उत्पादन प्रकाशित भएको छैन"
             },
 
             ethics: {
@@ -658,7 +651,6 @@
                 <p>${d.current.intro}</p>
                 <div class="empty-state">
                     <h3>${d.current.emptyTitle}</h3>
-                    <a href="contact.html" class="btn">${d.current.emptyBtn}</a>
                 </div>
             </section>
 
@@ -671,10 +663,8 @@
             </section>
 
             <section class="research-cta">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
                 <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
