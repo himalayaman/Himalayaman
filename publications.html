@@ -299,7 +299,7 @@
             padding: 0.15rem 0.5rem;
         }
 
-        /* ---------- Empty state (heading only, no button) ---------- */
+        /* ---------- Empty state (heading only) ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -341,47 +341,19 @@
             background: #d6a12f;
         }
 
-        /* ---------- Rights table ---------- */
-        .rights-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            border: 1px solid #e9ecef;
-        }
-        .rights-table th,
-        .rights-table td {
-            padding: 0.75rem 0.9rem;
-            text-align: left;
-            border-bottom: 1px solid #e9ecef;
-            vertical-align: top;
-        }
-        .rights-table th {
-            background: #f8f6f0;
-            font-weight: 600;
-            color: #3f3f3f;
-            white-space: nowrap;
-        }
-        .rights-table tr:last-child th,
-        .rights-table tr:last-child td { border-bottom: none; }
+        /* ---------- Rights as plain text ---------- */
+        .rights-list p { margin-bottom: 0.9rem; }
+        .rights-list p:last-child { margin-bottom: 0; }
+        .rights-list p strong { color: #3f3f3f; font-weight: 600; }
 
-        /* ---------- Note (rounded box, used under submission guidelines) ---------- */
-        .note {
-            background: #f8f6f0;
-            padding: 1.1rem 1.3rem;
-            border-radius: 8px;
-            font-size: 0.92rem;
-            color: #5c5c5c;
-            margin-top: 1.4rem;
-        }
-        .note p { margin: 0; }
-
-        /* ---------- Plain closing note (no box) ---------- */
+        /* ---------- Plain italic notes ---------- */
         .plain-note {
             font-size: 0.92rem;
             color: #5c5c5c;
             margin: 0;
             font-style: italic;
         }
+        .plain-note.mt { margin-top: 1.4rem; }
 
         /* ---------- Centered CTA with button ---------- */
         .pub-cta {
@@ -467,9 +439,6 @@
 
             .main-content { padding: 2rem 20px 2.5rem; }
             .title-card { flex-direction: column; }
-            .rights-table { font-size: 0.86rem; }
-            .rights-table th { white-space: normal; }
-            .note { padding: 1rem 1.1rem; }
             .pub-cta { padding: 1.8rem 1.3rem; }
         }
         @media (max-width: 360px) {
@@ -597,7 +566,7 @@
             rights: {
                 title: "Rights, Permissions, and Author Copies",
                 intro: "We aim for transparent terms. The following summarises how we handle rights and author copies; the specific terms for any title are set out in a written agreement.",
-                rows: [
+                items: [
                     ["Copyright", "Copyright remains with the author unless a separate written agreement states otherwise."],
                     ["Publishing rights", "The licence granted to the publisher, its duration, and the territory covered are set out in writing before editing begins."],
                     ["Third-party material", "The author is responsible for obtaining and clearing permissions for third-party text, images, and tables."],
@@ -686,7 +655,7 @@
             rights: {
                 title: "अधिकार, अनुमति तथा लेखक प्रतिलिपि",
                 intro: "हामी पारदर्शी सर्तहरूको अपेक्षा गर्दछौं। देहायमा अधिकार र लेखक प्रतिलिपिसम्बन्धी व्यवस्था संक्षेपमा प्रस्तुत गरिएको छ; कुनै पनि शीर्षकका लागि विशिष्ट सर्तहरू लिखित सम्झौतामा उल्लेख गरिन्छ।",
-                rows: [
+                items: [
                     ["प्रतिलिपि अधिकार", "छुट्टै लिखित सम्झौतामा अन्यथा उल्लेख नभएसम्म प्रतिलिपि अधिकार लेखकसँगै रहन्छ।"],
                     ["प्रकाशन अधिकार", "प्रकाशकलाई दिइने इजाजत, त्यसको अवधि र क्षेत्र सम्पादन सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।"],
                     ["तेस्रो पक्षका सामग्री", "तेस्रो पक्षका पाठ, तस्बिर तथा तालिकाका लागि अनुमति प्राप्त गर्ने जिम्मेवारी लेखकको हुन्छ।"],
@@ -796,9 +765,9 @@
         /* ---- Submission guidelines ---- */
         const submissionItems = d.submissions.items.map(i => `<li>${i}</li>`).join("");
 
-        /* ---- Rights table ---- */
-        const rightsRows = d.rights.rows.map(([k, v]) =>
-            `<tr><th scope="row">${k}</th><td>${v}</td></tr>`
+        /* ---- Rights as plain text: bold lead-in + description ---- */
+        const rightsItems = d.rights.items.map(([k, v]) =>
+            `<p><strong>${k}.</strong> ${v}</p>`
         ).join("");
 
         document.getElementById("mainContent").innerHTML = `
@@ -822,15 +791,13 @@
                 <h2>${d.submissions.title}</h2>
                 <p>${d.submissions.intro}</p>
                 <ul class="guidelines">${submissionItems}</ul>
-                <div class="note"><p>${d.submissions.note}</p></div>
+                <p class="plain-note mt">${d.submissions.note}</p>
             </section>
 
             <section class="section">
                 <h2>${d.rights.title}</h2>
                 <p>${d.rights.intro}</p>
-                <table class="rights-table">
-                    <tbody>${rightsRows}</tbody>
-                </table>
+                <div class="rights-list">${rightsItems}</div>
             </section>
 
             <section class="section">
