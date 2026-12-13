@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Terms of Use | Nepal Law Group Private Limited</title>
-    <meta name="description" content="Terms of Use for the website of Nepal Law Group Private Limited — a private limited company registered under the Company Act, 2063.">
+    <title>Terms of Use | Nepal Law Group</title>
+    <meta name="description" content="Terms of Use for the website of Nepal Law Group — a private limited company registered under the Company Act, 2063.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <!--
-        NOTE: The header banner shows the short brand "Nepal Law Group".
-        The full legal name "Nepal Law Group Private Limited" is still used in
-        the page <title>, the body, the callout, and the footer copyright.
+        NOTE: The header banner and page title show the short brand "Nepal Law Group".
+        The full legal name "Nepal Law Group Private Limited" is still used in the body,
+        the callout, and the footer copyright.
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,6 +39,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            flex-wrap: nowrap;
         }
         .logo-area {
             display: flex;
@@ -46,15 +47,19 @@
             gap: 0.7rem;
             text-decoration: none;
             flex-shrink: 0;
+            min-width: 0;
         }
-        .logo-small { height: 46px; width: auto; }
+        .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
             font-family: 'Merriweather', serif;
-            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+            font-size: clamp(0.9rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #545454;
             text-decoration: none;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .nav-links {
             display: flex;
@@ -89,14 +94,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 0.25rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
             transition: all 0.2s;
         }
-        .lang-switch button.active,
         .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+        #langSwitch button.active { display: none; }
 
         .hamburger {
             display: none;
@@ -116,7 +121,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu ---------- */
+        /* ---------- Mobile menu (boxed tabs) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -127,6 +132,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
             visibility: hidden;
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
@@ -135,30 +141,44 @@
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            text-align: center;
-            background: white;
-            padding: 2rem 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 340px;
+            background: #ffffff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.10);
             border: 1px solid #e9ecef;
         }
-        .mobile-nav a {
+        #mobileNav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        #mobileNav a {
+            display: block;
             color: #545454;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 500;
-            padding: 0.35rem 1rem;
-            transition: color 0.2s;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.2s;
         }
-        .mobile-nav a:hover,
-        .mobile-nav a.active { color: #d6a12f; }
+        #mobileNav a:hover,
+        #mobileNav a.active {
+            color: #b8891a;
+            border-color: #d6a12f;
+            background: #f8f6f0;
+        }
         .mobile-lang {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 0.8rem;
-            padding-top: 1rem;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
             border-top: 1px solid #e9ecef;
         }
         .mobile-lang button {
@@ -167,11 +187,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
+            min-width: 56px;
+            transition: all 0.2s;
         }
+        .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
         /* ---------- Page content ---------- */
@@ -217,11 +240,11 @@
             border-bottom: 1px dotted #d6a12f;
         }
         .policy-content a:hover { color: #d6a12f; }
+        /* Callout — plain rounded box, no gold bar */
         .policy-content .callout {
             background: #f8f6f0;
-            border-left: 4px solid #d6a12f;
-            padding: 1rem 1.2rem;
-            border-radius: 0 8px 8px 0;
+            padding: 1.2rem 1.4rem;
+            border-radius: 8px;
             font-size: 0.92rem;
             color: #5c5c5c;
             margin: 1.2rem 0;
@@ -259,19 +282,36 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive ---------- */
+        /* ---------- Responsive (matching other pages) ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
         }
         @media (max-width: 700px) {
-            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
-            .policy-content h2 { font-size: 1.08rem; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.72rem; }
-            .logo-small { height: 38px; }
+            .header-inner { padding: 0 16px; gap: 0.6rem; }
+            .header-tools { gap: 0.5rem; }
+            .logo-small { height: 52px; }
+            .brand-name { font-size: 1.1rem; }
+            html[lang="ne"] .brand-name { font-size: 1.35rem; }
+            .lang-switch { padding: 0.15rem; }
+            .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+            .hamburger span { width: 22px; }
+
+            .mobile-nav { padding: 1.2rem; }
+            #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
+
+            .main-content { padding: 2rem 20px 2.5rem; }
+            .policy-content h2 { font-size: 1.08rem; }
+            .policy-content p,
+            .policy-content ul { font-size: 0.94rem; }
+        }
+        @media (max-width: 360px) {
+            .brand-name { font-size: 0.95rem; }
+            html[lang="ne"] .brand-name { font-size: 1.15rem; }
+            .logo-small { height: 50px; }
         }
     </style>
 </head>
@@ -279,8 +319,8 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="index.html" class="logo-area" aria-label="Nepal Law Group Private Limited — home">
-            <img src="/images/logo.png" alt="Nepal Law Group Private Limited logo" class="logo-small">
+        <a href="index.html" class="logo-area" aria-label="Nepal Law Group — home">
+            <img src="/images/logo.png" alt="Nepal Law Group logo" class="logo-small">
             <span class="brand-name" id="headerBrand">Nepal Law Group</span>
         </a>
 
@@ -288,8 +328,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">E</button>
-                <button type="button" data-lang="np">ने</button>
+                <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -303,8 +343,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">E</button>
-            <button type="button" data-lang="np">ने</button>
+            <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+            <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
         </div>
     </div>
 </div>
@@ -342,7 +382,7 @@
     const content = {
         en: {
             brand: "Nepal Law Group",
-            pageTitle: "Terms of Use | Nepal Law Group Private Limited",
+            pageTitle: "Terms of Use | Nepal Law Group",
             nav: [
                 { label: "Home", href: "index.html" },
                 { label: "About", href: "about.html" },
@@ -427,7 +467,7 @@
         },
         np: {
             brand: "नेपाल ल ग्रुप",
-            pageTitle: "प्रयोगका सर्तहरू | नेपाल ल ग्रुप प्राइभेट लिमिटेड",
+            pageTitle: "प्रयोगका सर्तहरू | नेपाल ल ग्रुप",
             nav: [
                 { label: "गृह पृष्ठ", href: "index.html" },
                 { label: "हाम्रो बारेमा", href: "about.html" },
@@ -545,7 +585,10 @@
         document.getElementById("navLinks").innerHTML = linkHtml;
         document.getElementById("mobileNav").innerHTML = linkHtml;
 
-        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        document.querySelectorAll("#langSwitch button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("#mobileLang button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === lang);
         });
     }
