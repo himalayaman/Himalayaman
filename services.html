@@ -192,7 +192,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index and about) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -208,7 +208,7 @@
             margin-bottom: 0;
         }
 
-        .section { margin: 2rem 0 3rem; }
+        .section { margin: 2rem 0; }
         .section h2 {
             font-family: 'Merriweather', serif;
             font-size: clamp(1.3rem, 2.3vw, 1.6rem);
@@ -261,33 +261,6 @@
             background: #d6a12f;
         }
 
-        /* ---------- Closing band (text only, left aligned) ---------- */
-        .services-cta {
-            background: #f8f6f0;
-            padding: 1.6rem 1.8rem;
-            border-radius: 10px;
-            margin-top: 3rem;
-            text-align: left;
-        }
-        .services-cta h2 {
-            font-family: 'Merriweather', serif;
-            font-size: clamp(1.05rem, 1.7vw, 1.2rem);
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.35rem;
-        }
-        .services-cta p {
-            color: #5c5c5c;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        .services-cta a {
-            color: #b8891a;
-            text-decoration: none;
-            border-bottom: 1px dotted #d6a12f;
-        }
-        .services-cta a:hover { color: #d6a12f; }
-
         /* ---------- Footer ---------- */
         .footer {
             background: #f8f6f0;
@@ -337,7 +310,6 @@
             .service-item h3 { font-size: 1.05rem; }
             .service-item > p { font-size: 0.93rem; }
             .service-item ul li { font-size: 0.9rem; }
-            .services-cta { padding: 1.3rem 1.2rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -466,10 +438,6 @@
                     }
                 ]
             },
-            cta: {
-                title: "Have a project in mind?",
-                text: '<a href="contact.html">Contact us</a> and we will confirm whether it falls within our scope.'
-            },
             footer: {
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
@@ -539,10 +507,6 @@
                         ]
                     }
                 ]
-            },
-            cta: {
-                title: "कुनै परियोजना मनमा छ?",
-                text: 'यो हाम्रो कार्यक्षेत्रभित्र पर्छ कि पर्दैन भनी पुष्टि गर्न <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।'
             },
             footer: {
                 terms: "प्रयोगका सर्तहरू",
@@ -620,11 +584,6 @@
                 <h2>${d.services.title}</h2>
                 <p>${d.services.intro}</p>
                 ${items}
-            </section>
-
-            <section class="services-cta">
-                <h2>${d.cta.title}</h2>
-                <p>${d.cta.text}</p>
             </section>
         `;
     }
