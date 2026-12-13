@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>About | Nepal Law Group</title>
-    <meta name="description" content="About Nepal Law Group — a Pokhara-based private limited company registered under the Company Act, 2063, working across publishing, legal research and documentation, and professional law practice support.">
+    <meta name="description" content="About Nepal Law Group — a Pokhara-based private limited company registered under the Company Act, 2063, working across publishing, legal research and documentation, professional law practice support, and legal engineering.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -46,7 +46,7 @@
         }
         .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
-            font-family: 'Merriweather', serif;
+            font-family: 'Merriweather', 'Noto Serif Devanagari', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #545454;
@@ -192,9 +192,9 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content ---------- */
+        /* ---------- Page content (900px, matching index and legal pages) ---------- */
         .main-content {
-            max-width: 1050px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2.5rem 24px 3rem;
         }
@@ -223,23 +223,17 @@
         }
         .about-section p:last-child { margin-bottom: 0; }
 
-        /* ---------- Compact CTA: text left, button right ---------- */
+        /* ---------- Closing band (text only, left aligned) ---------- */
         .about-cta {
             background: #f8f6f0;
-            padding: 1.8rem 2rem;
+            padding: 1.6rem 1.8rem;
             border-radius: 10px;
             margin-top: 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
             text-align: left;
         }
-        .about-cta > div { min-width: 0; }
         .about-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+            font-size: clamp(1.05rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #3f3f3f;
             margin-bottom: 0.35rem;
@@ -249,19 +243,12 @@
             margin: 0;
             font-size: 0.95rem;
         }
-        .btn {
-            display: inline-block;
-            background: #d6a12f;
-            color: #ffffff;
-            padding: 0.7rem 1.4rem;
+        .about-cta a {
+            color: #b8891a;
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: 500;
-            transition: background 0.2s;
-            white-space: nowrap;
-            flex-shrink: 0;
+            border-bottom: 1px dotted #d6a12f;
         }
-        .btn:hover { background: #b8891a; }
+        .about-cta a:hover { color: #d6a12f; }
 
         /* ---------- Footer ---------- */
         .footer {
@@ -287,7 +274,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching other pages) ---------- */
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -310,9 +297,7 @@
 
             .main-content { padding: 2rem 20px 2.5rem; }
             .about-section p { font-size: 0.96rem; }
-            .about-cta { padding: 1.4rem 1.3rem; gap: 1rem; }
-            .about-cta h2 { font-size: 1.05rem; }
-            .about-cta p { font-size: 0.9rem; }
+            .about-cta { padding: 1.3rem 1.2rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -388,7 +373,7 @@
                 { label: "Home", href: "index.html" },
                 { label: "About", href: "about.html", active: true },
                 { label: "Services", href: "services.html" },
-                { label: "Publications", href: "publications.html" },
+                { label: "Publication", href: "publications.html" },
                 { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
@@ -407,8 +392,7 @@
             ],
             cta: {
                 title: "Want to know more?",
-                text: "Contact our office for information about our work, publications, and professional services.",
-                btn: "Contact Us"
+                text: '<a href="contact.html">Contact us</a> for information about us.'
             },
             footer: {
                 terms: "Terms of Use",
@@ -427,7 +411,7 @@
                 { label: "गृह पृष्ठ", href: "index.html" },
                 { label: "हाम्रो बारेमा", href: "about.html", active: true },
                 { label: "सेवाहरू", href: "services.html" },
-                { label: "प्रकाशनहरू", href: "publications.html" },
+                { label: "प्रकाशन", href: "publications.html" },
                 { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
@@ -446,8 +430,7 @@
             ],
             cta: {
                 title: "थप जान्न चाहनुहुन्छ?",
-                text: "हाम्रो काम, प्रकाशन तथा व्यावसायिक सेवाहरूबारे जानकारीका लागि हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।",
-                btn: "सम्पर्क गर्नुहोस्"
+                text: 'हाम्रो बारेमा जानकारीका लागि <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।'
             },
             footer: {
                 terms: "प्रयोगका सर्तहरू",
@@ -523,11 +506,8 @@
             ${sectionsHtml}
 
             <section class="about-cta">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
-                <a href="contact.html" class="btn">${d.cta.btn}</a>
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
             </section>
         `;
     }
