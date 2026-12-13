@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Services | Nepal Law Group</title>
-    <meta name="description" content="Services of Nepal Law Group — book and periodical publishing, legal research and documentation, and professional law practice support.">
+    <meta name="description" content="Services of Nepal Law Group — book and periodical publishing, legal research and documentation, professional law practice support, and legal engineering.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -116,7 +116,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu (boxed tabs, matching index/about) ---------- */
+        /* ---------- Mobile menu (boxed tabs) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -218,10 +218,10 @@
         }
         .section > p { color: #3c3c3c; margin-bottom: 1.6rem; font-size: 1rem; }
 
-        /* ---------- Service cards (no gold bar) ---------- */
+        /* ---------- Service cards: full width, stacked ---------- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: 1fr;
             gap: 1.2rem;
         }
         .service-card {
@@ -229,35 +229,22 @@
             border: 1px solid #e9ecef;
             border-radius: 10px;
             padding: 1.6rem;
-            transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+            transition: box-shadow 0.2s, border-color 0.2s;
         }
         .service-card:hover {
             box-shadow: 0 8px 24px rgba(0,0,0,0.07);
             border-color: #d6a12f;
-            transform: translateY(-2px);
-        }
-        .service-card .obj-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: #b8891a;
-            background: #f8f6f0;
-            border-radius: 4px;
-            padding: 0.2rem 0.55rem;
-            margin-bottom: 0.8rem;
         }
         .service-card h3 {
             font-family: 'Merriweather', serif;
-            font-size: 1.08rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             line-height: 1.35;
         }
         .service-card > p {
-            font-size: 0.94rem;
+            font-size: 0.96rem;
             color: #5c5c5c;
             margin-bottom: 1rem;
         }
@@ -271,9 +258,9 @@
         .service-card ul li {
             position: relative;
             padding-left: 1.2rem;
-            font-size: 0.91rem;
+            font-size: 0.93rem;
             color: #3c3c3c;
-            line-height: 1.5;
+            line-height: 1.55;
         }
         .service-card ul li::before {
             content: "";
@@ -286,9 +273,9 @@
             background: #d6a12f;
         }
 
-        /* ---------- Closing CTA (no bar, matches about page) ---------- */
+        /* ---------- Closing CTA (left aligned, no bar) ---------- */
         .services-cta {
-            text-align: center;
+            text-align: left;
             background: #f8f6f0;
             padding: 2.5rem 2rem;
             border-radius: 10px;
@@ -303,8 +290,7 @@
         }
         .services-cta p {
             color: #5c5c5c;
-            max-width: 620px;
-            margin: 0 auto 1.4rem;
+            margin: 0 0 1.4rem;
             font-size: 0.98rem;
         }
         .btn {
@@ -343,7 +329,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching index/about) ---------- */
+        /* ---------- Responsive (matching other pages) ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -365,10 +351,10 @@
             #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
 
             .main-content { padding: 2rem 20px 2.5rem; }
-            .services-grid { grid-template-columns: 1fr; gap: 1rem; }
             .service-card { padding: 1.3rem; }
-            .service-card > p { font-size: 0.92rem; }
-            .service-card ul li { font-size: 0.88rem; }
+            .service-card h3 { font-size: 1.05rem; }
+            .service-card > p { font-size: 0.93rem; }
+            .service-card ul li { font-size: 0.9rem; }
             .services-cta { padding: 1.8rem 1.3rem; }
         }
         @media (max-width: 360px) {
@@ -454,10 +440,9 @@
             },
             services: {
                 title: "What We Offer",
-                intro: "Our work falls within three broad areas. The exact scope of any assignment is agreed in writing before work begins.",
+                intro: "Our work falls within four broad areas. The exact scope of any assignment is agreed in writing before work begins.",
                 items: [
                     {
-                        tag: "Publishing",
                         title: "Book and Periodical Publishing",
                         desc: "Publication of books, newspapers, magazines, journals, and other materials, with support from manuscript to finished publication.",
                         points: [
@@ -468,7 +453,6 @@
                         ]
                     },
                     {
-                        tag: "Legal",
                         title: "Legal Research and Documentation",
                         desc: "Structured legal research and documentation support for institutions, professionals, and publications. This is research and documentation support only, not legal advice.",
                         points: [
@@ -479,7 +463,6 @@
                         ]
                     },
                     {
-                        tag: "Professional support",
                         title: "Professional Law Practice Support",
                         desc: "Support for legal practitioners and the wider legal fraternity — practice resources, professional documentation, and collaboration on professional development.",
                         points: [
@@ -487,6 +470,16 @@
                             "Editorial and publication support for chambers and practitioners",
                             "Coordination of professional seminars and knowledge-sharing",
                             "Support for collaboration across the Nepalese legal fraternity"
+                        ]
+                    },
+                    {
+                        title: "Legal Engineering",
+                        desc: "Structured design and improvement of legal processes, documentation, and institutional arrangements. Legal engineering brings a systematic approach to how legal systems and instruments work in practice.",
+                        points: [
+                            "Design and documentation of legal processes",
+                            "Institutional and procedural reform support",
+                            "Structuring legal instruments, templates, and forms",
+                            "Systems analysis for legal operations and workflows"
                         ]
                     }
                 ]
@@ -522,10 +515,9 @@
             },
             services: {
                 title: "हामी के सेवा दिन्छौं",
-                intro: "हाम्रा काम मुख्यतः तीन क्षेत्रभित्र पर्दछन्। कुनै पनि कामको ठ्याक्कै कार्यक्षेत्र काम सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।",
+                intro: "हाम्रा काम मुख्यतः चार क्षेत्रभित्र पर्दछन्। कुनै पनि कामको ठ्याक्कै कार्यक्षेत्र काम सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।",
                 items: [
                     {
-                        tag: "प्रकाशन",
                         title: "पुस्तक तथा पत्रपत्रिका प्रकाशन",
                         desc: "पुस्तक, अखबार, पत्रिका, जर्नल तथा अन्य सामग्रीको प्रकाशन, पाण्डुलिपिदेखि अन्तिम प्रकाशनसम्मको सहयोगसहित।",
                         points: [
@@ -536,7 +528,6 @@
                         ]
                     },
                     {
-                        tag: "कानूनी",
                         title: "कानूनी अनुसन्धान तथा लेखाबुझ",
                         desc: "संस्था, पेशाविद् तथा प्रकाशनका लागि व्यवस्थित कानूनी अनुसन्धान र लेखाबुझ सहयोग। यो अनुसन्धान तथा लेखाबुझ सहयोग मात्र हो, कानूनी सल्लाह होइन।",
                         points: [
@@ -547,7 +538,6 @@
                         ]
                     },
                     {
-                        tag: "व्यावसायिक सहयोग",
                         title: "व्यावसायिक कानून अभ्यास सहयोग",
                         desc: "कानून व्यवसायी तथा व्यापक कानूनी समुदायका लागि सहयोग — अभ्यास सामग्री, व्यावसायिक लेखाबुझ, र व्यावसायिक विकासमा सहकार्य।",
                         points: [
@@ -555,6 +545,16 @@
                             "चेम्बर तथा पेशाविद्का लागि सम्पादन तथा प्रकाशन सहयोग",
                             "व्यावसायिक गोष्ठी तथा ज्ञान आदानप्रदानको समन्वय",
                             "नेपाली कानूनी समुदायभर सहकार्यमा सहयोग"
+                        ]
+                    },
+                    {
+                        title: "कानूनी इन्जिनियरिङ",
+                        desc: "कानूनी प्रक्रिया, कागजात तथा संस्थागत व्यवस्थाहरूको व्यवस्थित डिजाइन र सुधार। कानूनी इन्जिनियरिङले कानूनी प्रणाली र उपकरणहरूले व्यवहारमा कसरी काम गर्छन् भन्नेमा व्यवस्थित दृष्टिकोण ल्याउँछ।",
+                        points: [
+                            "कानूनी प्रक्रियाको डिजाइन तथा लेखाबुझ",
+                            "संस्थागत तथा प्रक्रियागत सुधार सहयोग",
+                            "कानूनी उपकरण, ढाँचा तथा फारमहरूको संरचना",
+                            "कानूनी सञ्चालन तथा कार्यप्रवाहको प्रणाली विश्लेषण"
                         ]
                     }
                 ]
@@ -624,7 +624,6 @@
             const points = s.points.map(p => `<li>${p}</li>`).join("");
             return `
                 <article class="service-card">
-                    <span class="obj-tag">${s.tag}</span>
                     <h3>${s.title}</h3>
                     <p>${s.desc}</p>
                     <ul>${points}</ul>
