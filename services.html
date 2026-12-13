@@ -34,6 +34,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            flex-wrap: nowrap;
         }
         .logo-area {
             display: flex;
@@ -41,8 +42,9 @@
             gap: 0.7rem;
             text-decoration: none;
             flex-shrink: 0;
+            min-width: 0;
         }
-        .logo-small { height: 46px; width: auto; }
+        .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
             font-family: 'Merriweather', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
@@ -50,6 +52,9 @@
             color: #545454;
             text-decoration: none;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .nav-links {
             display: flex;
@@ -84,7 +89,7 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 0.25rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
@@ -111,7 +116,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu (boxed tabs) ---------- */
+        /* ---------- Mobile menu (boxed tabs, matching index/about) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -203,32 +208,32 @@
             margin-bottom: 0;
         }
 
-        .section { margin: 3rem 0; }
+        .section { margin: 2rem 0 3rem; }
         .section h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+            font-size: clamp(1.3rem, 2.3vw, 1.6rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 1.1rem;
+            margin-bottom: 0.8rem;
         }
-        .section > p { color: #3c3c3c; margin-bottom: 1.4rem; }
+        .section > p { color: #3c3c3c; margin-bottom: 1.6rem; font-size: 1rem; }
 
-        /* ---------- Service cards ---------- */
+        /* ---------- Service cards (no gold bar) ---------- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.2rem;
         }
         .service-card {
             background: #ffffff;
             border: 1px solid #e9ecef;
-            border-top: 4px solid #d6a12f;
             border-radius: 10px;
-            padding: 1.5rem;
-            transition: box-shadow 0.2s, transform 0.2s;
+            padding: 1.6rem;
+            transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
         }
         .service-card:hover {
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+            border-color: #d6a12f;
             transform: translateY(-2px);
         }
         .service-card .obj-tag {
@@ -240,33 +245,33 @@
             color: #b8891a;
             background: #f8f6f0;
             border-radius: 4px;
-            padding: 0.15rem 0.5rem;
-            margin-bottom: 0.6rem;
+            padding: 0.2rem 0.55rem;
+            margin-bottom: 0.8rem;
         }
         .service-card h3 {
             font-family: 'Merriweather', serif;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: #3f3f3f;
             margin-bottom: 0.5rem;
             line-height: 1.35;
         }
         .service-card > p {
-            font-size: 0.93rem;
+            font-size: 0.94rem;
             color: #5c5c5c;
-            margin-bottom: 0.9rem;
+            margin-bottom: 1rem;
         }
         .service-card ul {
             list-style: none;
             margin: 0;
             padding: 0;
             display: grid;
-            gap: 0.4rem;
+            gap: 0.45rem;
         }
         .service-card ul li {
             position: relative;
-            padding-left: 1.15rem;
-            font-size: 0.9rem;
+            padding-left: 1.2rem;
+            font-size: 0.91rem;
             color: #3c3c3c;
             line-height: 1.5;
         }
@@ -274,33 +279,34 @@
             content: "";
             position: absolute;
             left: 0;
-            top: 0.55em;
+            top: 0.6em;
             width: 6px;
             height: 6px;
             border-radius: 50%;
             background: #d6a12f;
         }
 
-        /* ---------- CTA ---------- */
-        .cta-band {
+        /* ---------- Closing CTA (no bar, matches about page) ---------- */
+        .services-cta {
+            text-align: center;
             background: #f8f6f0;
-            border-left: 6px solid #d6a12f;
-            padding: 1.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin: 3rem 0 0;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            margin-top: 3rem;
         }
-        .cta-band h2 {
+        .services-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: 1.25rem;
+            font-size: clamp(1.2rem, 2vw, 1.4rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.6rem;
         }
-        .cta-band p { margin: 0; color: #5c5c5c; font-size: 0.95rem; }
+        .services-cta p {
+            color: #5c5c5c;
+            max-width: 620px;
+            margin: 0 auto 1.4rem;
+            font-size: 0.98rem;
+        }
         .btn {
             display: inline-block;
             background: #d6a12f;
@@ -310,7 +316,6 @@
             border-radius: 4px;
             font-weight: 500;
             transition: background 0.2s;
-            white-space: nowrap;
         }
         .btn:hover { background: #b8891a; }
 
@@ -338,7 +343,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive ---------- */
+        /* ---------- Responsive (matching index/about) ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -347,9 +352,29 @@
             .footer-policy a { font-size: 0.85rem; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
-            .logo-small { height: 38px; }
-            .cta-band { padding: 1.3rem; }
+            .header-inner { padding: 0 16px; gap: 0.6rem; }
+            .header-tools { gap: 0.5rem; }
+            .logo-small { height: 52px; }
+            .brand-name { font-size: 1.1rem; }
+            html[lang="ne"] .brand-name { font-size: 1.35rem; }
+            .lang-switch { padding: 0.15rem; }
+            .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+            .hamburger span { width: 22px; }
+
+            .mobile-nav { padding: 1.2rem; }
+            #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
+
+            .main-content { padding: 2rem 20px 2.5rem; }
+            .services-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .service-card { padding: 1.3rem; }
+            .service-card > p { font-size: 0.92rem; }
+            .service-card ul li { font-size: 0.88rem; }
+            .services-cta { padding: 1.8rem 1.3rem; }
+        }
+        @media (max-width: 360px) {
+            .brand-name { font-size: 0.95rem; }
+            html[lang="ne"] .brand-name { font-size: 1.15rem; }
+            .logo-small { height: 50px; }
         }
     </style>
 </head>
@@ -366,8 +391,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">E</button>
-                <button type="button" data-lang="np">ने</button>
+                <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -381,8 +406,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">E</button>
-            <button type="button" data-lang="np">ने</button>
+            <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+            <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
         </div>
     </div>
 </div>
@@ -618,11 +643,9 @@
                 <div class="services-grid">${cards}</div>
             </section>
 
-            <section class="cta-band">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
+            <section class="services-cta">
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
                 <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
