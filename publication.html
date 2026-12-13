@@ -6,7 +6,7 @@
     <title>Publications | Nepal Law Group</title>
     <meta name="description" content="Publications of Nepal Law Group — books, journals, and other published materials, together with editorial support, submission guidelines, and publication enquiries.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -46,7 +46,7 @@
         }
         .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
-            font-family: 'Merriweather', serif;
+            font-family: 'Merriweather', 'Noto Serif Devanagari', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #545454;
@@ -192,9 +192,9 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content ---------- */
+        /* ---------- Page content (900px, matching index/about/services) ---------- */
         .main-content {
-            max-width: 1050px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2.5rem 24px 3rem;
         }
@@ -304,15 +304,27 @@
             background: #f8f6f0;
             border: 1px dashed #d6cfbe;
             border-radius: 10px;
-            padding: 2.4rem 1.5rem;
+            padding: 2.2rem 1.5rem;
         }
         .empty-state h3 {
             font-family: 'Merriweather', serif;
             font-size: 1.05rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 1.1rem;
+            margin: 0 0 1.1rem;
         }
+        .empty-state a {
+            display: inline-block;
+            background: #d6a12f;
+            color: #ffffff;
+            padding: 0.6rem 1.3rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: background 0.2s;
+        }
+        .empty-state a:hover { background: #b8891a; }
 
         /* ---------- Submission guidelines (dot bullets) ---------- */
         .guidelines {
@@ -375,23 +387,17 @@
         .note p { margin-bottom: 0.6rem; }
         .note p:last-child { margin-bottom: 0; }
 
-        /* ---------- Compact CTA (matches about and services) ---------- */
+        /* ---------- Closing band (text only, left aligned) ---------- */
         .pub-cta {
             background: #f8f6f0;
-            padding: 1.8rem 2rem;
+            padding: 1.6rem 1.8rem;
             border-radius: 10px;
             margin-top: 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
             text-align: left;
         }
-        .pub-cta > div { min-width: 0; }
         .pub-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+            font-size: clamp(1.05rem, 1.7vw, 1.2rem);
             font-weight: 700;
             color: #3f3f3f;
             margin-bottom: 0.35rem;
@@ -401,19 +407,12 @@
             margin: 0;
             font-size: 0.95rem;
         }
-        .btn {
-            display: inline-block;
-            background: #d6a12f;
-            color: #ffffff;
-            padding: 0.7rem 1.4rem;
+        .pub-cta a {
+            color: #b8891a;
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: 500;
-            transition: background 0.2s;
-            white-space: nowrap;
-            flex-shrink: 0;
+            border-bottom: 1px dotted #d6a12f;
         }
-        .btn:hover { background: #b8891a; }
+        .pub-cta a:hover { color: #d6a12f; }
 
         /* ---------- Footer ---------- */
         .footer {
@@ -439,7 +438,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching other pages) ---------- */
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -465,9 +464,7 @@
             .rights-table { font-size: 0.86rem; }
             .rights-table th { white-space: normal; }
             .note { padding: 1rem 1.1rem; }
-            .pub-cta { padding: 1.4rem 1.3rem; gap: 1rem; }
-            .pub-cta h2 { font-size: 1.05rem; }
-            .pub-cta p { font-size: 0.9rem; }
+            .pub-cta { padding: 1.3rem 1.2rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -543,7 +540,7 @@
                 { label: "Home", href: "index.html" },
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
-                { label: "Publications", href: "publications.html", active: true },
+                { label: "Publication", href: "publications.html", active: true },
                 { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
@@ -612,8 +609,7 @@
 
             cta: {
                 title: "Have a manuscript or publishing idea?",
-                text: "Send us a short proposal and we will confirm whether it falls within our publishing programme.",
-                btn: "Submit a Proposal"
+                text: '<a href="contact.html">Contact us</a> with a short proposal and we will confirm whether it falls within our publishing programme.'
             },
 
             footer: {
@@ -633,7 +629,7 @@
                 { label: "गृह पृष्ठ", href: "index.html" },
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
-                { label: "प्रकाशनहरू", href: "publications.html", active: true },
+                { label: "प्रकाशन", href: "publications.html", active: true },
                 { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
@@ -702,8 +698,7 @@
 
             cta: {
                 title: "पाण्डुलिपि वा प्रकाशनको विचार छ?",
-                text: "छोटो प्रस्ताव पठाउनुहोस्, त्यो हाम्रो प्रकाशन कार्यक्रमभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।",
-                btn: "प्रस्ताव पेश गर्नुहोस्"
+                text: 'छोटो प्रस्तावसहित <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>, त्यो हाम्रो प्रकाशन कार्यक्रमभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।'
             },
 
             footer: {
@@ -788,7 +783,7 @@
             catalogueHtml = `
                 <div class="empty-state">
                     <h3>${d.catalogue.emptyTitle}</h3>
-                    <a href="contact.html" class="btn">${d.catalogue.emptyBtn}</a>
+                    <a href="contact.html">${d.catalogue.emptyBtn}</a>
                 </div>
             `;
         }
@@ -840,11 +835,8 @@
             </section>
 
             <section class="pub-cta">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
-                <a href="contact.html" class="btn">${d.cta.btn}</a>
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
             </section>
         `;
     }
