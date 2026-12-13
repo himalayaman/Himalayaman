@@ -34,6 +34,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            flex-wrap: nowrap;
         }
         .logo-area {
             display: flex;
@@ -41,8 +42,9 @@
             gap: 0.7rem;
             text-decoration: none;
             flex-shrink: 0;
+            min-width: 0;
         }
-        .logo-small { height: 46px; width: auto; }
+        .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
             font-family: 'Merriweather', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
@@ -50,6 +52,9 @@
             color: #545454;
             text-decoration: none;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .nav-links {
             display: flex;
@@ -84,14 +89,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 0.25rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
             transition: all 0.2s;
         }
-        .lang-switch button.active,
         .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+        #langSwitch button.active { display: none; }
 
         .hamburger {
             display: none;
@@ -111,7 +116,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu ---------- */
+        /* ---------- Mobile menu (boxed tabs, matching other pages) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -122,6 +127,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
             visibility: hidden;
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
@@ -130,30 +136,44 @@
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            text-align: center;
-            background: white;
-            padding: 2rem 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 340px;
+            background: #ffffff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.10);
             border: 1px solid #e9ecef;
         }
-        .mobile-nav a {
+        #mobileNav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        #mobileNav a {
+            display: block;
             color: #545454;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 500;
-            padding: 0.35rem 1rem;
-            transition: color 0.2s;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.2s;
         }
-        .mobile-nav a:hover,
-        .mobile-nav a.active { color: #d6a12f; }
+        #mobileNav a:hover,
+        #mobileNav a.active {
+            color: #b8891a;
+            border-color: #d6a12f;
+            background: #f8f6f0;
+        }
         .mobile-lang {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 0.8rem;
-            padding-top: 1rem;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
             border-top: 1px solid #e9ecef;
         }
         .mobile-lang button {
@@ -162,16 +182,19 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
+            min-width: 56px;
+            transition: all 0.2s;
         }
+        .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
         /* ---------- Page content ---------- */
         .main-content {
-            max-width: 1000px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2.5rem 24px 3rem;
         }
@@ -185,23 +208,29 @@
             margin-bottom: 0;
         }
 
-        .section { margin: 3rem 0; }
+        .section { margin: 2.5rem 0; }
         .section h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+            font-size: clamp(1.3rem, 2.3vw, 1.6rem);
             font-weight: 700;
             color: #3f3f3f;
-            border-left: 4px solid #d6a12f;
-            padding-left: 1rem;
-            margin-bottom: 1.1rem;
+            margin-bottom: 0.8rem;
         }
-        .section > p { color: #3c3c3c; margin-bottom: 1.4rem; }
+        .section h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #3f3f3f;
+            margin: 1.5rem 0 0.4rem;
+        }
+        .section p { color: #3c3c3c; margin-bottom: 1rem; font-size: 1rem; }
+        .section p:last-child { margin-bottom: 0; }
 
         /* ---------- Ethics table ---------- */
         .info-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.91rem;
+            font-size: 0.92rem;
             border: 1px solid #e9ecef;
         }
         .info-table th,
@@ -221,30 +250,6 @@
         .info-table tr:last-child th,
         .info-table tr:last-child td { border-bottom: none; }
 
-        /* ---------- Collaboration checklist ---------- */
-        .checklist {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            gap: 0.6rem;
-        }
-        .checklist li {
-            position: relative;
-            padding-left: 1.6rem;
-            font-size: 0.93rem;
-            color: #3c3c3c;
-            line-height: 1.55;
-        }
-        .checklist li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-weight: 700;
-            color: #d6a12f;
-        }
-
         /* ---------- Empty state ---------- */
         .empty-state {
             text-align: center;
@@ -258,48 +263,74 @@
             font-size: 1.05rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
         }
         .empty-state p {
             font-size: 0.93rem;
             color: #5c5c5c;
-            max-width: 580px;
-            margin: 0 auto 1.1rem;
+            max-width: 560px;
+            margin: 0 auto 1.2rem;
         }
 
-        /* ---------- Note ---------- */
+        /* ---------- Dot bullet list ---------- */
+        .dot-list {
+            list-style: none;
+            margin: 0.5rem 0 0;
+            padding: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+        .dot-list li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.94rem;
+            color: #3c3c3c;
+            line-height: 1.55;
+        }
+        .dot-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.65em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d6a12f;
+        }
+
+        /* ---------- Note (plain rounded box, no bar) ---------- */
         .note {
             background: #f8f6f0;
-            border-left: 5px solid #d6a12f;
-            padding: 1.2rem 1.4rem;
-            border-radius: 0 8px 8px 0;
+            padding: 1.1rem 1.3rem;
+            border-radius: 8px;
             font-size: 0.92rem;
             color: #5c5c5c;
             margin-top: 1.4rem;
         }
-        .note p { margin-bottom: 0.7rem; }
+        .note p { margin-bottom: 0.6rem; }
         .note p:last-child { margin-bottom: 0; }
 
-        /* ---------- CTA ---------- */
-        .cta-band {
+        /* ---------- Closing CTA (centered block, no bar) ---------- */
+        .research-cta {
+            text-align: center;
             background: #f8f6f0;
-            border-left: 6px solid #d6a12f;
-            padding: 1.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin: 3rem 0 0;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            margin-top: 3rem;
         }
-        .cta-band h2 {
+        .research-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: 1.25rem;
+            font-size: clamp(1.2rem, 2vw, 1.4rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.6rem;
         }
-        .cta-band p { margin: 0; color: #5c5c5c; font-size: 0.95rem; }
+        .research-cta p {
+            color: #5c5c5c;
+            max-width: 620px;
+            margin: 0 auto 1.4rem;
+            font-size: 0.98rem;
+        }
         .btn {
             display: inline-block;
             background: #d6a12f;
@@ -309,7 +340,6 @@
             border-radius: 4px;
             font-weight: 500;
             transition: background 0.2s;
-            white-space: nowrap;
         }
         .btn:hover { background: #b8891a; }
 
@@ -337,21 +367,38 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive ---------- */
+        /* ---------- Responsive (matching other pages) ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
         }
         @media (max-width: 700px) {
-            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
-            .info-table { font-size: 0.86rem; }
-            .info-table th { width: 42%; white-space: normal; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
-            .logo-small { height: 38px; }
-            .cta-band { padding: 1.3rem; }
+            .header-inner { padding: 0 16px; gap: 0.6rem; }
+            .header-tools { gap: 0.5rem; }
+            .logo-small { height: 52px; }
+            .brand-name { font-size: 1.1rem; }
+            html[lang="ne"] .brand-name { font-size: 1.35rem; }
+            .lang-switch { padding: 0.15rem; }
+            .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+            .hamburger span { width: 22px; }
+
+            .mobile-nav { padding: 1.2rem; }
+            #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
+
+            .main-content { padding: 2rem 20px 2.5rem; }
+            .section p { font-size: 0.96rem; }
+            .info-table { font-size: 0.86rem; }
+            .info-table th { width: 42%; white-space: normal; }
+            .note { padding: 1rem 1.1rem; }
+            .research-cta { padding: 1.8rem 1.3rem; }
+        }
+        @media (max-width: 360px) {
+            .brand-name { font-size: 0.95rem; }
+            html[lang="ne"] .brand-name { font-size: 1.15rem; }
+            .logo-small { height: 50px; }
         }
     </style>
 </head>
@@ -368,8 +415,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">E</button>
-                <button type="button" data-lang="np">ने</button>
+                <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -383,8 +430,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">E</button>
-            <button type="button" data-lang="np">ने</button>
+            <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+            <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
         </div>
     </div>
 </div>
@@ -430,6 +477,38 @@
                 title: "Research"
             },
 
+            /* Section 1: What We Research */
+            what: {
+                title: "What We Research",
+                intro: "We carry out research in the areas recorded in our Memorandum and Articles of Association, with a focus on the practical questions that arise in legal practice, legal education, and the development of legal knowledge in Nepal.",
+                areas: [
+                    {
+                        title: "Legal research",
+                        text: "Legislation, case law, and legal doctrine, with attention to clarity, accessibility, and practical application. This includes statutory and case-law analysis, comparative legal study, and topics relating to law reform and access to justice."
+                    },
+                    {
+                        title: "Social science and humanities research",
+                        text: "The relationship between law, institutions, and society — including field-based and documentary study, research on professional practice, and the wider questions that shape how law operates in Nepal."
+                    },
+                    {
+                        title: "Documentation and knowledge resources",
+                        text: "Organised, usable records of legal and research material — compiling and indexing references, preparing research guides and summaries, and building resources that practitioners, researchers, and the public can rely on."
+                    }
+                ],
+                collabTitle: "Collaboration and commissioned research",
+                collabText: "We also collaborate with institutions, researchers, and publishers on commissioned research and joint projects. Collaboration usually begins with a short written proposal setting out the research question, method, timeline, and expected output. All such work is confirmed in writing before it begins."
+            },
+
+            /* Section 2: Current Research Work */
+            current: {
+                title: "Current Research Work",
+                intro: "Our research programme is being established. Work currently in preparation will be listed here as it is completed.",
+                emptyTitle: "No research outputs published yet",
+                emptyText: "Nepal Law Group was registered in 2081 BS. Our initial research and documentation work is in preparation. If you would like to be informed when outputs are released, please contact our office.",
+                emptyBtn: "Register Your Interest"
+            },
+
+            /* Section 3: Research Ethics and Integrity */
             ethics: {
                 title: "Research Ethics and Integrity",
                 intro: "We apply the following standards to all research work, whether conducted by us or with partners.",
@@ -441,28 +520,6 @@
                     ["Conflicts of interest", "Any financial or personal interest that could affect the work is disclosed in writing at the outset."],
                     ["Transparency", "Methods, sources, and limitations are stated in the research output itself."]
                 ]
-            },
-
-            collaboration: {
-                title: "Collaboration and Commissioned Research",
-                intro: "We work with researchers, institutions, publishers, and practitioners. Collaboration usually begins with a short written proposal covering the following:",
-                items: [
-                    "The research question and why it matters.",
-                    "The intended use of the findings and the expected audience.",
-                    "The proposed method, timeline, and any fieldwork required.",
-                    "The roles and contributions of each collaborating party.",
-                    "How costs will be met, and whether any approval is required for the activity.",
-                    "How the output will be published, shared, or credited."
-                ],
-                note: "All collaboration and commissioned research is confirmed in writing before work begins. A proposal or discussion does not create a binding engagement."
-            },
-
-            current: {
-                title: "Current Research Work",
-                intro: "Our research programme is being established. Work currently in preparation will be listed here as it is completed.",
-                emptyTitle: "No research outputs published yet",
-                emptyText: "Nepal Law Group was registered in 2081 BS. Our initial research and documentation work is in preparation. If you would like to be informed when outputs are released, please contact our office.",
-                emptyBtn: "Register Your Interest"
             },
 
             cta: {
@@ -496,6 +553,35 @@
                 title: "अनुसन्धान"
             },
 
+            what: {
+                title: "हामी के अनुसन्धान गर्छौं",
+                intro: "हामी प्रबन्धपत्र तथा नियमावलीमा उल्लेखित क्षेत्रहरूमा अनुसन्धान गर्दछौं, विशेषगरी नेपालमा कानूनी अभ्यास, कानूनी शिक्षा र कानूनी ज्ञानको विकासमा उठ्ने व्यावहारिक प्रश्नहरूमा केन्द्रित रही।",
+                areas: [
+                    {
+                        title: "कानूनी अनुसन्धान",
+                        text: "कानून, नजिर तथा कानूनी सिद्धान्त, स्पष्टता, पहुँच र व्यावहारिक उपयोगितामा ध्यान दिँदै। यसमा कानून तथा नजिरको विश्लेषण, तुलनात्मक कानूनी अध्ययन, र कानून सुधार तथा न्यायमा पहुँचसम्बन्धी विषयहरू समावेश छन्।"
+                    },
+                    {
+                        title: "सामाजिक विज्ञान तथा मानविकी अनुसन्धान",
+                        text: "कानून, संस्था र समाजबीचको सम्बन्ध — क्षेत्रीय तथा दस्तावेजी अध्ययन, व्यावसायिक अभ्याससम्बन्धी अनुसन्धान, र नेपालमा कानून कसरी कार्यान्वयन हुन्छ भन्ने व्यापक प्रश्नहरूसमेत।"
+                    },
+                    {
+                        title: "लेखाबुझ तथा ज्ञान स्रोत",
+                        text: "कानूनी तथा अनुसन्धान सामग्रीको व्यवस्थित, उपयोगी अभिलेख — सन्दर्भ संकलन र सूचकीकरण, अनुसन्धान मार्गदर्शिका तथा सारांश तयारी, र पेशाविद्, अनुसन्धानकर्ता तथा सर्वसाधारणले भर पर्न सक्ने स्रोत निर्माण।"
+                    }
+                ],
+                collabTitle: "सहकार्य तथा अभिमुखीकृत अनुसन्धान",
+                collabText: "हामी संस्था, अनुसन्धानकर्ता तथा प्रकाशकहरूसँग अभिमुखीकृत अनुसन्धान र संयुक्त परियोजनामा पनि सहकार्य गर्दछौं। सहकार्य सामान्यतया अनुसन्धान प्रश्न, विधि, समयसीमा र अपेक्षित उत्पादन खुलाइएको छोटो लिखित प्रस्तावबाट सुरु हुन्छ। त्यस्तो सम्पूर्ण काम सुरु हुनुअघि लिखित रूपमा पुष्टि गरिन्छ।"
+            },
+
+            current: {
+                title: "हालको अनुसन्धान कार्य",
+                intro: "हाम्रो अनुसन्धान कार्यक्रम स्थापना हुँदै छ। तयारीमा रहेका काम सम्पन्न भएपछि यहाँ सूचीबद्ध गरिनेछन्।",
+                emptyTitle: "अहिलेसम्म कुनै अनुसन्धान उत्पादन प्रकाशित भएको छैन",
+                emptyText: "नेपाल ल ग्रुप २०८१ सालमा दर्ता भएको हो। हाम्रो प्रारम्भिक अनुसन्धान तथा लेखाबुझ कार्य तयारीमा छ। उत्पादन सार्वजनिक भएपछि जानकारी पाउन चाहनुहुन्छ भने कृपया हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।",
+                emptyBtn: "रुचि दर्ता गर्नुहोस्"
+            },
+
             ethics: {
                 title: "अनुसन्धान नैतिकता तथा इमानदारी",
                 intro: "हामी आफैंले गरेको वा साझेदारसँग गरेको — सम्पूर्ण अनुसन्धान कार्यमा देहायका मापदण्ड लागू गर्दछौं।",
@@ -507,28 +593,6 @@
                     ["स्वार्थको द्वन्द्व", "कामलाई प्रभावित गर्न सक्ने आर्थिक वा व्यक्तिगत स्वार्थ सुरुमै लिखित रूपमा खुलाइन्छ।"],
                     ["पारदर्शिता", "विधि, स्रोत तथा सीमाहरू अनुसन्धान उत्पादनमै स्पष्ट उल्लेख गरिन्छ।"]
                 ]
-            },
-
-            collaboration: {
-                title: "सहकार्य तथा अभिमुखीकृत अनुसन्धान",
-                intro: "हामी अनुसन्धानकर्ता, संस्था, प्रकाशक तथा पेशाविद्सँग काम गर्दछौं। सहकार्य सामान्यतया देहायका कुरा समेटिएको छोटो लिखित प्रस्तावबाट सुरु हुन्छ:",
-                items: [
-                    "अनुसन्धान प्रश्न र त्यसको महत्त्व।",
-                    "नतिजाको प्रयोजन तथा अपेक्षित पाठक।",
-                    "प्रस्तावित विधि, समयसीमा र आवश्यक पर्ने क्षेत्रीय कार्य।",
-                    "प्रत्येक सहकार्य पक्षको भूमिका र योगदान।",
-                    "खर्च कसरी व्यवस्थापन गरिने र क्रियाकलापका लागि कुनै अनुमति आवश्यक छ कि छैन।",
-                    "उत्पादन कसरी प्रकाशित, साझा वा श्रेय दिइने।"
-                ],
-                note: "सम्पूर्ण सहकार्य तथा अभिमुखीकृत अनुसन्धान काम सुरु हुनुअघि लिखित रूपमा पुष्टि गरिन्छ। प्रस्ताव वा छलफलले बाध्यकारी कार्यसम्बन्ध सिर्जना गर्दैन।"
-            },
-
-            current: {
-                title: "हालको अनुसन्धान कार्य",
-                intro: "हाम्रो अनुसन्धान कार्यक्रम स्थापना हुँदै छ। तयारीमा रहेका काम सम्पन्न भएपछि यहाँ सूचीबद्ध गरिनेछन्।",
-                emptyTitle: "अहिलेसम्म कुनै अनुसन्धान उत्पादन प्रकाशित भएको छैन",
-                emptyText: "नेपाल ल ग्रुप २०८१ सालमा दर्ता भएको हो। हाम्रो प्रारम्भिक अनुसन्धान तथा लेखाबुझ कार्य तयारीमा छ। उत्पादन सार्वजनिक भएपछि जानकारी पाउन चाहनुहुन्छ भने कृपया हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।",
-                emptyBtn: "रुचि दर्ता गर्नुहोस्"
             },
 
             cta: {
@@ -582,7 +646,10 @@
         document.getElementById("navLinks").innerHTML = linkHtml;
         document.getElementById("mobileNav").innerHTML = linkHtml;
 
-        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        document.querySelectorAll("#langSwitch button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("#mobileLang button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === lang);
         });
     }
@@ -590,13 +657,16 @@
     function buildMain(lang) {
         const d = content[lang];
 
+        /* ---- What We Research ---- */
+        const areaItems = d.what.areas.map(a => `
+            <h3>${a.title}</h3>
+            <p>${a.text}</p>
+        `).join("");
+
         /* ---- Ethics table ---- */
         const ethicsRows = d.ethics.rows.map(([k, v]) =>
             `<tr><th scope="row">${k}</th><td>${v}</td></tr>`
         ).join("");
-
-        /* ---- Collaboration checklist ---- */
-        const collabItems = d.collaboration.items.map(i => `<li>${i}</li>`).join("");
 
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
@@ -604,18 +674,11 @@
             </header>
 
             <section class="section">
-                <h2>${d.ethics.title}</h2>
-                <p>${d.ethics.intro}</p>
-                <table class="info-table">
-                    <tbody>${ethicsRows}</tbody>
-                </table>
-            </section>
-
-            <section class="section">
-                <h2>${d.collaboration.title}</h2>
-                <p>${d.collaboration.intro}</p>
-                <ul class="checklist">${collabItems}</ul>
-                <div class="note"><p>${d.collaboration.note}</p></div>
+                <h2>${d.what.title}</h2>
+                <p>${d.what.intro}</p>
+                ${areaItems}
+                <h3>${d.what.collabTitle}</h3>
+                <p>${d.what.collabText}</p>
             </section>
 
             <section class="section">
@@ -628,11 +691,17 @@
                 </div>
             </section>
 
-            <section class="cta-band">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
+            <section class="section">
+                <h2>${d.ethics.title}</h2>
+                <p>${d.ethics.intro}</p>
+                <table class="info-table">
+                    <tbody>${ethicsRows}</tbody>
+                </table>
+            </section>
+
+            <section class="research-cta">
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
                 <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
