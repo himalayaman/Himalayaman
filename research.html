@@ -226,31 +226,11 @@
         .section p { color: #3c3c3c; margin-bottom: 1rem; font-size: 1rem; }
         .section p:last-child { margin-bottom: 0; }
 
-        /* ---------- Ethics table ---------- */
-        .info-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            border: 1px solid #e9ecef;
-        }
-        .info-table th,
-        .info-table td {
-            padding: 0.75rem 0.9rem;
-            text-align: left;
-            border-bottom: 1px solid #e9ecef;
-            vertical-align: top;
-        }
-        .info-table th {
-            background: #f8f6f0;
-            font-weight: 600;
-            color: #3f3f3f;
-            width: 34%;
-            white-space: nowrap;
-        }
-        .info-table tr:last-child th,
-        .info-table tr:last-child td { border-bottom: none; }
+        /* ---------- Ethics as plain text ---------- */
+        .ethics-list p { margin-bottom: 0.9rem; }
+        .ethics-list p strong { color: #3f3f3f; font-weight: 600; }
 
-        /* ---------- Empty state (heading only, no button) ---------- */
+        /* ---------- Empty state (heading only) ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -265,18 +245,6 @@
             color: #3f3f3f;
             margin: 0;
         }
-
-        /* ---------- Note (plain rounded box, no bar) ---------- */
-        .note {
-            background: #f8f6f0;
-            padding: 1.1rem 1.3rem;
-            border-radius: 8px;
-            font-size: 0.92rem;
-            color: #5c5c5c;
-            margin-top: 1.4rem;
-        }
-        .note p { margin-bottom: 0.6rem; }
-        .note p:last-child { margin-bottom: 0; }
 
         /* ---------- Centered CTA with button ---------- */
         .research-cta {
@@ -362,9 +330,6 @@
 
             .main-content { padding: 2rem 20px 2.5rem; }
             .section p { font-size: 0.96rem; }
-            .info-table { font-size: 0.86rem; }
-            .info-table th { width: 42%; white-space: normal; }
-            .note { padding: 1rem 1.1rem; }
             .research-cta { padding: 1.8rem 1.3rem; }
         }
         @media (max-width: 360px) {
@@ -451,7 +416,7 @@
 
             what: {
                 title: "What We Research",
-                intro: "We carry out research in the areas recorded in our Memorandum and Articles of Association, with a focus on the practical questions that arise in legal practice, legal education, and the development of legal knowledge in Nepal.",
+                intro: "We carry out research with a focus on the research questions that arise in legal practice, legal education, and the development of legal knowledge in Nepal.",
                 areas: [
                     {
                         title: "Legal research",
@@ -479,7 +444,7 @@
             ethics: {
                 title: "Research Ethics and Integrity",
                 intro: "We apply the following standards to all research work, whether conducted by us or with partners.",
-                rows: [
+                items: [
                     ["Independence", "Findings are reported as they emerge. We do not accept commissions that require a predetermined conclusion."],
                     ["Consent and confidentiality", "Research involving people is conducted with informed consent, and participants’ identities are protected."],
                     ["Data protection", "Research data is stored securely, accessed only by those working on the assignment, and retained only as long as needed."],
@@ -522,7 +487,7 @@
 
             what: {
                 title: "हामी के अनुसन्धान गर्छौं",
-                intro: "हामी प्रबन्धपत्र तथा नियमावलीमा उल्लेखित क्षेत्रहरूमा अनुसन्धान गर्दछौं, विशेषगरी नेपालमा कानूनी अभ्यास, कानूनी शिक्षा र कानूनी ज्ञानको विकासमा उठ्ने व्यावहारिक प्रश्नहरूमा केन्द्रित रही।",
+                intro: "हामी नेपालमा कानूनी अभ्यास, कानूनी शिक्षा र कानूनी ज्ञानको विकासमा उठ्ने अनुसन्धान प्रश्नहरूमा केन्द्रित रही अनुसन्धान गर्दछौं।",
                 areas: [
                     {
                         title: "कानूनी अनुसन्धान",
@@ -550,7 +515,7 @@
             ethics: {
                 title: "अनुसन्धान नैतिकता तथा इमानदारी",
                 intro: "हामी आफैंले गरेको वा साझेदारसँग गरेको — सम्पूर्ण अनुसन्धान कार्यमा देहायका मापदण्ड लागू गर्दछौं।",
-                rows: [
+                items: [
                     ["स्वतन्त्रता", "नतिजा जस्तो आउँछ त्यस्तै प्रस्तुत गरिन्छ। पूर्वनिर्धारित निष्कर्ष खोज्ने काम हामी स्वीकार गर्दैनौं।"],
                     ["सहमति तथा गोपनीयता", "व्यक्तिसम्बन्धी अनुसन्धान सूचित सहमतिमा आधारित हुन्छ र सहभागीको पहिचान संरक्षित गरिन्छ।"],
                     ["तथ्याङ्क संरक्षण", "अनुसन्धान तथ्याङ्क सुरक्षित रूपमा भण्डारण गरिन्छ, काममा संलग्न व्यक्तिले मात्र पहुँच पाउँछन् र आवश्यक अवधिसम्म मात्र राखिन्छ।"],
@@ -628,9 +593,9 @@
             <p>${a.text}</p>
         `).join("");
 
-        /* ---- Ethics table ---- */
-        const ethicsRows = d.ethics.rows.map(([k, v]) =>
-            `<tr><th scope="row">${k}</th><td>${v}</td></tr>`
+        /* ---- Ethics as plain text: bold lead-in + description ---- */
+        const ethicsItems = d.ethics.items.map(([k, v]) =>
+            `<p><strong>${k}.</strong> ${v}</p>`
         ).join("");
 
         document.getElementById("mainContent").innerHTML = `
@@ -657,9 +622,7 @@
             <section class="section">
                 <h2>${d.ethics.title}</h2>
                 <p>${d.ethics.intro}</p>
-                <table class="info-table">
-                    <tbody>${ethicsRows}</tbody>
-                </table>
+                <div class="ethics-list">${ethicsItems}</div>
             </section>
 
             <section class="research-cta">
