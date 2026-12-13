@@ -342,6 +342,12 @@
             cursor: pointer;
         }
 
+        /* Submit button centred */
+        .form-submit {
+            text-align: center;
+            margin-top: 0.2rem;
+        }
+
         .btn {
             display: inline-block;
             background: #d6a12f;
@@ -726,7 +732,9 @@
                             <label for="fieldConsent">${d.form.consent}</label>
                         </div>
 
-                        <button type="submit" class="btn">${d.form.submit}</button>
+                        <div class="form-submit">
+                            <button type="submit" class="btn">${d.form.submit}</button>
+                        </div>
 
                         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
