@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Contact | Nepal Law Group</title>
-    <meta name="description" content="Contact Nepal Law Group — registered office in Pokhara Metropolitan City-2, Kaski, Gandaki Province. Enquiries about publishing, legal research and documentation, and research collaboration.">
+    <meta name="description" content="Contact Nepal Law Group — registered office in Pokhara Metropolitan City-7, Kaski, Gandaki Province. Enquiries about publishing, legal research and documentation, and professional law practice support.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <!--
@@ -13,6 +13,9 @@
            the form note, and the success message all point to it.
         2. The form has no server backend — it opens the visitor's email application.
            See attachFormHandler() if you later add an endpoint.
+        3. The ward number in this page is 7. The MOA records Ward No. 2. If the
+           company has formally changed its registered office, the MOA should be
+           amended to match.
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -97,8 +100,8 @@
             color: #545454;
             transition: all 0.2s;
         }
-        .lang-switch button.active,
         .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+        #langSwitch button.active { display: none; }
 
         .hamburger {
             display: none;
@@ -118,7 +121,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu ---------- */
+        /* ---------- Mobile menu (boxed tabs) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -129,6 +132,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
             visibility: hidden;
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
@@ -137,30 +141,44 @@
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            text-align: center;
-            background: white;
-            padding: 2rem 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 340px;
+            background: #ffffff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.10);
             border: 1px solid #e9ecef;
         }
-        .mobile-nav a {
+        #mobileNav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        #mobileNav a {
+            display: block;
             color: #545454;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 500;
-            padding: 0.35rem 1rem;
-            transition: color 0.2s;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.2s;
         }
-        .mobile-nav a:hover,
-        .mobile-nav a.active { color: #d6a12f; }
+        #mobileNav a:hover,
+        #mobileNav a.active {
+            color: #b8891a;
+            border-color: #d6a12f;
+            background: #f8f6f0;
+        }
         .mobile-lang {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 0.8rem;
-            padding-top: 1rem;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
             border-top: 1px solid #e9ecef;
         }
         .mobile-lang button {
@@ -169,11 +187,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
+            min-width: 56px;
+            transition: all 0.2s;
         }
+        .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
         /* ---------- Page content ---------- */
@@ -194,10 +215,10 @@
 
         .section { margin: 2rem 0 3rem; }
 
-        /* ---------- Contact layout ---------- */
+        /* ---------- Contact layout: stacked, office above form ---------- */
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1.25fr;
+            grid-template-columns: 1fr;
             gap: 1.5rem;
             align-items: start;
         }
@@ -389,9 +410,6 @@
             .nav-links { display: none; }
             .hamburger { display: block; }
         }
-        @media (max-width: 820px) {
-            .contact-grid { grid-template-columns: 1fr; }
-        }
         @media (max-width: 700px) {
             .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
@@ -485,7 +503,7 @@
                 items: [
                     {
                         label: "Address",
-                        html: "Nepal Law Group<br>Gandaki Province, Kaski District<br>Pokhara Metropolitan City, Ward No. 2<br>Nepal"
+                        html: "Nepal Law Group Private Limited<br>Gandaki Province, Kaski District<br>Pokhara Metropolitan City, Ward No. 7<br>Nepal"
                     },
                     {
                         label: "Email",
@@ -544,7 +562,7 @@
                 items: [
                     {
                         label: "ठेगाना",
-                        html: "नेपाल ल ग्रुप<br>गण्डकी प्रदेश, कास्की जिल्ला<br>पोखरा महानगरपालिका वडा नं. २<br>नेपाल"
+                        html: "नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>गण्डकी प्रदेश, कास्की जिल्ला<br>पोखरा महानगरपालिका वडा नं. ७<br>नेपाल"
                     },
                     {
                         label: "इमेल",
@@ -619,7 +637,10 @@
         document.getElementById("navLinks").innerHTML = linkHtml;
         document.getElementById("mobileNav").innerHTML = linkHtml;
 
-        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        document.querySelectorAll("#langSwitch button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("#mobileLang button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === lang);
         });
     }
@@ -627,7 +648,6 @@
     function buildMain(lang) {
         const d = content[lang];
 
-        /* ---- Office details ---- */
         const officeItems = d.office.items.map(i => `
             <li>
                 <span class="lbl">${i.label}</span>
@@ -635,7 +655,6 @@
             </li>
         `).join("");
 
-        /* ---- Subject options ---- */
         const subjectOptions = d.form.subjects.map(s =>
             `<option value="${s.value}">${s.label}</option>`
         ).join("");
