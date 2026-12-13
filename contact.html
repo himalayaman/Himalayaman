@@ -44,6 +44,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            flex-wrap: nowrap;
         }
         .logo-area {
             display: flex;
@@ -51,8 +52,9 @@
             gap: 0.7rem;
             text-decoration: none;
             flex-shrink: 0;
+            min-width: 0;
         }
-        .logo-small { height: 46px; width: auto; }
+        .logo-small { height: 46px; width: auto; flex-shrink: 0; }
         .brand-name {
             font-family: 'Merriweather', serif;
             font-size: clamp(0.9rem, 1.7vw, 1.2rem);
@@ -60,6 +62,9 @@
             color: #545454;
             text-decoration: none;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .nav-links {
             display: flex;
@@ -94,7 +99,7 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 0.25rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
@@ -215,7 +220,7 @@
 
         .section { margin: 2rem 0 3rem; }
 
-        /* ---------- Contact layout: stacked, office above form ---------- */
+        /* ---------- Stacked contact layout: office above form ---------- */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -269,7 +274,6 @@
         .form-card {
             background: #ffffff;
             border: 1px solid #e9ecef;
-            border-top: 4px solid #d6a12f;
             border-radius: 10px;
             padding: 1.5rem;
         }
@@ -411,16 +415,32 @@
             .hamburger { display: block; }
         }
         @media (max-width: 700px) {
-            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
         }
         @media (max-width: 520px) {
             .form-two { grid-template-columns: 1fr; }
         }
         @media (max-width: 480px) {
-            .brand-name { font-size: 0.8rem; }
-            .logo-small { height: 38px; }
+            .header-inner { padding: 0 16px; gap: 0.6rem; }
+            .header-tools { gap: 0.5rem; }
+            .logo-small { height: 52px; }
+            .brand-name { font-size: 1.1rem; }
+            html[lang="ne"] .brand-name { font-size: 1.35rem; }
+            .lang-switch { padding: 0.15rem; }
+            .lang-switch button { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+            .hamburger span { width: 22px; }
+
+            .mobile-nav { padding: 1.2rem; }
+            #mobileNav a { font-size: 0.95rem; padding: 0.75rem 0.9rem; }
+
+            .main-content { padding: 2rem 20px 2.5rem; }
             .form-card, .contact-card { padding: 1.2rem; }
+            .contact-list .val { font-size: 0.9rem; }
+        }
+        @media (max-width: 360px) {
+            .brand-name { font-size: 0.95rem; }
+            html[lang="ne"] .brand-name { font-size: 1.15rem; }
+            .logo-small { height: 50px; }
         }
     </style>
 </head>
@@ -437,8 +457,8 @@
 
         <div class="header-tools">
             <div class="lang-switch" id="langSwitch">
-                <button type="button" data-lang="en">E</button>
-                <button type="button" data-lang="np">ने</button>
+                <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+                <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -452,8 +472,8 @@
     <div class="mobile-nav">
         <div id="mobileNav"></div>
         <div class="mobile-lang" id="mobileLang">
-            <button type="button" data-lang="en">E</button>
-            <button type="button" data-lang="np">ने</button>
+            <button type="button" data-lang="en" aria-label="Switch to English">E</button>
+            <button type="button" data-lang="np" aria-label="Switch to Nepali">ने</button>
         </div>
     </div>
 </div>
@@ -503,7 +523,7 @@
                 items: [
                     {
                         label: "Address",
-                        html: "Nepal Law Group Private Limited<br>Gandaki Province, Kaski District<br>Pokhara Metropolitan City, Ward No. 7<br>Nepal"
+                        html: "Nepal Law Group Private Limited<br>Pokhara Metropolitan City, Ward No. 7<br>Gandaki Province, Kaski District<br>Nepal"
                     },
                     {
                         label: "Email",
@@ -562,7 +582,7 @@
                 items: [
                     {
                         label: "ठेगाना",
-                        html: "नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>गण्डकी प्रदेश, कास्की जिल्ला<br>पोखरा महानगरपालिका वडा नं. ७<br>नेपाल"
+                        html: "नेपाल ल ग्रुप प्राइभेट लिमिटेड<br>पोखरा महानगरपालिका वडा नं. ७<br>गण्डकी प्रदेश, कास्की जिल्ला<br>नेपाल"
                     },
                     {
                         label: "इमेल",
