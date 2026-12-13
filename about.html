@@ -192,7 +192,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index and legal pages) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -222,33 +222,6 @@
             font-size: 1rem;
         }
         .about-section p:last-child { margin-bottom: 0; }
-
-        /* ---------- Closing band (text only, left aligned) ---------- */
-        .about-cta {
-            background: #f8f6f0;
-            padding: 1.6rem 1.8rem;
-            border-radius: 10px;
-            margin-top: 3rem;
-            text-align: left;
-        }
-        .about-cta h2 {
-            font-family: 'Merriweather', serif;
-            font-size: clamp(1.05rem, 1.7vw, 1.2rem);
-            font-weight: 700;
-            color: #3f3f3f;
-            margin-bottom: 0.35rem;
-        }
-        .about-cta p {
-            color: #5c5c5c;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        .about-cta a {
-            color: #b8891a;
-            text-decoration: none;
-            border-bottom: 1px dotted #d6a12f;
-        }
-        .about-cta a:hover { color: #d6a12f; }
 
         /* ---------- Footer ---------- */
         .footer {
@@ -297,7 +270,6 @@
 
             .main-content { padding: 2rem 20px 2.5rem; }
             .about-section p { font-size: 0.96rem; }
-            .about-cta { padding: 1.3rem 1.2rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -390,10 +362,6 @@
                     ]
                 }
             ],
-            cta: {
-                title: "Want to know more?",
-                text: '<a href="contact.html">Contact us</a> for information about us.'
-            },
             footer: {
                 terms: "Terms of Use",
                 privacy: "Privacy Policy",
@@ -428,10 +396,6 @@
                     ]
                 }
             ],
-            cta: {
-                title: "थप जान्न चाहनुहुन्छ?",
-                text: 'हाम्रो बारेमा जानकारीका लागि <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।'
-            },
             footer: {
                 terms: "प्रयोगका सर्तहरू",
                 privacy: "गोपनीयता नीति",
@@ -504,11 +468,6 @@
             </header>
 
             ${sectionsHtml}
-
-            <section class="about-cta">
-                <h2>${d.cta.title}</h2>
-                <p>${d.cta.text}</p>
-            </section>
         `;
     }
 
