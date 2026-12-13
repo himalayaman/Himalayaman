@@ -192,7 +192,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index/about/services) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -299,7 +299,7 @@
             padding: 0.15rem 0.5rem;
         }
 
-        /* ---------- Empty state: heading only ---------- */
+        /* ---------- Empty state (heading only, no button) ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -364,39 +364,48 @@
         .rights-table tr:last-child th,
         .rights-table tr:last-child td { border-bottom: none; }
 
-        /* ---------- Note (plain text, no box) ---------- */
+        /* ---------- Note (rounded box, used under submission guidelines) ---------- */
+        .note {
+            background: #f8f6f0;
+            padding: 1.1rem 1.3rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: #5c5c5c;
+            margin-top: 1.4rem;
+        }
+        .note p { margin: 0; }
+
+        /* ---------- Plain closing note (no box) ---------- */
         .plain-note {
             font-size: 0.92rem;
             color: #5c5c5c;
-            margin-top: 1.2rem;
-            margin-bottom: 0;
+            margin: 0;
+            font-style: italic;
         }
 
-        /* ---------- CTA with button ---------- */
+        /* ---------- Centered CTA with button ---------- */
         .pub-cta {
             background: #f8f6f0;
-            padding: 1.8rem 2rem;
+            padding: 2.5rem 2rem;
             border-radius: 10px;
             margin-top: 3rem;
+            text-align: center;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            text-align: left;
         }
-        .pub-cta > div { min-width: 0; }
         .pub-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+            font-size: clamp(1.15rem, 1.9vw, 1.35rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.6rem;
         }
         .pub-cta p {
             color: #5c5c5c;
-            margin: 0;
-            font-size: 0.95rem;
+            margin: 0 0 1.4rem;
+            font-size: 0.98rem;
+            max-width: 620px;
         }
         .btn {
             display: inline-block;
@@ -408,7 +417,6 @@
             font-weight: 500;
             transition: background 0.2s;
             white-space: nowrap;
-            flex-shrink: 0;
         }
         .btn:hover { background: #b8891a; }
 
@@ -461,9 +469,8 @@
             .title-card { flex-direction: column; }
             .rights-table { font-size: 0.86rem; }
             .rights-table th { white-space: normal; }
-            .pub-cta { padding: 1.4rem 1.3rem; gap: 1rem; }
-            .pub-cta h2 { font-size: 1.05rem; }
-            .pub-cta p { font-size: 0.9rem; }
+            .note { padding: 1rem 1.1rem; }
+            .pub-cta { padding: 1.8rem 1.3rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -764,7 +771,7 @@
             </div>
         `).join("");
 
-        /* ---- Catalogue ---- */
+        /* ---- Catalogue: title cards, or heading-only empty state ---- */
         let catalogueHtml;
         if (d.catalogue.titles && d.catalogue.titles.length > 0) {
             catalogueHtml = `<div class="catalogue">` + d.catalogue.titles.map(t => `
@@ -815,7 +822,7 @@
                 <h2>${d.submissions.title}</h2>
                 <p>${d.submissions.intro}</p>
                 <ul class="guidelines">${submissionItems}</ul>
-                <p class="plain-note">${d.submissions.note}</p>
+                <div class="note"><p>${d.submissions.note}</p></div>
             </section>
 
             <section class="section">
@@ -833,10 +840,8 @@
             </section>
 
             <section class="pub-cta">
-                <div>
-                    <h2>${d.cta.title}</h2>
-                    <p>${d.cta.text}</p>
-                </div>
+                <h2>${d.cta.title}</h2>
+                <p>${d.cta.text}</p>
                 <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
