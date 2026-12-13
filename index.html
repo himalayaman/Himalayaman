@@ -113,28 +113,16 @@
             letter-spacing: 0.02em;
         }
         .lang-btn:hover { background: #d6a12f; color: #ffffff; }
-        .initial-tagline {
-            margin-top: 2rem;
-            font-size: 0.78rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: #a89a7f;
-            font-weight: 500;
-            position: relative;
-            z-index: 1;
-        }
 
         /* ---------- Subtle entrance animation ---------- */
         .initial-logo,
         .initial-brand,
-        .initial-lang,
-        .initial-tagline {
+        .initial-lang {
             animation: fadeUp 0.9s ease-out both;
         }
         .initial-logo { animation-delay: 0.05s; }
         .initial-brand { animation-delay: 0.20s; }
         .initial-lang { animation-delay: 0.35s; }
-        .initial-tagline { animation-delay: 0.50s; }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(14px); }
@@ -144,8 +132,7 @@
         @media (prefers-reduced-motion: reduce) {
             .initial-logo,
             .initial-brand,
-            .initial-lang,
-            .initial-tagline { animation: none; }
+            .initial-lang { animation: none; }
         }
 
         /* ---------- Header ---------- */
@@ -427,7 +414,6 @@
             .initial-brand .brand-divider { width: 40px; }
             .initial-lang { padding: 0.35rem; gap: 0.4rem; }
             .lang-btn { font-size: 1.05rem; padding: 0.5rem 1.2rem; min-width: 84px; }
-            .initial-tagline { font-size: 0.7rem; margin-top: 1.5rem; letter-spacing: 0.18em; }
 
             .hero h1 { font-size: 1.55rem; }
             .hero .lead { font-size: 0.96rem; }
@@ -457,7 +443,6 @@
         <button class="lang-btn" id="initialLangEn">English</button>
         <button class="lang-btn" id="initialLangNp">नेपाली</button>
     </div>
-    <p class="initial-tagline">A Law Company</p>
 </div>
 
 <!-- Main site -->
