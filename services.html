@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Services | Nepal Law Group</title>
-    <meta name="description" content="Services of Nepal Law Group — book and periodical publishing, legal research and documentation, and social-science research.">
+    <meta name="description" content="Services of Nepal Law Group — book and periodical publishing, legal research and documentation, and professional law practice support.">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -90,8 +90,8 @@
             color: #545454;
             transition: all 0.2s;
         }
-        .lang-switch button.active,
         .lang-switch button:hover { background: #d6a12f; color: #ffffff; }
+        #langSwitch button.active { display: none; }
 
         .hamburger {
             display: none;
@@ -111,7 +111,7 @@
             border-radius: 2px;
         }
 
-        /* ---------- Mobile menu ---------- */
+        /* ---------- Mobile menu (boxed tabs) ---------- */
         .mobile-menu {
             position: fixed;
             top: 0; left: 0;
@@ -122,6 +122,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
             visibility: hidden;
             opacity: 0;
             transition: visibility 0.2s, opacity 0.2s;
@@ -130,30 +131,44 @@
         .mobile-nav {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
-            text-align: center;
-            background: white;
-            padding: 2rem 2.5rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 340px;
+            background: #ffffff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.10);
             border: 1px solid #e9ecef;
         }
-        .mobile-nav a {
+        #mobileNav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        #mobileNav a {
+            display: block;
             color: #545454;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 500;
-            padding: 0.35rem 1rem;
-            transition: color 0.2s;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.2s;
         }
-        .mobile-nav a:hover,
-        .mobile-nav a.active { color: #d6a12f; }
+        #mobileNav a:hover,
+        #mobileNav a.active {
+            color: #b8891a;
+            border-color: #d6a12f;
+            background: #f8f6f0;
+        }
         .mobile-lang {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 0.8rem;
-            padding-top: 1rem;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
             border-top: 1px solid #e9ecef;
         }
         .mobile-lang button {
@@ -162,11 +177,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 60px;
             cursor: pointer;
             color: #545454;
+            min-width: 56px;
+            transition: all 0.2s;
         }
+        .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
         /* ---------- Page content ---------- */
@@ -191,8 +209,6 @@
             font-size: clamp(1.3rem, 2.3vw, 1.65rem);
             font-weight: 700;
             color: #3f3f3f;
-            border-left: 4px solid #d6a12f;
-            padding-left: 1rem;
             margin-bottom: 1.1rem;
         }
         .section > p { color: #3c3c3c; margin-bottom: 1.4rem; }
@@ -265,42 +281,6 @@
             background: #d6a12f;
         }
 
-        /* ---------- FAQ ---------- */
-        .faq { display: grid; gap: 0.7rem; }
-        .faq details {
-            border: 1px solid #e9ecef;
-            border-radius: 10px;
-            background: #ffffff;
-            overflow: hidden;
-        }
-        .faq details[open] { border-color: #d6a12f; }
-        .faq summary {
-            cursor: pointer;
-            padding: 1rem 1.2rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: #3f3f3f;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after {
-            content: "+";
-            font-size: 1.25rem;
-            font-weight: 400;
-            color: #d6a12f;
-            flex-shrink: 0;
-        }
-        .faq details[open] summary::after { content: "–"; }
-        .faq .faq-body {
-            padding: 0 1.2rem 1.1rem;
-            font-size: 0.92rem;
-            color: #5c5c5c;
-        }
-
         /* ---------- CTA ---------- */
         .cta-band {
             background: #f8f6f0;
@@ -364,7 +344,6 @@
             .hamburger { display: block; }
         }
         @media (max-width: 700px) {
-            .header-tools .lang-switch { display: none; }
             .footer-policy a { font-size: 0.85rem; }
         }
         @media (max-width: 480px) {
@@ -475,40 +454,15 @@
                         ]
                     },
                     {
-                        tag: "Research",
-                        title: "Social Science and Humanities Research",
-                        desc: "Research and experimental development in social sciences and humanities, including research documentation and knowledge dissemination.",
+                        tag: "Professional support",
+                        title: "Professional Law Practice Support",
+                        desc: "Support for legal practitioners and the wider legal fraternity — practice resources, professional documentation, and collaboration on professional development.",
                         points: [
-                            "Research design and methodology support",
-                            "Literature review and reference management",
-                            "Coordination of field-based research",
-                            "Report writing and documentation of findings"
+                            "Practice notes, reference materials, and professional documentation",
+                            "Editorial and publication support for chambers and practitioners",
+                            "Coordination of professional seminars and knowledge-sharing",
+                            "Support for collaboration across the Nepalese legal fraternity"
                         ]
-                    }
-                ]
-            },
-            faq: {
-                title: "Frequently Asked Questions",
-                items: [
-                    {
-                        q: "Is Nepal Law Group a law firm?",
-                        a: "No. Nepal Law Group is a private limited company registered under the Company Act, 2063. We provide publishing, legal research and documentation, and research services within our registered objectives. We do not provide legal representation or legal advice."
-                    },
-                    {
-                        q: "Can authors and institutions approach you for publishing projects?",
-                        a: "Yes. We work on publishing projects within our registered objectives. Please contact our office with a short description of your manuscript or project, and we will confirm whether it falls within our scope."
-                    },
-                    {
-                        q: "How are fees determined?",
-                        a: "Fees are agreed in writing before work begins and are based on the scope, timeline, and deliverables of the assignment. We do not begin chargeable work without a written scope note."
-                    },
-                    {
-                        q: "Do you need approvals for regulated activities?",
-                        a: "Yes. Where an activity requires a licence, permission, or approval under prevailing law, we undertake it only after obtaining the required approval, and we submit a copy of the approval to the Office of the Company Registrar within fifteen days of receipt."
-                    },
-                    {
-                        q: "How do I submit a research or publication proposal?",
-                        a: "Please use the contact form or write to our registered office. Include a brief summary, the expected output, and your timeline. We will respond with next steps."
                     }
                 ]
             },
@@ -568,40 +522,15 @@
                         ]
                     },
                     {
-                        tag: "अनुसन्धान",
-                        title: "सामाजिक विज्ञान तथा मानविकी अनुसन्धान",
-                        desc: "सामाजिक विज्ञान र मानविकी क्षेत्रमा अनुसन्धान तथा प्रयोगात्मक विकास, अनुसन्धान लेखाबुझ र ज्ञान प्रसार।",
+                        tag: "व्यावसायिक सहयोग",
+                        title: "व्यावसायिक कानून अभ्यास सहयोग",
+                        desc: "कानून व्यवसायी तथा व्यापक कानूनी समुदायका लागि सहयोग — अभ्यास सामग्री, व्यावसायिक लेखाबुझ, र व्यावसायिक विकासमा सहकार्य।",
                         points: [
-                            "अनुसन्धान ढाँचा तथा विधिसम्बन्धी सहयोग",
-                            "साहित्य समीक्षा तथा सन्दर्भ व्यवस्थापन",
-                            "क्षेत्रीय अनुसन्धानको समन्वय",
-                            "प्रतिवेदन लेखन तथा नतिजाको लेखाबुझ"
+                            "अभ्यास नोट, सन्दर्भ सामग्री तथा व्यावसायिक लेखाबुझ",
+                            "चेम्बर तथा पेशाविद्का लागि सम्पादन तथा प्रकाशन सहयोग",
+                            "व्यावसायिक गोष्ठी तथा ज्ञान आदानप्रदानको समन्वय",
+                            "नेपाली कानूनी समुदायभर सहकार्यमा सहयोग"
                         ]
-                    }
-                ]
-            },
-            faq: {
-                title: "बारम्बार सोधिने प्रश्नहरू",
-                items: [
-                    {
-                        q: "नेपाल ल ग्रुप कानून व्यवसायीको फर्म हो?",
-                        a: "होइन। नेपाल ल ग्रुप कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी हो। हामी दर्ता भएका उद्देश्यभित्र रही प्रकाशन, कानूनी अनुसन्धान तथा लेखाबुझ र अनुसन्धान सेवा प्रदान गर्दछौं। हामी कानूनी प्रतिनिधित्व वा कानूनी सल्लाह प्रदान गर्दैनौं।"
-                    },
-                    {
-                        q: "लेखक तथा संस्थाहरूले प्रकाशन परियोजनाका लागि सम्पर्क गर्न सक्छन्?",
-                        a: "सक्छन्। हामी दर्ता भएका उद्देश्यभित्र पर्ने प्रकाशन परियोजनामा काम गर्दछौं। आफ्नो पाण्डुलिपि वा परियोजनाको छोटो विवरणसहित हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्; त्यो हाम्रो कार्यक्षेत्रभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।"
-                    },
-                    {
-                        q: "शुल्क कसरी निर्धारण गरिन्छ?",
-                        a: "काम सुरु हुनुअघि शुल्क लिखित रूपमा तय गरिन्छ र त्यो कामको कार्यक्षेत्र, समयसीमा र उत्पादनमा आधारित हुन्छ। लिखित कार्यक्षेत्र नोटबिना हामी शुल्क लाग्ने काम सुरु गर्दैनौं।"
-                    },
-                    {
-                        q: "नियमन गरिएका क्रियाकलापका लागि अनुमति आवश्यक पर्छ?",
-                        a: "पर्छ। प्रचलित कानून बमोजिम इजाजत, अनुमति वा स्वीकृति आवश्यक पर्ने क्रियाकलाप आवश्यक अनुमति प्राप्त भएपछि मात्र सञ्चालन गरिन्छ र त्यस्तो अनुमतिको प्रतिलिपि प्राप्त भएको पन्ध्र दिनभित्र कम्पनी रजिष्ट्रारको कार्यालयमा पेश गरिन्छ।"
-                    },
-                    {
-                        q: "अनुसन्धान वा प्रकाशन प्रस्ताव कसरी पेश गर्ने?",
-                        a: "सम्पर्क फारम प्रयोग गर्नुहोस् वा हाम्रो रजिस्टर्ड कार्यालयमा लेख्नुहोस्। छोटो सारांश, अपेक्षित उत्पादन र तपाईंको समयसीमा समावेश गर्नुहोस्। हामी अर्को प्रक्रियासहित जवाफ दिनेछौं।"
                     }
                 ]
             },
@@ -655,7 +584,10 @@
         document.getElementById("navLinks").innerHTML = linkHtml;
         document.getElementById("mobileNav").innerHTML = linkHtml;
 
-        document.querySelectorAll("#langSwitch button, #mobileLang button").forEach(btn => {
+        document.querySelectorAll("#langSwitch button").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("#mobileLang button").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.lang === lang);
         });
     }
@@ -675,13 +607,6 @@
             `;
         }).join("");
 
-        const faq = d.faq.items.map(item => `
-            <details>
-                <summary>${item.q}</summary>
-                <div class="faq-body">${item.a}</div>
-            </details>
-        `).join("");
-
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
                 <h1>${d.head.title}</h1>
@@ -691,11 +616,6 @@
                 <h2>${d.services.title}</h2>
                 <p>${d.services.intro}</p>
                 <div class="services-grid">${cards}</div>
-            </section>
-
-            <section class="section">
-                <h2>${d.faq.title}</h2>
-                <div class="faq">${faq}</div>
             </section>
 
             <section class="cta-band">
