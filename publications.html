@@ -299,6 +299,7 @@
             padding: 0.15rem 0.5rem;
         }
 
+        /* ---------- Empty state: heading only ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -311,20 +312,8 @@
             font-size: 1.05rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin: 0 0 1.1rem;
+            margin: 0;
         }
-        .empty-state a {
-            display: inline-block;
-            background: #d6a12f;
-            color: #ffffff;
-            padding: 0.6rem 1.3rem;
-            text-decoration: none;
-            border-radius: 4px;
-            font-weight: 500;
-            font-size: 0.92rem;
-            transition: background 0.2s;
-        }
-        .empty-state a:hover { background: #b8891a; }
 
         /* ---------- Submission guidelines (dot bullets) ---------- */
         .guidelines {
@@ -375,29 +364,31 @@
         .rights-table tr:last-child th,
         .rights-table tr:last-child td { border-bottom: none; }
 
-        /* ---------- Note (plain rounded box, no bar) ---------- */
-        .note {
-            background: #f8f6f0;
-            padding: 1.1rem 1.3rem;
-            border-radius: 8px;
+        /* ---------- Note (plain text, no box) ---------- */
+        .plain-note {
             font-size: 0.92rem;
             color: #5c5c5c;
-            margin-top: 1.4rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0;
         }
-        .note p { margin-bottom: 0.6rem; }
-        .note p:last-child { margin-bottom: 0; }
 
-        /* ---------- Closing band (text only, left aligned) ---------- */
+        /* ---------- CTA with button ---------- */
         .pub-cta {
             background: #f8f6f0;
-            padding: 1.6rem 1.8rem;
+            padding: 1.8rem 2rem;
             border-radius: 10px;
             margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
             text-align: left;
         }
+        .pub-cta > div { min-width: 0; }
         .pub-cta h2 {
             font-family: 'Merriweather', serif;
-            font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
             font-weight: 700;
             color: #3f3f3f;
             margin-bottom: 0.35rem;
@@ -407,12 +398,19 @@
             margin: 0;
             font-size: 0.95rem;
         }
-        .pub-cta a {
-            color: #b8891a;
+        .btn {
+            display: inline-block;
+            background: #d6a12f;
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
             text-decoration: none;
-            border-bottom: 1px dotted #d6a12f;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-        .pub-cta a:hover { color: #d6a12f; }
+        .btn:hover { background: #b8891a; }
 
         /* ---------- Footer ---------- */
         .footer {
@@ -463,8 +461,9 @@
             .title-card { flex-direction: column; }
             .rights-table { font-size: 0.86rem; }
             .rights-table th { white-space: normal; }
-            .note { padding: 1rem 1.1rem; }
-            .pub-cta { padding: 1.3rem 1.2rem; }
+            .pub-cta { padding: 1.4rem 1.3rem; gap: 1rem; }
+            .pub-cta h2 { font-size: 1.05rem; }
+            .pub-cta p { font-size: 0.9rem; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -571,7 +570,6 @@
                 title: "Current and Forthcoming Titles",
                 intro: "Our catalogue is being developed. Titles currently in editorial preparation will be listed here as they reach publication.",
                 emptyTitle: "No titles published yet",
-                emptyBtn: "Register Your Interest",
                 titles: []
             },
 
@@ -609,7 +607,8 @@
 
             cta: {
                 title: "Have a manuscript or publishing idea?",
-                text: '<a href="contact.html">Contact us</a> with a short proposal and we will confirm whether it falls within our publishing programme.'
+                text: "Send us a short proposal and we will confirm whether it falls within our publishing programme.",
+                btn: "Submit a Proposal"
             },
 
             footer: {
@@ -660,7 +659,6 @@
                 title: "वर्तमान तथा आगामी प्रकाशनहरू",
                 intro: "हाम्रो प्रकाशन सूची निर्माणाधीन छ। सम्पादन तयारीमा रहेका शीर्षकहरू प्रकाशनमा आएपछि यहाँ सूचीबद्ध गरिनेछन्।",
                 emptyTitle: "अहिलेसम्म कुनै शीर्षक प्रकाशित भएको छैन",
-                emptyBtn: "रुचि दर्ता गर्नुहोस्",
                 titles: []
             },
 
@@ -698,7 +696,8 @@
 
             cta: {
                 title: "पाण्डुलिपि वा प्रकाशनको विचार छ?",
-                text: 'छोटो प्रस्तावसहित <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>, त्यो हाम्रो प्रकाशन कार्यक्रमभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।'
+                text: "छोटो प्रस्ताव पठाउनुहोस्, त्यो हाम्रो प्रकाशन कार्यक्रमभित्र पर्छ कि पर्दैन भनी हामी पुष्टि गर्नेछौं।",
+                btn: "प्रस्ताव पेश गर्नुहोस्"
             },
 
             footer: {
@@ -783,7 +782,6 @@
             catalogueHtml = `
                 <div class="empty-state">
                     <h3>${d.catalogue.emptyTitle}</h3>
-                    <a href="contact.html">${d.catalogue.emptyBtn}</a>
                 </div>
             `;
         }
@@ -817,7 +815,7 @@
                 <h2>${d.submissions.title}</h2>
                 <p>${d.submissions.intro}</p>
                 <ul class="guidelines">${submissionItems}</ul>
-                <div class="note"><p>${d.submissions.note}</p></div>
+                <p class="plain-note">${d.submissions.note}</p>
             </section>
 
             <section class="section">
@@ -831,12 +829,15 @@
             <section class="section">
                 <h2>${d.enquires.title}</h2>
                 <p>${d.enquires.intro}</p>
-                <div class="note"><p>${d.enquires.note}</p></div>
+                <p class="plain-note">${d.enquires.note}</p>
             </section>
 
             <section class="pub-cta">
-                <h2>${d.cta.title}</h2>
-                <p>${d.cta.text}</p>
+                <div>
+                    <h2>${d.cta.title}</h2>
+                    <p>${d.cta.text}</p>
+                </div>
+                <a href="contact.html" class="btn">${d.cta.btn}</a>
             </section>
         `;
     }
