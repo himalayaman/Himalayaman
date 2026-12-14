@@ -13,9 +13,9 @@
            the form note, and the success message all point to it.
         2. The form has no server backend — it opens the visitor's email application.
            See attachFormHandler() if you later add an endpoint.
-        3. The ward number in this page is 7. The MOA records Ward No. 2. If the
-           company has formally changed its registered office, the MOA should be
-           amended to match.
+        3. The registered office is at Ward No. 7. If the company has changed its
+           registered office from the address recorded at incorporation, the MOA and
+           AOA should be amended at the Office of the Company Registrar to match.
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -218,15 +218,16 @@
             margin-bottom: 0;
         }
 
-        .section { margin: 0 0 3rem; }
+        .section { margin: 2rem 0 3rem; }
 
-        /* Section-style heading used above the form */
+        /* Section-style heading used above the form
+           — increased bottom margin for more breathing room */
         .form-heading {
             font-family: 'Merriweather', serif;
             font-size: clamp(1.3rem, 2.3vw, 1.6rem);
             font-weight: 700;
             color: #3f3f3f;
-            margin-bottom: 2rem 0 0.8rem;
+            margin-bottom: 2rem;
         }
 
         /* ---------- Stacked layout: form above office box ---------- */
@@ -350,6 +351,10 @@
             cursor: pointer;
         }
 
+        /* Center the submit button */
+        .form-submit-wrap {
+            text-align: center;
+        }
         .btn {
             display: inline-block;
             background: #d6a12f;
@@ -549,7 +554,7 @@
                 messagePlaceholder: "Please describe your enquiry briefly.",
                 consent: "I agree that Nepal Law Group may use the details I have provided to respond to this enquiry.",
                 submit: "Send Message",
-                note: "This form opens your email application with the details already filled in. If it does not open, please write to us directly at contact@nepallawgroup.com. Please do not send confidential, privileged, or sensitive personal information through this form.",
+                note: "This form opens your email application with the details already filled in. If it does not open, please write to us directly at email address mentioned below. Please do not send confidential, privileged, or sensitive personal information through this form.",
                 errorRequired: "Please complete all fields marked with an asterisk (*) and confirm your consent.",
                 errorEmail: "Please enter a valid email address.",
                 success: "Thank you. Your email application should now be open with your message — please press send there. If it did not open, please write to contact@nepallawgroup.com.",
@@ -608,7 +613,7 @@
                 messagePlaceholder: "कृपया आफ्नो जिज्ञासा संक्षेपमा खुलाउनुहोस्।",
                 consent: "यस जिज्ञासाको जवाफ दिन नेपाल ल ग्रुपले मैले उपलब्ध गराएको विवरण प्रयोग गर्न सक्नेछ भनी म सहमत छु।",
                 submit: "सन्देश पठाउनुहोस्",
-                note: "यो फारमले तपाईंको इमेल एप्लिकेसनमा विवरण भरिएर खोल्छ। नखुलेमा कृपया सिधै contact@nepallawgroup.com मा इमेल गर्नुहोस्। यो फारममार्फत गोप्य, विशेषाधिकारप्राप्त वा संवेदनशील व्यक्तिगत जानकारी नपठाउनुहोस्।",
+                note: "यो फारमले तपाईंको इमेल एप्लिकेसनमा विवरण भरिएर खोल्छ। नखुलेमा कृपया तल उल्लेख गरिएको इमेल ठेगानामा सिधै इमेल गर्नुहोस्। यो फारममार्फत गोप्य, विशेषाधिकारप्राप्त वा संवेदनशील व्यक्तिगत जानकारी नपठाउनुहोस्।",
                 errorRequired: "कृपया तारा (*) चिह्न लागेका सबै फाँट भर्नुहोस् र सहमति जनाउनुहोस्।",
                 errorEmail: "कृपया मान्य इमेल ठेगाना प्रविष्ट गर्नुहोस्।",
                 success: "धन्यवाद। तपाईंको इमेल एप्लिकेसनमा सन्देश भरिएर खुल्नुपर्नेछ — कृपया त्यहाँबाट पठाउनुहोस्। नखुलेमा कृपया सिधै contact@nepallawgroup.com मा इमेल गर्नुहोस्।",
@@ -729,7 +734,9 @@
                             <label for="fieldConsent">${d.form.consent}</label>
                         </div>
 
-                        <button type="submit" class="btn">${d.form.submit}</button>
+                        <div class="form-submit-wrap">
+                            <button type="submit" class="btn">${d.form.submit}</button>
+                        </div>
 
                         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
