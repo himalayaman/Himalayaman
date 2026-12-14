@@ -202,7 +202,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -317,7 +317,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching other pages) ---------- */
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -353,6 +353,16 @@
     </style>
 </head>
 <body>
+
+<noscript>
+    <div style="max-width: 900px; margin: 0 auto; padding: 2rem 24px; background: #f8f6f0; border-left: 4px solid #d6a12f; margin-top: 1rem; margin-bottom: 1rem;">
+        <p style="margin: 0; color: #5c5c5c; font-family: 'Inter', sans-serif; font-size: 0.94rem;">
+            JavaScript is disabled in your browser. This page's content loads with JavaScript.
+            You can still contact us at <a href="mailto:contact@nepallawgroup.com" style="color: #b8891a;">contact@nepallawgroup.com</a>,
+            or visit the <a href="index.html" style="color: #b8891a;">home page</a>.
+        </p>
+    </div>
+</noscript>
 
 <header class="site-header">
     <div class="header-inner">
@@ -402,15 +412,14 @@
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
-<!-- Cookie consent -->
+<!-- Cookie notice -->
 <div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
     <p style="margin: 0;" id="cookieText">
-        We use cookies to improve your experience. By accepting, you agree to our
+        This site stores your language choice and this notice's dismissal in your browser. It sets no cookies. See our
         <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
     </p>
     <div style="display: inline-flex; gap: 0.8rem;">
-        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
-        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Got it</button>
     </div>
 </div>
 
@@ -436,7 +445,7 @@
                     <p><strong>In short:</strong> this website does not require you to create an account, does not use analytics or advertising cookies, and does not sell your personal information. The only personal information we receive is what you choose to send us by email or through the contact form. The site stores only your language preference and your cookie-consent choice, in your own browser.</p>
                 </div>
 
-                <p>This Privacy Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), handles personal information collected through <strong>nepallawgroup.com</strong> (referred to as “the Website”).</p>
+                <p>This Privacy Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 7, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), handles personal information collected through <strong>nepallawgroup.com</strong> (referred to as “the Website”).</p>
 
                 <h2>1. Scope</h2>
                 <p>This Policy applies to anyone who visits the Website or contacts us through it. It does not apply to:</p>
@@ -552,7 +561,7 @@
                     <li>object to processing based on legitimate interests; and</li>
                     <li>complain to the relevant authority if you consider that your privacy has been interfered with.</li>
                 </ul>
-                <p>To exercise any of these rights, please write to us using the contact details below. We aim to respond within 30 days. We may ask you to verify your identity before actioning a request.</p>
+                <p>To exercise any of these rights, please use the contact page. We aim to respond within 30 days. We may ask you to verify your identity before actioning a request.</p>
 
                 <h2>10. Children</h2>
                 <p>The Website is not directed at persons under the age of 18, and we do not knowingly collect personal information from them. If you believe a minor has provided us with personal information, please contact us and we will delete it.</p>
@@ -577,9 +586,8 @@
                 cookie: "Cookie Policy",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
-            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
-            cookieAccept: "Accept",
-            cookieReject: "Reject"
+            cookieText: 'This site stores your language choice and this notice\'s dismissal in your browser. It sets no cookies. See our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Got it"
         },
         np: {
             brand: "नेपाल ल ग्रुप",
@@ -600,7 +608,7 @@
                     <p><strong>संक्षेपमा:</strong> यस वेबसाइटमा खाता खोल्नु आवश्यक छैन, विश्लेषण वा विज्ञापन कुकीहरू प्रयोग गरिँदैन, र तपाईंको व्यक्तिगत जानकारी बिक्री गरिँदैन। हामीले प्राप्त गर्ने एक मात्र व्यक्तिगत जानकारी तपाईंले इमेल वा सम्पर्क फारममार्फत स्वेच्छाले पठाउनुभएको जानकारी हो। साइटले तपाईंको ब्राउजरमा भाषा प्राथमिकता र कुकी सहमतिको छनोट मात्र भण्डारण गर्दछ।</p>
                 </div>
 
-                <p>यो गोपनीयता नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.com</strong> वेबसाइटमार्फत सङ्कलन गरिने व्यक्तिगत जानकारी कसरी व्यवस्थापन गर्दछ भनी व्याख्या गर्दछ।</p>
+                <p>यो गोपनीयता नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. ७, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.com</strong> वेबसाइटमार्फत सङ्कलन गरिने व्यक्तिगत जानकारी कसरी व्यवस्थापन गर्दछ भनी व्याख्या गर्दछ।</p>
 
                 <h2>१. कार्यक्षेत्र</h2>
                 <p>यो नीति वेबसाइट भ्रमण गर्ने वा यसैमार्फत सम्पर्क गर्ने सबैमा लागू हुन्छ। तर देहायमा लागू हुँदैन:</p>
@@ -716,7 +724,7 @@
                     <li>वैध हितमा आधारित प्रशोधनमा आपत्ति जनाउन; र</li>
                     <li>तपाईंको गोपनीयतामा हस्तक्षेप भएको ठान्नुभएमा सम्बन्धित निकायमा उजुरी दिन।</li>
                 </ul>
-                <p>यीमध्ये कुनै अधिकार प्रयोग गर्न तलको सम्पर्क विवरणमार्फत हामीलाई लेख्नुहोस्। हामी ३० दिनभित्र जवाफ दिने लक्ष्य राख्छौं। अनुरोध कार्यान्वयन गर्नुअघि तपाईंको पहिचान प्रमाणित गर्न अनुरोध गर्न सक्छौं।</p>
+                <p>यीमध्ये कुनै अधिकार प्रयोग गर्न कृपया सम्पर्क पृष्ठ प्रयोग गर्नुहोस्। हामी ३० दिनभित्र जवाफ दिने लक्ष्य राख्छौं। अनुरोध कार्यान्वयन गर्नुअघि तपाईंको पहिचान प्रमाणित गर्न अनुरोध गर्न सक्छौं।</p>
 
                 <h2>१०. बालबालिका</h2>
                 <p>यो वेबसाइट १८ वर्ष मुनिका व्यक्तिहरूलाई लक्षित छैन र हामी जानाजानी तिनीहरूबाट व्यक्तिगत जानकारी सङ्कलन गर्दैनौं। कुनै बालबालिकाले हामीलाई व्यक्तिगत जानकारी दिएको तपाईंलाई थाहा भएमा कृपया सम्पर्क गर्नुहोस्, हामी त्यो मेटाउनेछौं।</p>
@@ -741,9 +749,8 @@
                 cookie: "कुकी नीति",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
-            cookieAccept: "स्वीकार",
-            cookieReject: "अस्वीकार"
+            cookieText: 'यस साइटले तपाईंको भाषा छनोट र यो सूचनाको अस्वीकृति तपाईंको ब्राउजरमा भण्डारण गर्दछ। यसले कुनै कुकी सेट गर्दैन। हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a> हेर्नुहोस्।',
+            cookieAccept: "बुझें"
         }
     };
 
@@ -754,7 +761,6 @@
     /* ---------------- Cookie consent ---------------- */
     const cookieBanner = document.getElementById('cookieConsentBanner');
     const acceptBtn = document.getElementById('acceptCookiesBtn');
-    const rejectBtn = document.getElementById('rejectCookiesBtn');
 
     if (!localStorage.getItem('cookieConsent')) {
         cookieBanner.style.display = 'flex';
@@ -762,11 +768,6 @@
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.style.display = 'none';
-    });
-
-    rejectBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'rejected');
         cookieBanner.style.display = 'none';
     });
 
@@ -803,7 +804,6 @@
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
         acceptBtn.innerText = d.cookieAccept;
-        rejectBtn.innerText = d.cookieReject;
     }
 
     function loadSite(lang) {
