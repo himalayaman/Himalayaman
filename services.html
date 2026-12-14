@@ -320,6 +320,16 @@
 </head>
 <body>
 
+<noscript>
+    <div style="max-width: 900px; margin: 0 auto; padding: 2rem 24px; background: #f8f6f0; border-left: 4px solid #d6a12f; margin-top: 1rem; margin-bottom: 1rem;">
+        <p style="margin: 0; color: #5c5c5c; font-family: 'Inter', sans-serif; font-size: 0.94rem;">
+            JavaScript is disabled in your browser. This page's content loads with JavaScript.
+            You can still contact us at <a href="mailto:contact@nepallawgroup.com" style="color: #b8891a;">contact@nepallawgroup.com</a>,
+            or visit the <a href="index.html" style="color: #b8891a;">home page</a>.
+        </p>
+    </div>
+</noscript>
+
 <header class="site-header">
     <div class="header-inner">
         <a href="index.html" class="logo-area" aria-label="Nepal Law Group — home">
@@ -363,15 +373,14 @@
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
-<!-- Cookie consent -->
+<!-- Cookie notice -->
 <div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
     <p style="margin: 0;" id="cookieText">
-        We use cookies to improve your experience. By accepting, you agree to our
+        This site stores your language choice and this notice's dismissal in your browser. It sets no cookies. See our
         <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
     </p>
     <div style="display: inline-flex; gap: 0.8rem;">
-        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
-        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Got it</button>
     </div>
 </div>
 
@@ -408,7 +417,7 @@
                     },
                     {
                         title: "Legal Research and Documentation",
-                        desc: "Structured legal research and documentation support for institutions, professionals, and publications. This is research and documentation support only, not legal advice.",
+                        desc: "Structured legal research and documentation support for institutions, professionals, and publications.",
                         points: [
                             "Legal research and comparative legal study",
                             "Statutory and case-law research and summarisation",
@@ -444,9 +453,8 @@
                 cookie: "Cookie Policy",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
-            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
-            cookieAccept: "Accept",
-            cookieReject: "Reject"
+            cookieText: 'This site stores your language choice and this notice\'s dismissal in your browser. It sets no cookies. See our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Got it"
         },
         np: {
             brand: "नेपाल ल ग्रुप",
@@ -478,7 +486,7 @@
                     },
                     {
                         title: "कानूनी अनुसन्धान तथा लेखाबुझ",
-                        desc: "संस्था, पेशाविद् तथा प्रकाशनका लागि व्यवस्थित कानूनी अनुसन्धान र लेखाबुझ सहयोग। यो अनुसन्धान तथा लेखाबुझ सहयोग मात्र हो, कानूनी सल्लाह होइन।",
+                        desc: "संस्था, पेशाविद् तथा प्रकाशनका लागि व्यवस्थित कानूनी अनुसन्धान र लेखाबुझ सहयोग।",
                         points: [
                             "कानूनी अनुसन्धान तथा तुलनात्मक कानूनी अध्ययन",
                             "कानून तथा नजिरको अनुसन्धान र सारांश तयारी",
@@ -514,9 +522,8 @@
                 cookie: "कुकी नीति",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
-            cookieAccept: "स्वीकार",
-            cookieReject: "अस्वीकार"
+            cookieText: 'यस साइटले तपाईंको भाषा छनोट र यो सूचनाको अस्वीकृति तपाईंको ब्राउजरमा भण्डारण गर्दछ। यसले कुनै कुकी सेट गर्दैन। हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a> हेर्नुहोस्।',
+            cookieAccept: "बुझें"
         }
     };
 
@@ -527,7 +534,6 @@
     /* ---------------- Cookie consent ---------------- */
     const cookieBanner = document.getElementById('cookieConsentBanner');
     const acceptBtn = document.getElementById('acceptCookiesBtn');
-    const rejectBtn = document.getElementById('rejectCookiesBtn');
 
     if (!localStorage.getItem('cookieConsent')) {
         cookieBanner.style.display = 'flex';
@@ -535,11 +541,6 @@
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.style.display = 'none';
-    });
-
-    rejectBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'rejected');
         cookieBanner.style.display = 'none';
     });
 
@@ -597,7 +598,6 @@
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
         acceptBtn.innerText = d.cookieAccept;
-        rejectBtn.innerText = d.cookieReject;
     }
 
     function loadSite(lang) {
