@@ -5,6 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nepal Law Group</title>
     <meta name="description" content="Nepal Law Group is a holding company for a group of law companies whose primary objectives are legal activities, working across publishing, legal research and documentation, professional law practice support, and legal engineering.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Nepal Law Group Private Limited",
+      "alternateName": "Nepal Law Group",
+      "url": "https://nepallawgroup.com",
+      "logo": "https://nepallawgroup.com/images/logo.png",
+      "description": "Nepal Law Group is a holding company for a group of law companies whose primary objectives are legal activities, working across publishing, legal research and documentation, professional law practice support, and legal engineering.",
+      "email": "contact@nepallawgroup.com",
+      "foundingDate": "2024",
+      "founder": {
+        "@type": "Person",
+        "name": "Anil Karki"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pokhara Metropolitan City, Ward No. 7",
+        "addressLocality": "Pokhara",
+        "addressRegion": "Gandaki Province",
+        "addressCountry": "NP"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Company Registration Number",
+        "value": "17366"
+      },
+      "sameAs": []
+    }
+    </script>
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -429,6 +459,22 @@
 </head>
 <body>
 
+<noscript>
+    <div style="max-width: 900px; margin: 0 auto; padding: 3rem 24px; text-align: center; font-family: 'Inter', sans-serif;">
+        <img src="/images/logo.png" alt="Nepal Law Group logo" style="height: 160px; width: auto; margin-bottom: 1rem;">
+        <h1 style="font-family: 'Merriweather', serif; font-size: 1.8rem; color: #3f3f3f; margin-bottom: 1rem;">Nepal Law Group</h1>
+        <p style="color: #5c5c5c; margin-bottom: 1.5rem;">This website uses JavaScript for navigation and language selection. Please enable JavaScript in your browser to view it fully.</p>
+        <p style="color: #5c5c5c; margin-bottom: 1.5rem;">You can still contact us at <a href="mailto:contact@nepallawgroup.com" style="color: #b8891a;">contact@nepallawgroup.com</a>.</p>
+        <p>
+            <a href="about.html" style="color: #b8891a; margin: 0 0.5rem;">About</a> ·
+            <a href="services.html" style="color: #b8891a; margin: 0 0.5rem;">Services</a> ·
+            <a href="publications.html" style="color: #b8891a; margin: 0 0.5rem;">Publication</a> ·
+            <a href="research.html" style="color: #b8891a; margin: 0 0.5rem;">Research</a> ·
+            <a href="contact.html" style="color: #b8891a; margin: 0 0.5rem;">Contact</a>
+        </p>
+    </div>
+</noscript>
+
 <!-- Initial language screen -->
 <div id="initialScreen" class="initial-hero">
     <div class="initial-logo">
@@ -491,15 +537,14 @@
     </footer>
 </div>
 
-<!-- Cookie consent -->
+<!-- Cookie notice -->
 <div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
     <p style="margin: 0;" id="cookieText">
-        We use cookies to improve your experience. By accepting, you agree to our
+        This site stores your language choice and this notice's dismissal in your browser. It sets no cookies. See our
         <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
     </p>
     <div style="display: inline-flex; gap: 0.8rem;">
-        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
-        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Got it</button>
     </div>
 </div>
 
@@ -532,9 +577,8 @@
                 cookie: "Cookie Policy",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
-            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
-            cookieAccept: "Accept",
-            cookieReject: "Reject"
+            cookieText: 'This site stores your language choice and this notice\'s dismissal in your browser. It sets no cookies. See our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Got it"
         },
         np: {
             brand: "नेपाल ल ग्रुप",
@@ -562,9 +606,8 @@
                 cookie: "कुकी नीति",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
-            cookieAccept: "स्वीकार",
-            cookieReject: "अस्वीकार"
+            cookieText: 'यस साइटले तपाईंको भाषा छनोट र यो सूचनाको अस्वीकृति तपाईंको ब्राउजरमा भण्डारण गर्दछ। यसले कुनै कुकी सेट गर्दैन। हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a> हेर्नुहोस्।',
+            cookieAccept: "बुझें"
         }
     };
 
@@ -575,7 +618,6 @@
     /* ---------------- Cookie consent ---------------- */
     const cookieBanner = document.getElementById('cookieConsentBanner');
     const acceptBtn = document.getElementById('acceptCookiesBtn');
-    const rejectBtn = document.getElementById('rejectCookiesBtn');
 
     if (!localStorage.getItem('cookieConsent')) {
         cookieBanner.style.display = 'flex';
@@ -583,11 +625,6 @@
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.style.display = 'none';
-    });
-
-    rejectBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'rejected');
         cookieBanner.style.display = 'none';
     });
 
@@ -638,7 +675,6 @@
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
         acceptBtn.innerText = d.cookieAccept;
-        rejectBtn.innerText = d.cookieReject;
     }
 
     function loadSite(lang) {
