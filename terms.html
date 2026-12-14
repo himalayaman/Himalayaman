@@ -197,7 +197,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -282,7 +282,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching other pages) ---------- */
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -316,6 +316,16 @@
     </style>
 </head>
 <body>
+
+<noscript>
+    <div style="max-width: 900px; margin: 0 auto; padding: 2rem 24px; background: #f8f6f0; border-left: 4px solid #d6a12f; margin-top: 1rem; margin-bottom: 1rem;">
+        <p style="margin: 0; color: #5c5c5c; font-family: 'Inter', sans-serif; font-size: 0.94rem;">
+            JavaScript is disabled in your browser. This page's content loads with JavaScript.
+            You can still contact us at <a href="mailto:contact@nepallawgroup.com" style="color: #b8891a;">contact@nepallawgroup.com</a>,
+            or visit the <a href="index.html" style="color: #b8891a;">home page</a>.
+        </p>
+    </div>
+</noscript>
 
 <header class="site-header">
     <div class="header-inner">
@@ -365,15 +375,14 @@
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
-<!-- Cookie consent -->
+<!-- Cookie notice -->
 <div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
     <p style="margin: 0;" id="cookieText">
-        We use cookies to improve your experience. By accepting, you agree to our
+        This site stores your language choice and this notice's dismissal in your browser. It sets no cookies. See our
         <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
     </p>
     <div style="display: inline-flex; gap: 0.8rem;">
-        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
-        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Got it</button>
     </div>
 </div>
 
@@ -396,7 +405,7 @@
             },
             htmlContent: `
                 <div class="callout">
-                    <p>These Terms of Use apply to the website of <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal.</p>
+                    <p>These Terms of Use apply to the website of <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 7, Kaski, Gandaki Province, Nepal.</p>
                 </div>
 
                 <h2>1. Acceptance of These Terms</h2>
@@ -406,11 +415,7 @@
                 <h2>2. About the Website</h2>
                 <p>This website provides general information about Nepal Law Group Private Limited, its registered objectives, activities, publications, and research. It also provides a channel for general enquiries, publication proposals, and research collaboration proposals.</p>
 
-                <h2>3. No Legal Advice; No Professional Relationship</h2>
-                <p>The content on this website is provided for general informational and educational purposes only. It does not constitute legal advice or a legal opinion on any specific matter, and it should not be relied upon as a substitute for advice from a qualified professional.</p>
-                <p>Contacting us through this website, by email, or by telephone does not create a client, advocate, or professional relationship. Any professional engagement with Nepal Law Group Private Limited exists only where it is confirmed in a separate written agreement and is subject to applicable law.</p>
-
-                <h2>4. Eligibility and Acceptable Use</h2>
+                <h2>3. Eligibility and Acceptable Use</h2>
                 <p>You represent that you are at least 18 years of age and have the legal capacity to enter into these Terms.</p>
                 <p>When using this website, you must not:</p>
                 <ul>
@@ -422,35 +427,35 @@
                     <li>use the website in any way that breaches applicable Nepali law.</li>
                 </ul>
 
-                <h2>5. Intellectual Property</h2>
+                <h2>4. Intellectual Property</h2>
                 <p>All content, materials, and design elements on this website — including text, layout, graphics, logos, and downloadable documents — are the property of Nepal Law Group Private Limited or its licensors and are protected under the Copyright Act, 2059 (2002) of Nepal and other applicable laws.</p>
                 <p>You may view, download, and print pages for personal, non-commercial use, provided you keep all copyright and other proprietary notices intact. Any other reproduction, distribution, modification, or republication requires our prior written permission.</p>
 
-                <h2>6. Publishing and Research Enquiries</h2>
+                <h2>5. Publishing and Research Enquiries</h2>
                 <p>Submitting a manuscript, a publication proposal, or a research proposal through this website does not create a publishing agreement, a research agreement, or any obligation on Nepal Law Group Private Limited to publish, fund, or otherwise act on the submission. Any such relationship exists only where it is set out in a separate written agreement signed by both parties.</p>
 
-                <h2>7. Accuracy of Information</h2>
+                <h2>6. Accuracy of Information</h2>
                 <p>We aim to keep the information on this website accurate and current. However, the website and its content are provided on an “as is” and “as available” basis, and we do not warrant that the content is complete, accurate, or up to date at all times. Information may change without notice.</p>
 
-                <h2>8. Limitation of Liability</h2>
+                <h2>7. Limitation of Liability</h2>
                 <p>To the fullest extent permitted by the laws of Nepal, Nepal Law Group Private Limited shall not be liable for any direct, indirect, incidental, special, or consequential loss or damage arising out of or in connection with your use of, or inability to use, this website or its content. Nothing in these Terms excludes or limits any liability that cannot lawfully be excluded or limited under applicable Nepali law.</p>
 
-                <h2>9. Third-Party Links</h2>
+                <h2>8. Third-Party Links</h2>
                 <p>This website may contain links to external websites that we do not own or control. Those links are provided for convenience only, and we are not responsible for the content, accuracy, or privacy practices of any external site.</p>
 
-                <h2>10. Privacy and Cookies</h2>
+                <h2>9. Privacy and Cookies</h2>
                 <p>Personal information submitted through this website is handled in accordance with our <a href="privacy.html">Privacy Policy</a>. Our use of cookies is described in our <a href="cookie.html">Cookie Policy</a>. Both documents form part of these Terms of Use.</p>
 
-                <h2>11. Governing Law and Jurisdiction</h2>
+                <h2>10. Governing Law and Jurisdiction</h2>
                 <p>These Terms of Use are governed by and construed in accordance with the laws of Nepal. Subject to any mandatory provisions of Nepali law, any dispute arising out of or in connection with these Terms or your use of this website shall be subject to the jurisdiction of the courts of Kaski District, Nepal, being the district in which the company’s registered office is located.</p>
 
-                <h2>12. Changes and Termination</h2>
+                <h2>11. Changes and Termination</h2>
                 <p>We may modify, suspend, or discontinue any part of this website at any time without prior notice. We may also restrict or terminate your access to the website if we consider, in our reasonable opinion, that you have breached these Terms.</p>
 
-                <h2>13. General</h2>
+                <h2>12. General</h2>
                 <p>If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect. These Terms, together with our Privacy Policy and Cookie Policy, constitute the entire agreement between you and Nepal Law Group Private Limited regarding your use of this website. Our failure to enforce any right under these Terms is not a waiver of that right.</p>
 
-                <h2>14. Contact</h2>
+                <h2>13. Contact</h2>
                 <p>For questions about these Terms of Use, or to give us notice in relation to them, <a href="contact.html">contact us</a>.</p>
 
                 <p class="updated">These Terms of Use were last updated on 13 December 2026.</p>
@@ -461,9 +466,8 @@
                 cookie: "Cookie Policy",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
-            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
-            cookieAccept: "Accept",
-            cookieReject: "Reject"
+            cookieText: 'This site stores your language choice and this notice\'s dismissal in your browser. It sets no cookies. See our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Got it"
         },
         np: {
             brand: "नेपाल ल ग्रुप",
@@ -481,7 +485,7 @@
             },
             htmlContent: `
                 <div class="callout">
-                    <p>यी प्रयोगका सर्तहरू <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong>को वेबसाइटमा लागू हुन्छन्। यो कम्पनी कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६) हो, जसको रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपालमा रहेको छ।</p>
+                    <p>यी प्रयोगका सर्तहरू <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong>को वेबसाइटमा लागू हुन्छन्। यो कम्पनी कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६) हो, जसको रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. ७, कास्की, गण्डकी प्रदेश, नेपालमा रहेको छ।</p>
                 </div>
 
                 <h2>१. सर्तहरूको स्वीकारोक्ति</h2>
@@ -491,11 +495,7 @@
                 <h2>२. वेबसाइटको बारेमा</h2>
                 <p>यो वेबसाइटले नेपाल ल ग्रुप प्राइभेट लिमिटेड, यसका दर्ता भएका उद्देश्यहरू, क्रियाकलापहरू, प्रकाशनहरू र अनुसन्धानका बारेमा सामान्य जानकारी प्रदान गर्दछ। साथै सामान्य जिज्ञासा, प्रकाशन प्रस्ताव तथा अनुसन्धान सहकार्य प्रस्तावका लागि माध्यम पनि प्रदान गर्दछ।</p>
 
-                <h2>३. कानूनी सल्लाह होइन; व्यावसायिक सम्बन्ध सिर्जना हुँदैन</h2>
-                <p>यस वेबसाइटको सामग्री सामान्य सूचनात्मक तथा शैक्षिक प्रयोजनका लागि मात्र प्रदान गरिएको हो। यो कुनै पनि विशिष्ट विषयमा कानूनी सल्लाह वा कानूनी राय होइन र योग्य पेशाविद्बाट प्राप्त सल्लाहको विकल्पका रूपमा भर पर्नु हुँदैन।</p>
-                <p>यस वेबसाइट, इमेल वा फोनमार्फत सम्पर्क गर्नुबाट ग्राहक, अधिवक्ता वा व्यावसायिक सम्बन्ध सिर्जना हुँदैन। नेपाल ल ग्रुप प्राइभेट लिमिटेडसँगको कुनै पनि व्यावसायिक कार्यसम्बन्ध छुट्टै लिखित सम्झौतामा पुष्टि भएको र प्रचलित कानूनको अधीनमा रहेको अवस्थामा मात्र कायम हुन्छ।</p>
-
-                <h2>४. योग्यता तथा स्वीकार्य प्रयोग</h2>
+                <h2>३. योग्यता तथा स्वीकार्य प्रयोग</h2>
                 <p>तपाईं कम्तीमा १८ वर्ष उमेर पुगेको र यी सर्तहरूमा प्रवेश गर्न कानूनी क्षमता भएको व्यक्ति हुनुहुन्छ भनी तपाईंले प्रतिनिधित्व गर्नुहुन्छ।</p>
                 <p>यस वेबसाइटको प्रयोग गर्दा तपाईंले देहायका काम गर्नु हुँदैन:</p>
                 <ul>
@@ -507,35 +507,35 @@
                     <li>प्रचलित नेपाली कानूनको उल्लङ्घन हुने कुनै पनि कामका लागि वेबसाइट प्रयोग गर्ने।</li>
                 </ul>
 
-                <h2>५. बौद्धिक सम्पत्ति</h2>
+                <h2>४. बौद्धिक सम्पत्ति</h2>
                 <p>यस वेबसाइटका सम्पूर्ण सामग्री, सामग्रीहरू तथा डिजाइनका तत्वहरू — पाठ, लेआउट, ग्राफिक्स, लोगो तथा डाउनलोडयोग्य कागजातहरूसमेत — नेपाल ल ग्रुप प्राइभेट लिमिटेड वा यसका इजाजतदाताको सम्पत्ति हुन् र कपीराइट ऐन, २०५९ (सन् २००२) तथा अन्य प्रचलित कानूनद्वारा संरक्षित छन्।</p>
                 <p>तपाईंले व्यक्तिगत, गैर-व्यावसायिक प्रयोगका लागि पृष्ठहरू हेर्न, डाउनलोड गर्न वा छाप्न सक्नुहुन्छ, तर सबै कपीराइट तथा स्वामित्वसम्बन्धी सूचनाहरू यथावत् राख्नुपर्नेछ। अन्य कुनै पनि पुनःउत्पादन, वितरण, परिमार्जन वा पुनःप्रकाशनका लागि हाम्रो पूर्व लिखित अनुमति आवश्यक छ।</p>
 
-                <h2>६. प्रकाशन तथा अनुसन्धान जिज्ञासा</h2>
+                <h2>५. प्रकाशन तथा अनुसन्धान जिज्ञासा</h2>
                 <p>यस वेबसाइटमार्फत पाण्डुलिपि, प्रकाशन प्रस्ताव वा अनुसन्धान प्रस्ताव पेश गर्नुबाट प्रकाशन सम्झौता, अनुसन्धान सम्झौता वा नेपाल ल ग्रुप प्राइभेट लिमिटेडले त्यस्तो प्रस्ताव प्रकाशित, वित्तीय सहयोग वा अन्य कुनै कार्य गर्नुपर्ने दायित्व सिर्जना हुँदैन। त्यस्तो सम्बन्ध दुवै पक्षले हस्ताक्षर गरेको छुट्टै लिखित सम्झौतामा उल्लेख भएको अवस्थामा मात्र कायम हुन्छ।</p>
 
-                <h2>७. जानकारीको शुद्धता</h2>
+                <h2>६. जानकारीको शुद्धता</h2>
                 <p>यस वेबसाइटको जानकारी शुद्ध र अद्यावधिक राख्न हामी प्रयास गर्दछौं। तथापि, वेबसाइट र यसको सामग्री “जस्तो छ” र “जस्तो उपलब्ध छ” का आधारमा प्रदान गरिएको छ र सामग्री सधैं पूर्ण, शुद्ध वा अद्यावधिक छ भन्ने हामी वारेन्टी गर्दैनौं। जानकारी पूर्वसूचनाबिना परिवर्तन हुन सक्छ।</p>
 
-                <h2>८. दायित्वको सीमा</h2>
+                <h2>७. दायित्वको सीमा</h2>
                 <p>नेपालको कानूनले अनुमति दिएको अधिकतम सीमासम्म, यस वेबसाइट वा यसको सामग्रीको प्रयोग वा प्रयोग गर्न नसक्दाबाट उत्पन्न हुने कुनै पनि प्रत्यक्ष, अप्रत्यक्ष, आकस्मिक, विशेष वा परिणामस्वरूप हुने हानि वा क्षतिका लागि नेपाल ल ग्रुप प्राइभेट लिमिटेड उत्तरदायी हुनेछैन। प्रचलित नेपाली कानून बमोजिम कानूनी रूपमा बहिष्कृत वा सीमित गर्न नहुने कुनै पनि दायित्व यी सर्तहरूले बहिष्कृत वा सीमित गर्दैन।</p>
 
-                <h2>९. तेस्रो पक्षका लिङ्कहरू</h2>
+                <h2>८. तेस्रो पक्षका लिङ्कहरू</h2>
                 <p>यस वेबसाइटमा हाम्रो स्वामित्व वा नियन्त्रणमा नभएका बाह्य वेबसाइटहरूका लिङ्कहरू हुन सक्छन्। ती लिङ्कहरू सुविधाका लागि मात्र प्रदान गरिएका हुन् र बाह्य साइटको सामग्री, शुद्धता वा गोपनीयता अभ्यासका लागि हामी जिम्मेवार छैनौं।</p>
 
-                <h2>१०. गोपनीयता तथा कुकीहरू</h2>
+                <h2>९. गोपनीयता तथा कुकीहरू</h2>
                 <p>यस वेबसाइटमार्फत पेश गरिएको व्यक्तिगत जानकारी हाम्रो <a href="privacy.html">गोपनीयता नीति</a> बमोजिम व्यवस्थापन गरिन्छ। कुकीहरूको प्रयोग हाम्रो <a href="cookie.html">कुकी नीति</a>मा वर्णन गरिएको छ। दुवै कागजात यी प्रयोगका सर्तहरूको अंग हुन्।</p>
 
-                <h2>११. शासक कानून तथा अधिकार क्षेत्र</h2>
+                <h2>१०. शासक कानून तथा अधिकार क्षेत्र</h2>
                 <p>यी प्रयोगका सर्तहरू नेपालको कानूनद्वारा शासित र व्याख्या गरिनेछन्। नेपाली कानूनका अनिवार्य प्रावधानहरूको अधीनमा रही, यी सर्तहरू वा यस वेबसाइटको प्रयोगबाट उत्पन्न हुने कुनै पनि विवाद कास्की जिल्ला, नेपालका अदालतहरूको अधिकार क्षेत्रमा पर्नेछ, जुन कम्पनीको रजिस्टर्ड कार्यालय रहेको जिल्ला हो।</p>
 
-                <h2>१२. परिवर्तन तथा समाप्ति</h2>
+                <h2>११. परिवर्तन तथा समाप्ति</h2>
                 <p>हामी पूर्वसूचनाबिना यस वेबसाइटको कुनै पनि भाग परिमार्जन, स्थगन वा बन्द गर्न सक्छौं। तपाईंले यी सर्तहरूको उल्लङ्घन गर्नुभएको हाम्रो उचित रायमा देखिएमा तपाईंको पहुँच प्रतिबन्धित वा समाप्त गर्न सक्छौं।</p>
 
-                <h2>१३. विविध</h2>
+                <h2>१२. विविध</h2>
                 <p>यी सर्तहरूको कुनै प्रावधान अमान्य वा लागू गर्न नसकिने ठहरिएमा बाँकी प्रावधानहरू पूर्ण रूपमा प्रभावकारी रहनेछन्। यी सर्तहरू, हाम्रो गोपनीयता नीति र कुकी नीतिसमेत, यस वेबसाइटको तपाईंको प्रयोगसम्बन्धमा तपाईं र नेपाल ल ग्रुप प्राइभेट लिमिटेडबीचको सम्पूर्ण सम्झौता गठन गर्दछन्। यी सर्तहरूअन्तर्गत कुनै अधिकार प्रयोग नगर्नु त्यस्तो अधिकारको त्याग मानिने छैन।</p>
 
-                <h2>१४. सम्पर्क</h2>
+                <h2>१३. सम्पर्क</h2>
                 <p>यी प्रयोगका सर्तहरूबारे प्रश्न वा सूचनाका लागि कृपया <a href="contact.html">हामीलाई सम्पर्क गर्नुहोस्</a>।</p>
 
                 <p class="updated">यी प्रयोगका सर्तहरू अन्तिम पटक २०८३ मंसिर २७ मा अद्यावधिक गरिएका हुन्।</p>
@@ -546,9 +546,8 @@
                 cookie: "कुकी नीति",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
-            cookieAccept: "स्वीकार",
-            cookieReject: "अस्वीकार"
+            cookieText: 'यस साइटले तपाईंको भाषा छनोट र यो सूचनाको अस्वीकृति तपाईंको ब्राउजरमा भण्डारण गर्दछ। यसले कुनै कुकी सेट गर्दैन। हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a> हेर्नुहोस्।',
+            cookieAccept: "बुझें"
         }
     };
 
@@ -559,7 +558,6 @@
     /* ---------------- Cookie consent ---------------- */
     const cookieBanner = document.getElementById('cookieConsentBanner');
     const acceptBtn = document.getElementById('acceptCookiesBtn');
-    const rejectBtn = document.getElementById('rejectCookiesBtn');
 
     if (!localStorage.getItem('cookieConsent')) {
         cookieBanner.style.display = 'flex';
@@ -567,11 +565,6 @@
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.style.display = 'none';
-    });
-
-    rejectBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'rejected');
         cookieBanner.style.display = 'none';
     });
 
@@ -608,7 +601,6 @@
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
         acceptBtn.innerText = d.cookieAccept;
-        rejectBtn.innerText = d.cookieReject;
     }
 
     function loadSite(lang) {
