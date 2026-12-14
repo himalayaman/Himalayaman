@@ -202,7 +202,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index and other pages) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -220,7 +220,16 @@
 
         .section { margin: 2rem 0 3rem; }
 
-        /* ---------- Stacked contact layout: office above form ---------- */
+        /* Section-style heading used above the form */
+        .form-heading {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+            font-weight: 700;
+            color: #3f3f3f;
+            margin-bottom: 1rem;
+        }
+
+        /* ---------- Stacked layout: form above office box ---------- */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -234,8 +243,7 @@
             border-radius: 10px;
             padding: 1.5rem;
         }
-        .contact-card h3,
-        .form-card h3 {
+        .contact-card h3 {
             font-family: 'Merriweather', serif;
             font-size: 1.05rem;
             font-weight: 700;
@@ -340,12 +348,6 @@
             color: #5c5c5c;
             line-height: 1.55;
             cursor: pointer;
-        }
-
-        /* Submit button centred */
-        .form-submit {
-            text-align: center;
-            margin-top: 0.2rem;
         }
 
         .btn {
@@ -690,17 +692,12 @@
                 <h1>${d.head.title}</h1>
             </header>
 
+            <h2 class="form-heading">${d.form.title}</h2>
+
             <section class="section">
                 <div class="contact-grid">
 
-                    <div class="contact-card">
-                        <h3>${d.office.title}</h3>
-                        <ul class="contact-list">${officeItems}</ul>
-                    </div>
-
                     <form class="form-card" id="contactForm" novalidate>
-                        <h3>${d.form.title}</h3>
-
                         <div class="form-row">
                             <label for="fieldName">${d.form.name} <span class="req">*</span></label>
                             <input type="text" id="fieldName" name="name" autocomplete="name">
@@ -732,14 +729,17 @@
                             <label for="fieldConsent">${d.form.consent}</label>
                         </div>
 
-                        <div class="form-submit">
-                            <button type="submit" class="btn">${d.form.submit}</button>
-                        </div>
+                        <button type="submit" class="btn">${d.form.submit}</button>
 
                         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
                         <p class="form-note">${d.form.note}</p>
                     </form>
+
+                    <div class="contact-card">
+                        <h3>${d.office.title}</h3>
+                        <ul class="contact-list">${officeItems}</ul>
+                    </div>
 
                 </div>
             </section>
