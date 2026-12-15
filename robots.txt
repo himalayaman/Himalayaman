@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://nepallawgroup.org/sitemap.xml
+
+Sitemap: https://nepallawgroup.com/sitemap.xml
