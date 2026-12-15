@@ -208,7 +208,7 @@
             margin-bottom: 0;
         }
 
-        .section { margin: 2rem 0; }
+        .section { margin: 2.5rem 0; }
         .section h2 {
             font-family: 'Merriweather', serif;
             font-size: clamp(1.3rem, 2.3vw, 1.6rem);
@@ -299,7 +299,7 @@
             padding: 0.15rem 0.5rem;
         }
 
-        /* ---------- Empty state (heading only) ---------- */
+        /* ---------- Empty state (heading + button) ---------- */
         .empty-state {
             text-align: center;
             background: #f8f6f0;
@@ -312,10 +312,26 @@
             font-size: 1.05rem;
             font-weight: 700;
             color: #3f3f3f;
-            margin: 0;
+            margin: 0 0 1.1rem;
         }
 
-        /* ---------- Submission guidelines (dot bullets) ---------- */
+        /* ---------- Mailing list (iframe) ---------- */
+        .mailing-iframe {
+            width: 100%;
+            max-width: 520px;
+            height: 420px;
+            border: 0;
+            display: block;
+            background: #ffffff;
+        }
+        .mailing-fallback {
+            font-size: 0.82rem;
+            color: #8a8478;
+            margin-top: 0.8rem;
+            line-height: 1.6;
+        }
+
+        /* ---------- Dot-bullet lists (guidelines + rights) ---------- */
         .guidelines {
             list-style: none;
             margin: 0;
@@ -340,11 +356,6 @@
             border-radius: 50%;
             background: #d6a12f;
         }
-
-        /* ---------- Rights as plain text ---------- */
-        .rights-list p { margin-bottom: 0.9rem; }
-        .rights-list p:last-child { margin-bottom: 0; }
-        .rights-list p strong { color: #3f3f3f; font-weight: 600; }
 
         /* ---------- Plain italic notes ---------- */
         .plain-note {
@@ -440,6 +451,7 @@
             .main-content { padding: 2rem 20px 2.5rem; }
             .title-card { flex-direction: column; }
             .pub-cta { padding: 1.8rem 1.3rem; }
+            .mailing-iframe { height: 460px; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -525,11 +537,24 @@
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
                 { label: "Publication", href: "publications.html", active: true },
-                { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
             head: {
                 title: "Publications"
+            },
+
+            catalogue: {
+                title: "Current and Forthcoming Titles",
+                intro: "Our catalogue is being developed. Titles currently in editorial preparation will be listed here as they reach publication.",
+                emptyTitle: "No titles published yet",
+                emptyBtn: "Join our mailing list",
+                titles: []
+            },
+
+            mailing: {
+                title: "Join our mailing list",
+                intro: "We will send occasional updates about new publications, research, and events. You can unsubscribe at any time.",
+                fallback: "If the form above does not load, please write to contact@nepallawgroup.com to be added to the mailing list."
             },
 
             categories: {
@@ -551,13 +576,6 @@
                 ]
             },
 
-            catalogue: {
-                title: "Current and Forthcoming Titles",
-                intro: "Our catalogue is being developed. Titles currently in editorial preparation will be listed here as they reach publication.",
-                emptyTitle: "No titles published yet",
-                titles: []
-            },
-
             submissions: {
                 title: "Submission Guidelines for Authors",
                 intro: "We welcome proposals from authors, editors, and institutions. To help us assess your work efficiently, please send the following:",
@@ -576,11 +594,11 @@
                 title: "Rights, Permissions, and Author Copies",
                 intro: "We aim for transparent terms. The following summarises how we handle rights and author copies; the specific terms for any title are set out in a written agreement.",
                 items: [
-                    ["Copyright", "Copyright remains with the author unless a separate written agreement states otherwise."],
-                    ["Publishing rights", "The licence granted to the publisher, its duration, and the territory covered are set out in writing before editing begins."],
-                    ["Third-party material", "The author is responsible for obtaining and clearing permissions for third-party text, images, and tables."],
-                    ["Author copies", "The number of complimentary author copies and the author discount on additional copies are agreed in writing for each title."],
-                    ["Electronic publication", "Whether and how the title is made available electronically is agreed in writing before publication."]
+                    "Copyright remains with the author unless a separate written agreement states otherwise.",
+                    "The publishing rights and licence granted to the publisher, its duration, and the territory covered are set out in writing before editing begins.",
+                    "The author is responsible for obtaining and clearing permissions for third-party text, images, and tables.",
+                    "The number of complimentary author copies and the author discount on additional copies are agreed in writing for each title.",
+                    "Whether and how the title is made available electronically is agreed in writing before publication."
                 ]
             },
 
@@ -613,11 +631,24 @@
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
                 { label: "प्रकाशन", href: "publications.html", active: true },
-                { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             head: {
                 title: "प्रकाशनहरू"
+            },
+
+            catalogue: {
+                title: "वर्तमान तथा आगामी प्रकाशनहरू",
+                intro: "हाम्रो प्रकाशन सूची निर्माणाधीन छ। सम्पादन तयारीमा रहेका शीर्षकहरू प्रकाशनमा आएपछि यहाँ सूचीबद्ध गरिनेछन्।",
+                emptyTitle: "अहिलेसम्म कुनै शीर्षक प्रकाशित भएको छैन",
+                emptyBtn: "हाम्रो मेलिङ सूचीमा सामेल हुनुहोस्",
+                titles: []
+            },
+
+            mailing: {
+                title: "हाम्रो मेलिङ सूचीमा सामेल हुनुहोस्",
+                intro: "हामी नयाँ प्रकाशन, अनुसन्धान तथा कार्यक्रमका बारेमा समय–समयमा जानकारी पठाउनेछौं। तपाईं कुनै पनि बेला सदस्यता रद्द गर्न सक्नुहुन्छ।",
+                fallback: "माथिको फारम लोड नभएमा, कृपया मेलिङ सूचीमा सामेल हुन contact@nepallawgroup.com मा इमेल गर्नुहोस्।"
             },
 
             categories: {
@@ -639,13 +670,6 @@
                 ]
             },
 
-            catalogue: {
-                title: "वर्तमान तथा आगामी प्रकाशनहरू",
-                intro: "हाम्रो प्रकाशन सूची निर्माणाधीन छ। सम्पादन तयारीमा रहेका शीर्षकहरू प्रकाशनमा आएपछि यहाँ सूचीबद्ध गरिनेछन्।",
-                emptyTitle: "अहिलेसम्म कुनै शीर्षक प्रकाशित भएको छैन",
-                titles: []
-            },
-
             submissions: {
                 title: "लेखकहरूका लागि पेश गर्ने मार्गदर्शन",
                 intro: "हामी लेखक, सम्पादक तथा संस्थाहरूबाट प्रस्ताव स्वागत गर्दछौं। तपाईंको कामको प्रभावकारी मूल्याङ्कनका लागि कृपया देहायका कुराहरू पठाउनुहोस्:",
@@ -664,11 +688,11 @@
                 title: "अधिकार, अनुमति तथा लेखक प्रतिलिपि",
                 intro: "हामी पारदर्शी सर्तहरूको अपेक्षा गर्दछौं। देहायमा अधिकार र लेखक प्रतिलिपिसम्बन्धी व्यवस्था संक्षेपमा प्रस्तुत गरिएको छ; कुनै पनि शीर्षकका लागि विशिष्ट सर्तहरू लिखित सम्झौतामा उल्लेख गरिन्छ।",
                 items: [
-                    ["प्रतिलिपि अधिकार", "छुट्टै लिखित सम्झौतामा अन्यथा उल्लेख नभएसम्म प्रतिलिपि अधिकार लेखकसँगै रहन्छ।"],
-                    ["प्रकाशन अधिकार", "प्रकाशकलाई दिइने इजाजत, त्यसको अवधि र क्षेत्र सम्पादन सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।"],
-                    ["तेस्रो पक्षका सामग्री", "तेस्रो पक्षका पाठ, तस्बिर तथा तालिकाका लागि अनुमति प्राप्त गर्ने जिम्मेवारी लेखकको हुन्छ।"],
-                    ["लेखक प्रतिलिपि", "निःशुल्क लेखक प्रतिलिपिको संख्या र थप प्रतिलिपिमा लेखक छुट प्रत्येक शीर्षकका लागि लिखित रूपमा तय गरिन्छ।"],
-                    ["विद्युतीय प्रकाशन", "शीर्षक विद्युतीय रूपमा उपलब्ध गराइने वा नगरिने र कसरी गराइने भन्ने प्रकाशनअघि लिखित रूपमा तय गरिन्छ।"]
+                    "छुट्टै लिखित सम्झौतामा अन्यथा उल्लेख नभएसम्म प्रतिलिपि अधिकार लेखकसँगै रहन्छ।",
+                    "प्रकाशकलाई दिइने प्रकाशन अधिकार र इजाजत, त्यसको अवधि र क्षेत्र सम्पादन सुरु हुनुअघि लिखित रूपमा तय गरिन्छ।",
+                    "तेस्रो पक्षका पाठ, तस्बिर तथा तालिकाका लागि अनुमति प्राप्त गर्ने जिम्मेवारी लेखकको हुन्छ।",
+                    "निःशुल्क लेखक प्रतिलिपिको संख्या र थप प्रतिलिपिमा लेखक छुट प्रत्येक शीर्षकका लागि लिखित रूपमा तय गरिन्छ।",
+                    "शीर्षक विद्युतीय रूपमा उपलब्ध गराइने वा नगरिने र कसरी गराइने भन्ने प्रकाशनअघि लिखित रूपमा तय गरिन्छ।"
                 ]
             },
 
@@ -733,15 +757,7 @@
     function buildMain(lang) {
         const d = content[lang];
 
-        /* ---- Categories as plain text ---- */
-        const categories = d.categories.items.map(c => `
-            <div class="category-item">
-                <h3>${c.title}</h3>
-                <p>${c.desc}</p>
-            </div>
-        `).join("");
-
-        /* ---- Catalogue: title cards, or heading-only empty state ---- */
+        /* ---- Catalogue: title cards, or heading + button empty state ---- */
         let catalogueHtml;
         if (d.catalogue.titles && d.catalogue.titles.length > 0) {
             catalogueHtml = `<div class="catalogue">` + d.catalogue.titles.map(t => `
@@ -759,17 +775,24 @@
             catalogueHtml = `
                 <div class="empty-state">
                     <h3>${d.catalogue.emptyTitle}</h3>
+                    <a href="#mailing-list" class="btn">${d.catalogue.emptyBtn}</a>
                 </div>
             `;
         }
 
+        /* ---- Categories as plain text ---- */
+        const categories = d.categories.items.map(c => `
+            <div class="category-item">
+                <h3>${c.title}</h3>
+                <p>${c.desc}</p>
+            </div>
+        `).join("");
+
         /* ---- Submission guidelines ---- */
         const submissionItems = d.submissions.items.map(i => `<li>${i}</li>`).join("");
 
-        /* ---- Rights as plain text: bold lead-in + description ---- */
-        const rightsItems = d.rights.items.map(([k, v]) =>
-            `<p><strong>${k}.</strong> ${v}</p>`
-        ).join("");
+        /* ---- Rights as dot bullets ---- */
+        const rightsItems = d.rights.items.map(i => `<li>${i}</li>`).join("");
 
         document.getElementById("mainContent").innerHTML = `
             <header class="page-head">
@@ -777,15 +800,27 @@
             </header>
 
             <section class="section">
-                <h2>${d.categories.title}</h2>
-                <p>${d.categories.intro}</p>
-                ${categories}
-            </section>
-
-            <section class="section">
                 <h2>${d.catalogue.title}</h2>
                 <p>${d.catalogue.intro}</p>
                 ${catalogueHtml}
+            </section>
+
+            <section class="section" id="mailing-list">
+                <h2>${d.mailing.title}</h2>
+                <p>${d.mailing.intro}</p>
+                <iframe
+                    src="https://buttondown.com/YOUR-BUTTONDOWN-USERNAME?as_embed=true"
+                    title="Subscribe to the Nepal Law Group mailing list"
+                    class="mailing-iframe"
+                    loading="lazy">
+                </iframe>
+                <p class="mailing-fallback">${d.mailing.fallback}</p>
+            </section>
+
+            <section class="section">
+                <h2>${d.categories.title}</h2>
+                <p>${d.categories.intro}</p>
+                ${categories}
             </section>
 
             <section class="section">
@@ -798,7 +833,7 @@
             <section class="section">
                 <h2>${d.rights.title}</h2>
                 <p>${d.rights.intro}</p>
-                <div class="rights-list">${rightsItems}</div>
+                <ul class="guidelines">${rightsItems}</ul>
             </section>
 
             <section class="section">
