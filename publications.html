@@ -315,22 +315,6 @@
             margin: 0 0 1.1rem;
         }
 
-        /* ---------- Mailing list (iframe) ---------- */
-        .mailing-iframe {
-            width: 100%;
-            max-width: 520px;
-            height: 420px;
-            border: 0;
-            display: block;
-            background: #ffffff;
-        }
-        .mailing-fallback {
-            font-size: 0.82rem;
-            color: #8a8478;
-            margin-top: 0.8rem;
-            line-height: 1.6;
-        }
-
         /* ---------- Dot-bullet lists (guidelines + rights) ---------- */
         .guidelines {
             list-style: none;
@@ -451,7 +435,6 @@
             .main-content { padding: 2rem 20px 2.5rem; }
             .title-card { flex-direction: column; }
             .pub-cta { padding: 1.8rem 1.3rem; }
-            .mailing-iframe { height: 460px; }
         }
         @media (max-width: 360px) {
             .brand-name { font-size: 0.95rem; }
@@ -551,12 +534,6 @@
                 titles: []
             },
 
-            mailing: {
-                title: "Join our mailing list",
-                intro: "We will send occasional updates about new publications, research, and events. You can unsubscribe at any time.",
-                fallback: "If the form above does not load, please write to contact@nepallawgroup.com to be added to the mailing list."
-            },
-
             categories: {
                 title: "What We Publish",
                 intro: "Our publishing work falls into the following categories:",
@@ -643,12 +620,6 @@
                 emptyTitle: "अहिलेसम्म कुनै शीर्षक प्रकाशित भएको छैन",
                 emptyBtn: "हाम्रो मेलिङ सूचीमा सामेल हुनुहोस्",
                 titles: []
-            },
-
-            mailing: {
-                title: "हाम्रो मेलिङ सूचीमा सामेल हुनुहोस्",
-                intro: "हामी नयाँ प्रकाशन, अनुसन्धान तथा कार्यक्रमका बारेमा समय–समयमा जानकारी पठाउनेछौं। तपाईं कुनै पनि बेला सदस्यता रद्द गर्न सक्नुहुन्छ।",
-                fallback: "माथिको फारम लोड नभएमा, कृपया मेलिङ सूचीमा सामेल हुन contact@nepallawgroup.com मा इमेल गर्नुहोस्।"
             },
 
             categories: {
@@ -775,7 +746,7 @@
             catalogueHtml = `
                 <div class="empty-state">
                     <h3>${d.catalogue.emptyTitle}</h3>
-                    <a href="#mailing-list" class="btn">${d.catalogue.emptyBtn}</a>
+                    <a href="contact.html" class="btn">${d.catalogue.emptyBtn}</a>
                 </div>
             `;
         }
@@ -803,18 +774,6 @@
                 <h2>${d.catalogue.title}</h2>
                 <p>${d.catalogue.intro}</p>
                 ${catalogueHtml}
-            </section>
-
-            <section class="section" id="mailing-list">
-                <h2>${d.mailing.title}</h2>
-                <p>${d.mailing.intro}</p>
-                <iframe
-                    src="https://buttondown.com/YOUR-BUTTONDOWN-USERNAME?as_embed=true"
-                    title="Subscribe to the Nepal Law Group mailing list"
-                    class="mailing-iframe"
-                    loading="lazy">
-                </iframe>
-                <p class="mailing-fallback">${d.mailing.fallback}</p>
             </section>
 
             <section class="section">
