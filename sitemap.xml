@@ -1,48 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nepallawgroup.org/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/about.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/about.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/services.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/services.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/publications.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/publications.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/research.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/contact.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/contact.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nepallawgroup.org/terms.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/terms.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/privacy.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/privacy.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://nepallawgroup.org/cookie.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://nepallawgroup.com/cookie.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.4</priority>
   </url>
 </urlset>
