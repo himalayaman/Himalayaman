@@ -16,8 +16,8 @@
         1. Confirm nepallawgroup.com is the live domain.
         2. If you add analytics, embedded video, social plugins, or a server-side
            form, this policy MUST be updated to describe them.
-        3. The cookie banner's Accept/Reject buttons currently record a choice but
-           do not change what the site stores. See the closing note.
+        3. The cookie notice's "Got it" button records acknowledgement and hides the
+           notice; it does not consent to any cookie, since the site sets none.
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -204,7 +204,7 @@
         .mobile-lang button:hover { background: #d6a12f; color: #ffffff; }
         .mobile-lang button.active { background: #d6a12f; color: #ffffff; }
 
-        /* ---------- Page content (900px, matching index) ---------- */
+        /* ---------- Page content (900px) ---------- */
         .main-content {
             max-width: 900px;
             margin: 0 auto;
@@ -328,7 +328,7 @@
         .footer-policy a:hover { color: #d6a12f; }
         .footer-copyright { font-size: 0.8rem; color: #6b7b8c; }
 
-        /* ---------- Responsive (matching other pages) ---------- */
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .nav-links { display: none; }
             .hamburger { display: block; }
@@ -364,6 +364,16 @@
     </style>
 </head>
 <body>
+
+<noscript>
+    <div style="max-width: 900px; margin: 0 auto; padding: 2rem 24px; background: #f8f6f0; border-left: 4px solid #d6a12f; margin-top: 1rem; margin-bottom: 1rem;">
+        <p style="margin: 0; color: #5c5c5c; font-family: 'Inter', sans-serif; font-size: 0.94rem;">
+            JavaScript is disabled in your browser. This page's content loads with JavaScript.
+            You can still contact us at <a href="mailto:contact@nepallawgroup.com" style="color: #b8891a;">contact@nepallawgroup.com</a>,
+            or visit the <a href="index.html" style="color: #b8891a;">home page</a>.
+        </p>
+    </div>
+</noscript>
 
 <header class="site-header">
     <div class="header-inner">
@@ -413,15 +423,14 @@
     <div class="footer-copyright" id="footerText"></div>
 </footer>
 
-<!-- Cookie consent -->
+<!-- Cookie notice -->
 <div id="cookieConsentBanner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #2c2b28; color: #faf8f2; padding: 0.8rem 1rem; text-align: center; z-index: 1100; font-family: 'Inter', sans-serif; display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
     <p style="margin: 0;" id="cookieText">
-        We use cookies to improve your experience. By accepting, you agree to our
+        This site stores your language choice and this notice's dismissal in your browser. It sets no cookies. See our
         <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.
     </p>
     <div style="display: inline-flex; gap: 0.8rem;">
-        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Accept</button>
-        <button id="rejectCookiesBtn" style="background: transparent; border: 1px solid #d6a12f; color: #d6a12f; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Reject</button>
+        <button id="acceptCookiesBtn" style="background: #d6a12f; border: none; color: #ffffff; padding: 0.4rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;">Got it</button>
     </div>
 </div>
 
@@ -436,7 +445,6 @@
                 { label: "About", href: "about.html" },
                 { label: "Services", href: "services.html" },
                 { label: "Publication", href: "publications.html" },
-                { label: "Research", href: "research.html" },
                 { label: "Contact", href: "contact.html" }
             ],
             page: {
@@ -444,10 +452,10 @@
             },
             htmlContent: `
                 <div class="callout">
-                    <p><strong>In short:</strong> this website does not set any cookies. It does not use analytics, advertising, or tracking cookies. It uses two items of browser storage — one to remember your language choice and one to remember whether you closed the cookie banner. Font files are loaded from Google's servers, which involves a request to Google.</p>
+                    <p><strong>In short:</strong> this website does not set any cookies. It does not use analytics, advertising, or tracking cookies. It uses two items of browser storage — one to remember your language choice and one to remember whether you closed the cookie notice. Font files are loaded from Google's servers, which involves a request to Google.</p>
                 </div>
 
-                <p>This Cookie Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 2, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), uses cookies and similar browser technologies on <strong>nepallawgroup.com</strong> (referred to as “the Website”).</p>
+                <p>This Cookie Policy explains how <strong>Nepal Law Group Private Limited</strong>, a private limited company registered under the Company Act, 2063 (Registration No. 17366), with its registered office at Pokhara Metropolitan City, Ward No. 7, Kaski, Gandaki Province, Nepal (referred to as “the Company”, “we”, “us”, or “our”), uses cookies and similar browser technologies on <strong>nepallawgroup.com</strong> (referred to as “the Website”).</p>
 
                 <h2>1. What Cookies and Browser Storage Are</h2>
 
@@ -478,7 +486,7 @@
                     <tr>
                         <td><code>cookieConsent</code></td>
                         <td>localStorage</td>
-                        <td>Records whether you pressed “Accept” or “Reject” on the cookie banner, so the banner is not shown again.</td>
+                        <td>Records that you acknowledged the cookie notice, so the notice is not shown again.</td>
                         <td>Until you clear it</td>
                     </tr>
                 </table>
@@ -520,13 +528,12 @@
 
                 <p>We do not control these third-party services. Their own privacy notices apply to the requests they receive.</p>
 
-                <h2>5. The Cookie Banner and Your Choices</h2>
-                <p>When you first visit the Website, a banner appears at the bottom of the page with “Accept” and “Reject” buttons.</p>
+                <h2>5. The Cookie Notice and Your Choices</h2>
+                <p>When you first visit the Website, a notice appears at the bottom of the page explaining that the Website sets no cookies and that browser storage is used only to remember your language choice and the dismissal of the notice.</p>
                 <ul>
-                    <li>Pressing <strong>Accept</strong> stores <code>cookieConsent = "accepted"</code> in your browser and hides the banner.</li>
-                    <li>Pressing <strong>Reject</strong> stores <code>cookieConsent = "rejected"</code> in your browser and hides the banner.</li>
+                    <li>Pressing <strong>Got it</strong> stores <code>cookieConsent = "accepted"</code> in your browser and hides the notice.</li>
                 </ul>
-                <p>Because the Website sets no cookies, neither choice changes what the Website stores beyond recording the choice itself. Language preference (<code>nlgLang</code>) is stored either way, because without it the site would not be able to remember your language between pages.</p>
+                <p>Because the Website sets no cookies, this acknowledgement records only that you have seen the notice. It does not consent to any cookie, and there is no cookie to consent to. Language preference (<code>nlgLang</code>) is stored either way, because without it the site would not be able to remember your language between pages.</p>
 
                 <h2>6. How to Clear or Block Browser Storage</h2>
                 <p>You can clear both items at any time, and the Website will continue to work. The exact steps depend on your browser:</p>
@@ -536,7 +543,7 @@
                     <li><strong>Safari:</strong> Settings → Privacy → Manage Website Data → select <code>nepallawgroup.com</code> → Remove.</li>
                     <li><strong>Edge:</strong> Settings → Cookies and site permissions → Manage and delete cookies and site data → See all cookies and site data → find <code>nepallawgroup.com</code> → Delete.</li>
                 </ul>
-                <p>You can also browse in a private or incognito window, which discards local storage when you close the window. If you block all site storage, the Website will still load, but it will not be able to remember your language choice, and the cookie banner will appear on each visit.</p>
+                <p>You can also browse in a private or incognito window, which discards local storage when you close the window. If you block all site storage, the Website will still load, but it will not be able to remember your language choice, and the cookie notice will appear on each visit.</p>
 
                 <h2>7. Changes to This Policy</h2>
                 <p>We may update this Policy if the Website changes — for example, if we add analytics, embed a video, or introduce a server-side contact form. The current version will always be on this page. Where a change is material, we will highlight it.</p>
@@ -556,9 +563,8 @@
                 cookie: "Cookie Policy",
                 copyright: "© 2026 Nepal Law Group Private Limited. All rights reserved."
             },
-            cookieText: 'We use cookies to improve your experience. By accepting, you agree to our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
-            cookieAccept: "Accept",
-            cookieReject: "Reject"
+            cookieText: 'This site stores your language choice and this notice\'s dismissal in your browser. It sets no cookies. See our <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">Cookie Policy</a>.',
+            cookieAccept: "Got it"
         },
         np: {
             brand: "नेपाल ल ग्रुप",
@@ -568,7 +574,6 @@
                 { label: "हाम्रो बारेमा", href: "about.html" },
                 { label: "सेवाहरू", href: "services.html" },
                 { label: "प्रकाशन", href: "publications.html" },
-                { label: "अनुसन्धान", href: "research.html" },
                 { label: "सम्पर्क", href: "contact.html" }
             ],
             page: {
@@ -576,10 +581,10 @@
             },
             htmlContent: `
                 <div class="callout">
-                    <p><strong>संक्षेपमा:</strong> यस वेबसाइटले कुनै पनि कुकी सेट गर्दैन। यसले विश्लेषण, विज्ञापन वा ट्र्याकिङ कुकीहरू प्रयोग गर्दैन। यसले दुई ब्राउजर भण्डारण वस्तु प्रयोग गर्दछ — एउटा तपाईंको भाषा छनोट सम्झन र अर्को कुकी ब्यानर बन्द गर्नुभयो कि भनी अभिलेख राख्न। फन्ट फाइलहरू गुगलका सर्भरबाट लोड हुन्छन्, जसका लागि गुगलमा अनुरोध जान्छ।</p>
+                    <p><strong>संक्षेपमा:</strong> यस वेबसाइटले कुनै पनि कुकी सेट गर्दैन। यसले विश्लेषण, विज्ञापन वा ट्र्याकिङ कुकीहरू प्रयोग गर्दैन। यसले दुई ब्राउजर भण्डारण वस्तु प्रयोग गर्दछ — एउटा तपाईंको भाषा छनोट सम्झन र अर्को कुकी सूचना बन्द गर्नुभयो कि भनी अभिलेख राख्न। फन्ट फाइलहरू गुगलका सर्भरबाट लोड हुन्छन्, जसका लागि गुगलमा अनुरोध जान्छ।</p>
                 </div>
 
-                <p>यो कुकी नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. २, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.com</strong> वेबसाइटमा कुकी तथा समान ब्राउजर प्रविधिहरू कसरी प्रयोग गर्दछ भनी व्याख्या गर्दछ।</p>
+                <p>यो कुकी नीतिले <strong>नेपाल ल ग्रुप प्राइभेट लिमिटेड</strong> — कम्पनी ऐन, २०६३ अन्तर्गत दर्ता भएको प्राइभेट लिमिटेड कम्पनी (दर्ता नं. १७३६६), रजिस्टर्ड कार्यालय पोखरा महानगरपालिका वडा नं. ७, कास्की, गण्डकी प्रदेश, नेपाल — (यसपछि “कम्पनी”, “हामी” वा “हाम्रो”) ले <strong>nepallawgroup.com</strong> वेबसाइटमा कुकी तथा समान ब्राउजर प्रविधिहरू कसरी प्रयोग गर्दछ भनी व्याख्या गर्दछ।</p>
 
                 <h2>१. कुकी तथा ब्राउजर भण्डारण के हुन्</h2>
 
@@ -610,7 +615,7 @@
                     <tr>
                         <td><code>cookieConsent</code></td>
                         <td>localStorage</td>
-                        <td>कुकी ब्यानरमा “स्वीकार” वा “अस्वीकार” थिच्नुभयो कि भनी अभिलेख राख्छ, जसले ब्यानर पुनः देखाइँदैन।</td>
+                        <td>कुकी सूचना स्वीकार गर्नुभएको अभिलेख राख्छ, जसले सूचना पुनः देखाइँदैन।</td>
                         <td>तपाईंले मेटाउनेसम्म</td>
                     </tr>
                 </table>
@@ -652,13 +657,12 @@
 
                 <p>यी तेस्रो पक्ष सेवाहरू हामी नियन्त्रण गर्दैनौं। तिनीहरूले प्राप्त गर्ने अनुरोधमा तिनका आफ्नै गोपनीयता सूचना लागू हुन्छन्।</p>
 
-                <h2>५. कुकी ब्यानर तथा तपाईंका छनोटहरू</h2>
-                <p>तपाईंले वेबसाइट पहिलो पटक भ्रमण गर्दा पृष्ठको तल “स्वीकार” र “अस्वीकार” बटनसहितको ब्यानर देखिन्छ।</p>
+                <h2>५. कुकी सूचना तथा तपाईंका छनोटहरू</h2>
+                <p>तपाईंले वेबसाइट पहिलो पटक भ्रमण गर्दा पृष्ठको तल एउटा सूचना देखिन्छ, जसले वेबसाइटले कुनै कुकी सेट गर्दैन र ब्राउजर भण्डारण केवल तपाईंको भाषा छनोट र सूचनाको अस्वीकृति सम्झन प्रयोग गरिन्छ भनी स्पष्ट पार्छ।</p>
                 <ul>
-                    <li><strong>स्वीकार</strong> थिच्दा तपाईंको ब्राउजरमा <code>cookieConsent = "accepted"</code> भण्डारण हुन्छ र ब्यानर लुक्छ।</li>
-                    <li><strong>अस्वीकार</strong> थिच्दा तपाईंको ब्राउजरमा <code>cookieConsent = "rejected"</code> भण्डारण हुन्छ र ब्यानर लुक्छ।</li>
+                    <li><strong>बुझें</strong> थिच्दा तपाईंको ब्राउजरमा <code>cookieConsent = "accepted"</code> भण्डारण हुन्छ र सूचना लुक्छ।</li>
                 </ul>
-                <p>वेबसाइटले कुनै कुकी सेट नगर्ने भएकाले यी दुवै छनोटले छनोट आफैं अभिलेख गर्नुभन्दा बढी केही परिवर्तन गर्दैन। भाषा प्राथमिकता (<code>nlgLang</code>) दुवै अवस्थामा भण्डारण हुन्छ, किनभने त्यो बिना साइटले पृष्ठहरूबीच तपाईंको भाषा सम्झन सक्दैन।</p>
+                <p>वेबसाइटले कुनै कुकी सेट नगर्ने भएकाले यो स्वीकारोक्तिले तपाईंले सूचना देख्नुभयो भन्ने मात्र अभिलेख राख्छ। यसले कुनै कुकीमा सहमति जनाउँदैन, र सहमति जनाउनुपर्ने कुनै कुकी छैन। भाषा प्राथमिकता (<code>nlgLang</code>) दुवै अवस्थामा भण्डारण हुन्छ, किनभने त्यो बिना साइटले पृष्ठहरूबीच तपाईंको भाषा सम्झन सक्दैन।</p>
 
                 <h2>६. ब्राउजर भण्डारण कसरी खाली वा ब्लक गर्ने</h2>
                 <p>तपाईं कुनै पनि बेला दुवै वस्तु खाली गर्न सक्नुहुन्छ, र वेबसाइट कार्यरत रहनेछ। ठ्याक्कै प्रक्रिया तपाईंको ब्राउजरमा निर्भर हुन्छ:</p>
@@ -668,7 +672,7 @@
                     <li><strong>सफारी:</strong> सेटिङ → गोपनीयता → वेबसाइट डेटा व्यवस्थापन → <code>nepallawgroup.com</code> छान्नुहोस् → हटाउनुहोस्।</li>
                     <li><strong>एज:</strong> सेटिङ → कुकी र साइट अनुमति → कुकी र साइट डेटा व्यवस्थापन र मेटाउने → सबै कुकी र साइट डेटा हेर्नुहोस् → <code>nepallawgroup.com</code> खोज्नुहोस् → मेटाउनुहोस्।</li>
                 </ul>
-                <p>तपाईं निजी वा इन्कग्निटो विन्डोमा ब्राउज गर्न पनि सक्नुहुन्छ, जसले विन्डो बन्द गर्दा स्थानीय भण्डारण खारेज गर्दछ। यदि तपाईंले सबै साइट भण्डारण ब्लक गर्नुभयो भने वेबसाइट लोड हुनेछ, तर तपाईंको भाषा छनोट सम्झन सक्दैन र कुकी ब्यानर प्रत्येक भ्रमणमा देखिनेछ।</p>
+                <p>तपाईं निजी वा इन्कग्निटो विन्डोमा ब्राउज गर्न पनि सक्नुहुन्छ, जसले विन्डो बन्द गर्दा स्थानीय भण्डारण खारेज गर्दछ। यदि तपाईंले सबै साइट भण्डारण ब्लक गर्नुभयो भने वेबसाइट लोड हुनेछ, तर तपाईंको भाषा छनोट सम्झन सक्दैन र कुकी सूचना प्रत्येक भ्रमणमा देखिनेछ।</p>
 
                 <h2>७. यस नीतिमा परिवर्तन</h2>
                 <p>वेबसाइट परिवर्तन भएमा — उदाहरणका लागि विश्लेषण थपिएमा, भिडियो इम्बेड गरिएमा वा सर्भर-साइड सम्पर्क फारम सुरु गरिएमा — हामी यो नीति अद्यावधिक गर्न सक्छौं। पछिल्लो संस्करण सधैं यही पृष्ठमा रहनेछ। परिवर्तन महत्त्वपूर्ण भएमा हामी त्यसलाई स्पष्ट रूपमा देखाउनेछौं।</p>
@@ -688,9 +692,8 @@
                 cookie: "कुकी नीति",
                 copyright: "© २०८२ नेपाल ल ग्रुप प्राइभेट लिमिटेड। सर्वाधिकार सुरक्षित।"
             },
-            cookieText: 'हामी तपाईंको अनुभव सुधार्न कुकीहरू प्रयोग गर्दछौं। स्वीकार गर्नुभयो भने तपाईं हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a>मा सहमत हुनुहुन्छ।',
-            cookieAccept: "स्वीकार",
-            cookieReject: "अस्वीकार"
+            cookieText: 'यस साइटले तपाईंको भाषा छनोट र यो सूचनाको अस्वीकृति तपाईंको ब्राउजरमा भण्डारण गर्दछ। यसले कुनै कुकी सेट गर्दैन। हाम्रो <a href="cookie.html" style="color: #d6a12f; text-decoration: underline;">कुकी नीति</a> हेर्नुहोस्।',
+            cookieAccept: "बुझें"
         }
     };
 
@@ -701,7 +704,6 @@
     /* ---------------- Cookie consent ---------------- */
     const cookieBanner = document.getElementById('cookieConsentBanner');
     const acceptBtn = document.getElementById('acceptCookiesBtn');
-    const rejectBtn = document.getElementById('rejectCookiesBtn');
 
     if (!localStorage.getItem('cookieConsent')) {
         cookieBanner.style.display = 'flex';
@@ -709,11 +711,6 @@
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.style.display = 'none';
-    });
-
-    rejectBtn.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'rejected');
         cookieBanner.style.display = 'none';
     });
 
@@ -750,7 +747,6 @@
 
         document.getElementById("cookieText").innerHTML = d.cookieText;
         acceptBtn.innerText = d.cookieAccept;
-        rejectBtn.innerText = d.cookieReject;
     }
 
     function loadSite(lang) {
